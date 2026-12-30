@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حساب المعدل - جامعة قرطبة الخاصة</title>
+    <meta name="description" content="نظام حساب المعدل - كلية الهندسة المعلوماتية - جامعة قرطبة الخاصة">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10-5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0l7-7"/>
+                    </svg>
+                    <div>
+                        <h1>جامعة قرطبة الخاصة</h1>
+                        <p>نظام حساب المعدل – كلية الهندسة المعلوماتية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Step 1: Welcome -->
+            <div id="step-welcome" class="step active">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-large">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                <line x1="8" y1="6" x2="16" y2="6"/>
+                                <line x1="16" y1="14" x2="16" y2="18"/>
+                                <path d="M16 10h.01"/>
+                                <path d="M8 10h.01"/>
+                                <path d="M12 10h.01"/>
+                            </svg>
+                        </div>
+                        <h2>نظام حساب المعدل</h2>
+                        <p>كلية الهندسة المعلوماتية – جامعة قرطبة الخاصة</p>
+                    </div>
+                    <div class="card-body">
+                        <h3>مرحباً بك في نظام حساب المعدل 🎓</h3>
+                        <div class="features">
+                            <div class="feature">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                    <line x1="8" y1="6" x2="16" y2="6"/>
+                                </svg>
+                                <h4>حساب المعدل المئوي</h4>
+                                <p>احسب معدلك المئوي بدقة عالية</p>
+                            </div>
+                            <div class="feature">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 3v18h18"/>
+                                    <path d="M18 17V9"/>
+                                    <path d="M13 17V5"/>
+                                    <path d="M8 17V9"/>
+                                </svg>
+                                <h4>جدول التقديرات الرسمي</h4>
+                                <p>بموجب نظام الجامعات السورية الخاصة</p>
+                            </div>
+                            <div class="feature">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-10 10"/>
+                                    <path d="m4.93 19.07 3.54-3.54"/>
+                                    <path d="M7.5 13.5a2.5 2.5 0 0 0 0 5 0"/>
+                                    <path d="M12 5v.01"/>
+                                    <path d="M16.5 13.5a2.5 2.5 0 0 0 0 5 0"/>
+                                </svg>
+                                <h4>تحليل المواد</h4>
+                                <p>عرض المواد المفتوحة بعد النجاح</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large" onclick="goToStep('select-subjects')">
+                            ابدأ الحساب
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14m-7-7l7 7-7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Select Subjects -->
+            <div id="step-select-subjects" class="step">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>اختر المواد</h2>
+                        <p>يمكنك اختيار حتى 7 مواد (اختيار: <span id="selected-count">0</span>/7)</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="subjects-grid" id="subjects-grid">
+                            <!-- سيتم إضافة المواد بواسطة JavaScript -->
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-secondary" onclick="goToStep('welcome')">
+                                السابق
+                            </button>
+                            <button class="btn btn-primary" onclick="goToGrades()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Enter Grades -->
+            <div id="step-enter-grades" class="step">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>إدخال العلامات</h2>
+                        <p>أدخل علامات كل مادة</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="grades-container">
+                            <!-- سيتم إضافة حقول العلامات بواسطة JavaScript -->
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-secondary" onclick="goToStep('select-subjects')">
+                                السابق
+                            </button>
+                            <button class="btn btn-primary" onclick="calculateGPA()">
+                                احسب المعدل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Results -->
+            <div id="step-results" class="step">
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Overall GPA -->
+                        <div class="gpa-overall">
+                            <div class="gpa-circle" id="gpa-circle">
+                                <div class="gpa-icon" id="gpa-icon">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-10 10"/>
+                                        <path d="m4.93 19.07 3.54-3.54"/>
+                                        <path d="M7.5 13.5a2.5 2.5 0 0 0 0 5 0"/>
+                                        <path d="M12 5v.01"/>
+                                        <path d="M16.5 13.5a2.5 2.5 0 0 0 0 5 0"/>
+                                    </svg>
+                                </div>
+                                <div class="gpa-percentage" id="overall-percentage">0%</div>
+                                <div class="gpa-value" id="overall-gpa">0.00</div>
+                                <div class="gpa-label">/ 4.0</div>
+                            </div>
+                        </div>
+                        <div class="grade-message" id="grade-message">
+                            الرسالة ستظهر هنا
+                        </div>
+
+                        <!-- Individual Results -->
+                        <div id="results-container">
+                            <!-- سيتم إضافة النتائج بواسطة JavaScript -->
+                        </div>
+
+                        <div class="actions">
+                            <button class="btn btn-secondary btn-large" onclick="resetAll()">
+                                بدء من جديد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© جميع الحقوق محفوظة 2026</p>
+            <p>تصميم: يوسف سلخو</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

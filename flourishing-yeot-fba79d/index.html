@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرح حلول أسئلة C++</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 { margin: 0; font-size: 2em; }
+        header p { margin: 10px 0 0; opacity: 0.9; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-right: 5px solid #4ca1af;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .q-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .q-number {
+            background: #e74c3c;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 15px 0;
+            font-size: 0.95em;
+            overflow-x: auto;
+            border: 1px solid #3e4451;
+        }
+
+        .answer-box {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-right: 4px solid #28a745;
+            font-weight: bold;
+        }
+
+        .explanation {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .explanation strong {
+            color: #2c3e50;
+        }
+
+        .trick-note {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📘 شرح حلول اختبار C++</h1>
+        <p>تفكيك الخداع البرمجي لكل سؤال بالتفصيل</p>
+    </header>
+
+    <!-- السؤال 1 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">1</div> ناتج الكود (Post-increment)</div>
+        <div class="code-block">int x = 5;<br>cout << x++ << " " << x;</div>
+        <div class="answer-box">الإجابة الصحيحة: 5 6</div>
+        <div class="explanation">
+            استخدمنا <strong>Post-increment</strong> (<code>x++</code>). في الطباعة الأولى، الكود يأخذ قيمة <code>x</code> الحالية وهي <strong>5</strong> ويطبعها، وبعد الطباعة فقط يزيد القيمة لتصبح 6. لما يطبع <code>x</code> ثانية، يطبع القيمة الجديدة <strong>6</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">2</div> القسمة الصحيحة (Integer Division)</div>
+        <div class="code-block">int a = 10, b = 4;<br>cout << a / b;</div>
+        <div class="answer-box">الإجابة الصحيحة: 2</div>
+        <div class="explanation">
+            المتغيرين من نوع <code>int</code>. الناتج الحسابي الحقيقي هو <strong>2.5</strong>، لكن لغة C++ تقوم بعملية "قمع" (Truncation) للكسور عند التعامل مع الأعداد الصحيحة، فيحذف الـ .5 ويبقى الناتج <strong>2</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">3</div> الإسناد داخل الشرط (Assignment Trap)</div>
+        <div class="code-block">int x = 1;<br>if(x = 5) cout << "Yes";<br>else cout << "No";</div>
+        <div class="answer-box">الإجابة الصحيحة: Yes</div>
+        <div class="explanation">
+            انتبه! الشرط يحتوي على معامل إسناد واحد <code>=</code> وليس مقارنة <code>==</code>. الكود يقوم بتعيين القيمة <strong>5</strong> داخل <code>x</code>، وبما أن 5 قيمة غير صفرية فهي تعتبر <code>True</code>، لذلك يدخل الـ <code>if</code> ويطبع <strong>"Yes"</strong>.
+            <br><div class="trick-note">💡 الخداع: الطالب يظن الشرط مقارنة وليس تعيين.</div>
+        </div>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">4</div> أمر التخطي (continue)</div>
+        <div class="code-block">for(int i=0; i<3; i++) {<br>  if(i==1) continue;<br>  cout << i;<br>}</div>
+        <div class="answer-box">الإجابة الصحيحة: 02</div>
+        <div class="explanation">
+            عندما تصل <code>i</code> إلى 1، الشرط يتحقق وينفذ <code>continue</code>. هذا الأمر يوقف الكود المتباعي في هذه الدورة ويذهب مباشرة لزيادة العداد. لذلك لا يتم طباعة الرقم <strong>1</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 5 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">5</div> الشرط المتداخل (Nested If)</div>
+        <div class="code-block">int x = 5;<br>if(x > 10)<br>  if(x > 3) cout << "A";<br>  else cout << "B";</div>
+        <div class="answer-box">الإجابة الصحيحة: Nothing</div>
+        <div class="explanation">
+            الشرط الخارجي <code>(x > 10)</code> هو **False** (لأن 5 ليست أكبر من 10). لذلك البرنامج يتخطى كتلة الـ <code>if</code> بالكامل ولا ينفذ أي شيء بداخلها، حتى لو الشرط الداخلي كان صحيحاً.
+        </div>
+    </div>
+
+    <!-- السؤال 6 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">6</div> المؤشر الشرطي (Ternary Operator)</div>
+        <div class="code-block">int a = 5, b = 10;<br>int max = (a > b) ? a : b;<br>cout << max;</div>
+        <div class="answer-box">الإجابة الصحيحة: 10</div>
+        <div class="explanation">
+            الشرط <code>(a > b)</code> أي (5 > 10) هو **False**. علامة <code>?</code> تعني: إذا صح خذ الأولى، وإذا خطأ خذ الثانية. إذن يأخذ <code>b</code> وهي <strong>10</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 7 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">7</div> باقي القسمة السالب (Modulus)</div>
+        <div class="code-block">cout << -5 % 2;</div>
+        <div class="answer-box">الإجابة الصحيحة: -1</div>
+        <div class="explanation">
+            في C++، إشارة نتيجة باقي القسمة تتبع إشارة البسط (الرقم الأول). البسط سالب (-5) فالنتيجة سالب. 5 تقسم على 2 يبقى 1. إذن النتيجة <strong>-1</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 8 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">8</div> تحويل البيانات (Type Casting)</div>
+        <div class="code-block">int a = 3.9;<br>cout << a;</div>
+        <div class="answer-box">الإجابة الصحيحة: 3</div>
+        <div class="explanation">
+            المتغير <code>a</code> معرف كـ <code>int</code>. عند وضع عدد عشري فيه، يقوم البرنامج بـ "قص" الفاصلة العشرية (Truncation) ولا يقرب الرقم للرقم 4. الناتج هو <strong>3</strong> فقط.
+        </div>
+    </div>
+
+    <!-- السؤال 9 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">9</div> الاختصار المنطقي (Short-circuit)</div>
+        <div class="code-block">int x = 5, y = 10;<br>if (x < 0 && y++) cout << "Hi";<br>cout << y;</div>
+        <div class="answer-box">الإجابة الصحيحة: 10</div>
+        <div class="explanation">
+            في عملية <code>&&</code> (AND)، إذا كان الشرط الأول كاذبًا، لا يتم فحص الثاني.
+            <br>الشرط الأول: <code>x < 0</code> (هل 5 أقل من 0؟) الجواب **لا**.
+            <br>بما أن الجواب لا، تم تجاهل <code>y++</code> تماماً. لذا تظل <code>y</code> كما هي <strong>10</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 10 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">10</div> خداع الزيادة المركب</div>
+        <div class="code-block">int a = 5;<br>cout << ++a + a++;</div>
+        <div class="answer-box">الإجابة الصحيحة: 12</div>
+        <div class="explanation">
+            1. <code>++a</code>: تزيد <code>a</code> فوراً لتصبح <strong>6</strong>، وتستخدم 6 في الجمع.<br>
+            2. <code>a++</code>: تأخذ القيمة الحالية (<strong>6</strong>) للجمع، ثم تزيد <code>a</code> لتصبح 7.<br>
+            3. المجموع: 6 + 6 = <strong>12</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 11 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">11</div> نسيان المكتبات</div>
+        <div class="code-block">// No iostream<br>int main(){ cout<<"Hi"; }</div>
+        <div class="answer-box">الإجابة الصحيحة: Compilation Error</div>
+        <div class="explanation">
+            أمر <code>cout</code> غير معروف تلقائياً، بل هو موجود داخل مكتبة <code>&lt;iostream&gt;</code>. بدون استدعاء هذه المكتبة، سيرفض المترجم (Compiler) الكود.
+        </div>
+    </div>
+
+    <!-- السؤال 12 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">12</div> التكرار المعقد</div>
+        <div class="code-block">int s = 0;<br>for(int i=0; i<3; s+=i++);<br>cout << s;</div>
+        <div class="answer-box">الإجابة الصحيحة: 3</div>
+        <div class="explanation">
+            الحلقة تعمل 3 مرات:<br>
+            - مرة 1: <code>s = 0 + 0</code> (s تصير 0)، i تصبح 1.<br>
+            - مرة 2: <code>s = 0 + 1</code> (s تصير 1)، i تصبح 2.<br>
+            - مرة 3: <code>s = 1 + 2</code> (s تصير 3)، i تصبح 3.<br>
+            المجموع النهائي لـ <code>s</code> هو <strong>3</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 13 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">13</div> قيم ASCII</div>
+        <div class="code-block">char c = 'A';<br>cout << (int)c;</div>
+        <div class="answer-box">الإجابة الصحيحة: 65</div>
+        <div class="explanation">
+            عند تحويل <code>char</code> إلى <code>int</code>، نحصل على رقم الحرف في جدول **ASCII**. الحرف الكبير 'A' رقمه هو <strong>65</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 14 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">14</div> المنطق (OR)</div>
+        <div class="code-block">cout << (10 || 0);</div>
+        <div class="answer-box">الإجابة الصحيحة: 1</div>
+        <div class="explanation">
+            في C++، العمليات المنطقية تُرجع <strong>1</strong> إذا كانت النتيجة صحيحة (True)، و <strong>0</strong> إذا كانت خاطئة. لا تُرجع الرقم الأصلي.
+        </div>
+    </div>
+
+    <!-- السؤال 15 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">15</div> الشرط المركب</div>
+        <div class="code-block">int x = 5;<br>if(x > 0 && x++ > 6) cout << "Hi";<br>cout << x;</div>
+        <div class="answer-box">الإجابة الصحيحة: 6</div>
+        <div class="explanation">
+            1. الشرط الأول <code>x > 0</code> صحيح.<br>
+            2. يفحص الثاني <code>x++ > 6</code>: قيمة <code>x</code> 5، هل 5 أكبر من 6؟ **لا**.<br>
+            3. لكن <code>x++</code> نفذت، فزادت <code>x</code> وأصبحت <strong>6</strong>.<br>
+            4. لا تُطبع "Hi"، بل يطبع قيمة <code>x</code> وهي <strong>6</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 16 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">16</div> أنواع البيانات</div>
+        <div class="code-block">int a = "Hello";</div>
+        <div class="answer-box">الإجابة الصحيحة: Syntax Error</div>
+        <div class="explanation">
+            لا يمكن تعيين نص (String) لمتغير عدد صحيح (<code>int</code>). هذا تعارض في أنواع البيانات.
+        </div>
+    </div>
+
+    <!-- السؤال 17 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">17</div> الحلقة اللانهائية</div>
+        <div class="code-block">for(int i=0; ; i++) cout << i;</div>
+        <div class="answer-box">الإجابة الصحيحة: Infinite Loop</div>
+        <div class="explanation">
+            الفراغ <code>;</code> في منتصف الحلقة يعني عدم وجود "شرط توقف". لذلك ستستمر الحلقة في الطباعة للأبد (حتى ينهيها المستخدم).
+        </div>
+    </div>
+
+    <!-- السؤال 18 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">18</div> خروج المصفوفة عن الحدود</div>
+        <div class="code-block">int arr[3] = {1, 2, 3};<br>cout << arr[3];</div>
+        <div class="answer-box">الإجابة الصحيحة: Garbage Value</div>
+        <div class="explanation">
+            المصفوفة حجمها 3، الفهارس المسموحة هي 0، 1، 2. طلبنا الفهرس 3 وهو خارج الحدود. البرنامج سيطبع قيمة عشوائية (Garbage) من الذاكرة.
+        </div>
+    </div>
+
+    <!-- السؤال 19 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">19</div> عامل الفاصلة (Comma Operator)</div>
+        <div class="code-block">int a = (10, 20);<br>cout << a;</div>
+        <div class="answer-box">الإجابة الصحيحة: 20</div>
+        <div class="explanation">
+            عامل الفاصلة ينفذ اليمين ثم اليسار، ويرجع **قيمة التعبير الأخير فقط**. إذًا، يتجاهل 10 ويعيد <strong>20</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 20 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">20</div> المكتبات الرياضية</div>
+        <div class="code-block">#include &lt;math_lib&gt;</div>
+        <div class="answer-box">الإجابة الصحيحة: cmath</div>
+        <div class="explanation">
+            المكتبة القياسية في C++ التي تحتوي على دوال الجذر التربيعي (<code>sqrt</code>) والأس (<code>pow</code>) هي المكتبة <code>&lt;cmath&gt;</code>.
+        </div>
+    </div>
+
+    <footer>
+        <p>تم إعداد هذا الشرح لمساعدة الطلاب على فهم تفاصيل لغة C++</p>
+        <p>&copy; 2023 - قسم البرمجة</p>
+    </footer>
+</div>
+
+</body>
+</html>

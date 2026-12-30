@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرح حلول الجزء الثالث - C++</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 { margin: 0; font-size: 2em; }
+        header p { margin: 10px 0 0; opacity: 0.9; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-right: 5px solid #8e44ad;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .q-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .q-number {
+            background: #8e44ad;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 15px 0;
+            font-size: 0.95em;
+            overflow-x: auto;
+            border: 1px solid #3e4451;
+        }
+
+        .answer-box {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-right: 4px solid #28a745;
+            font-weight: bold;
+        }
+
+        .explanation {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .explanation strong {
+            color: #2c3e50;
+        }
+
+        .trick-note {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 شرح حلول الجزء الثالث</h1>
+        <p>Advanced Loops, Logic & Switch Applications</p>
+    </header>
+
+    <!-- السؤال 1 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">1</div> حالات مشتركة في Switch</div>
+        <div class="code-block">int x = 1;<br>switch(x) {<br>  case 1: case 2: cout &lt;&lt; "A"; break;<br>}</div>
+        <div class="answer-box">الإجابة الصحيحة: A</div>
+        <div class="explanation">
+            الميزة هنا هي كتابة <code>case 1: case 2:</code> بجانب بعضهما بدون كود بينهما. هذا يعني أنه إذا كانت قيمة <code>x</code> تساوي 1 أو 2، سيدخل إلى هذا المسار. بما أن <code>x=1</code>، يدخل ويطبع <strong>"A"</strong> ثم يواجه <code>break</code> فيتوقف.
+        </div>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">2</div> حلقة بزيادة مختلفة</div>
+        <div class="code-block">for(int i=0; i&lt;10; i+=3) cout &lt;&lt; i;</div>
+        <div class="answer-box">الإجابة الصحيحة: 0 3 6 9</div>
+        <div class="explanation">
+            بدلاً من زيادة 1، قلنا <code>i+=3</code> (زيادة 3 كل دورة).
+            <br>قيم <code>i</code> ستكون: <strong>0</strong> -> <strong>3</strong> -> <strong>6</strong> -> <strong>9</strong>. عندما تصبح 12، الشرط <code>i < 10</code> يصبح خطأ فتتوقف.
+        </div>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">3</div> تخطي الأرقام الزوجية (Continue)</div>
+        <div class="code-block">for(int i=1; i&lt;5; i++) {<br>  if(i%2==0) continue;<br>  cout &lt;&lt; i;<br>}</div>
+        <div class="answer-box">الإجابة الصحيحة: 13</div>
+        <div class="explanation">
+            الحلقة من 1 إلى 4.
+            <ul>
+                <li><code>i=1</code>: فردي، لا يطابق الشرط، تطبع <strong>1</strong>.</li>
+                <li><code>i=2</code>: زوجي (2%2==0)، الأمر <code>continue</code> يوقف هذه الدورة ويذهب للتالي (لا تطبع).</li>
+                <li><code>i=3</code>: فردي، تطبع <strong>3</strong>.</li>
+                <li><code>i=4</code>: زوجي، تتخطى.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">4</div> خداع الزيادة المعقد</div>
+        <div class="code-block">int a = 5;<br>cout &lt;&lt; ++a + a++;</div>
+        <div class="answer-box">الإجابة الصحيحة: 12</div>
+        <div class="explanation">
+            1. <code>++a</code>: تزيد <code>a</code> فوراً لتصبح <strong>6</strong> وتستخدمها.<br>
+            2. <code>a++</code>: تأخذ القيمة الحالية وهي <strong>6</strong> للجمع، ثم تزيدها لتصبح 7.<br>
+            3. المجموع: <strong>6 + 6 = 12</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 5 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">5</div> المؤشر الشرطي المتداخل</div>
+        <div class="code-block">cout &lt;&lt; (0 ? 1 : 2 ? 3 : 4);</div>
+        <div class="answer-box">الإجابة الصحيحة: 3</div>
+        <div class="explanation">
+            الترتيب: <code>cond1 ? val1 : (cond2 ? val2 : val3)</code>.<br>
+            1. الشرط الأول <code>0</code> يعتبر **False**.<br>
+            2. نذهب للجزء الثاني: <code>(2 ? 3 : 4)</code>.<br>
+            3. الرقم 2 يعتبر **True** في C++. لذا يختار القيمة <strong>3</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 6 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">6</div> قيمة العداد بعد الخروج (Break)</div>
+        <div class="code-block">int i;<br>for(i=0; i&lt;5; i++) {<br>  if(i==2) break;<br>}</div>
+        <div class="answer-box">الإجابة الصحيحة: 2</div>
+        <div class="explanation">
+            <ul>
+                <li>الدورة الأولى: <code>i=0</code> (لا يخرج)، تزيد لتصبح 1.</li>
+                <li>الدورة الثانية: <code>i=1</code> (لا يخرج)، تزيد لتصبح 2.</li>
+                <li>الدورة الثالثة: <code>i=2</code>. الشرط <code>if(i==2)</code> صحيح، يتم تنفيذ <code>break</code>.</li>
+            </ul>
+            أمر <code>break</code> يوقف الحلقة فوراً. لذلك، عملية الزيادة <code>i++</code> الموجودة في رأس الحلقة لا تنفذ للمرة الأخيرة. تبقى قيمة <code>i</code> كما هي: <strong>2</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 7 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">7</div> الاختصار في OR مع الزيادة</div>
+        <div class="code-block">int x = 0, y = 10;<br>if(x++ || y++) cout &lt;&lt; y;</div>
+        <div class="answer-box">الإجابة الصحيحة: 11</div>
+        <div class="explanation">
+            1. الشرط الأول <code>x++</code>: قيمة <code>x</code> هي 0 (False). لكن العملية تنفذ فتزيد <code>x</code> لتصبح 1.<br>
+            2. بما أن الأول False، يذهب للثاني <code>y++</code>: قيمة <code>y</code> 10 (True). العملية تنفذ فتزيد <code>y</code> لتصبح <strong>11</strong>.<br>
+            3. نتيجة الشرط صحيحة، يطبع قيمة <code>y</code> الجديدة: <strong>11</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 8 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">8</div> ارتباط الـ Else</div>
+        <div class="code-block">int x = 5;<br>if(x &gt; 0)<br>  if(x &gt; 10) cout &lt;&lt; 1;<br>  else cout &lt;&lt; 2;</div>
+        <div class="answer-box">الإجابة الصحيحة: 2</div>
+        <div class="explanation">
+            1. الشرط الخارجي <code>x > 0</code> (5 > 0) **True**. يدخل للداخل.<br>
+            2. الشرط الداخلي <code>x > 10</code> (5 > 10) **False**.<br>
+            3. ينفذ الـ <code>else</code> التابع للشرط الداخلي ويطبع <strong>2</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 9 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">9</div> حساب عناصر المصفوفة</div>
+        <div class="code-block">int arr[10];<br>cout &lt;&lt; sizeof(arr) / sizeof(int);</div>
+        <div class="answer-box">الإجابة الصحيحة: 10</div>
+        <div class="explanation">
+            <code>sizeof(arr)</code> يعطي حجم المصفوفة بالبايت (10 عناصر × 4 بايت لكل int = 40 بايت).<br>
+            <code>sizeof(int)</code> يعطي حجم عنصر واحد (4 بايت).<br>
+            40 ÷ 4 = <strong>10</strong> (عدد العناصر).
+        </div>
+    </div>
+
+    <!-- السؤال 10 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">10</div> Short-circuit مع AND</div>
+        <div class="code-block">int x = 5, y = 5;<br>if(x++ &gt; 5 &amp;&amp; y++ &gt; 5) cout &lt;&lt; "Yes";<br>else cout &lt;&lt; x &lt;&lt; y;</div>
+        <div class="answer-box">الإجابة الصحيحة: 65</div>
+        <div class="explanation">
+            1. الشرط الأول <code>x++ > 5</code>: <code>x</code> هي 5. 5 ليس أكبر من 5 (False). لكن <code>x++</code> تنفذ فتصبح <strong>6</strong>.<br>
+            2. بما أن الأول False، في عملية <code>&&</code> يتم إهمال الجزء الثاني بالكامل. <code>y</code> تبقى <strong>5</strong>.<br>
+            3. يذهب لـ <code>else</code> ويطبع <code>x</code> ثم <code>y</code>: <strong>6</strong> ثم <strong>5</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 11 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">11</div> مجموع الحلقة المتداخلة</div>
+        <div class="code-block">int s = 0;<br>for(int i=1; i&lt;=3; i++)<br>  for(int j=1; j&lt;=i; j++)<br>    s++;<br>cout &lt;&lt; s;</div>
+        <div class="answer-box">الإجابة الصحيحة: 6</div>
+        <div class="explanation">
+            <ul>
+                <li>عند <code>i=1</code>: الحلقة الداخلية تعمل مرة واحدة (j=1). s يصبح 1.</li>
+                <li>عند <code>i=2</code>: الحلقة الداخلية تعمل مرتين (j=1, 2). s يصبح 1+2 = 3.</li>
+                <li>عند <code>i=3</code>: الحلقة الداخلية تعمل 3 مرات (j=1, 2, 3). s يصبح 3+3 = 6.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- السؤال 12 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">12</div> طباعة Decrements</div>
+        <div class="code-block">int a = 10;<br>cout &lt;&lt; a-- &lt;&lt; --a;</div>
+        <div class="answer-box">الإجابة الصحيحة: 10 8</div>
+        <div class="explanation">
+            1. <code>a--</code>: تطبع القيمة الحالية <strong>10</strong>، ثم تنقص <code>a</code> لتصبح 9.<br>
+            2. <code>--a</code>: تنقص <code>a</code> أولاً لتصبح <strong>8</strong>، ثم تطبعها.
+        </div>
+    </div>
+
+    <!-- السؤال 13 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">13</div> عملية البت AND</div>
+        <div class="code-block">int a = 6, b = 3;<br>cout &lt;&lt; (a &amp; b);</div>
+        <div class="answer-box">الإجابة الصحيحة: 2</div>
+        <div class="explanation">
+            <ul>
+                <li>6 بالثنائي: <code>110</code>.</li>
+                <li>3 بالثنائي: <code>011</code>.</li>
+                <li>العملية <code>&</code> (AND): تطابق البتات. <code>1&0=0</code>, <code>1&1=1</code>, <code>0&1=0</code>.</li>
+                <li>النتيجة: <code>010</code> (التي تساوي 2 في العشري).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- السؤال 14 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">14</div> إنهاء البرنامج فوراً</div>
+        <div class="code-block">exit(0);</div>
+        <div class="answer-box">الإجابة الصحيحة: exit(0)</div>
+        <div class="explanation">
+            الدالة <code>exit(0)</code> (الموجودة في <code>&lt;cstdlib&gt;</code>) تقوم بإنهاء البرنامج بالكامل فوراً وإرجاع التحكم لنظام التشغيل، بينما <code>break</code> تخرج فقط من الحلقة.
+        </div>
+    </div>
+
+    <!-- السؤال 15 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">15</div> Break قبل الطباعة</div>
+        <div class="code-block">int x = 5;<br>for( ; x&gt;0 ; x--) {<br>  if(x==2) break;<br>  cout &lt;&lt; x;<br>}</div>
+        <div class="answer-box">الإجابة الصحيحة: 543</div>
+        <div class="explanation">
+            لاحظ ترتيب الأوامر داخل الحلقة: أولاً التحقق من <code>if</code>، ثم الطباعة.
+            <ul>
+                <li><code>x=5</code>: الشرط خطأ، تطبع <strong>5</strong>.</li>
+                <li><code>x=4</code>: الشرط خطأ، تطبع <strong>4</strong>.</li>
+                <li><code>x=3</code>: الشرط خطأ، تطبع <strong>3</strong>.</li>
+                <li><code>x=2</code>: الشرط صحيح، يخرج <code>break</code> **قبل** الطباعة.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- السؤال 16 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">16</div> العثور على أكبر رقم (Ternary)</div>
+        <div class="code-block">int a = 5, b = 10, c = 15;<br>int max = (a &gt; b) ? a : b &gt; c ? b : c;<br>cout &lt;&lt; max;</div>
+        <div class="answer-box">الإجابة الصحيحة: 15</div>
+        <div class="explanation">
+            1. الشرط <code>a > b</code> (5 > 10) خطأ. نذهب لما بعد النقطتين.<br>
+            2. نحن الآن في التعبير: <code>(b > c ? b : c)</code>.<br>
+            3. الشرط <code>b > c</code> (10 > 15) خطأ.<br>
+            4. نأخذ القيمة بعد النقطتين وهي <code>c</code> أي <strong>15</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 17 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">17</div> المنطق AND مع الصفر</div>
+        <div class="code-block">int a = 0, b = 1;<br>if(a &amp;&amp; b) cout &lt;&lt; 1;<br>else cout &lt;&lt; 0;</div>
+        <div class="answer-box">الإجابة الصحيحة: 0</div>
+        <div class="explanation">
+            في C++، الرقم 0 يعتبر **False**. أي قيمة غير صفر تعتبر **True**.<br>
+            العملية <code>0 && 1</code> بما أن الأول 0، فإن النتيجة كلها **False**. لذا يطبع 0.
+        </div>
+    </div>
+
+    <!-- السؤال 18 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">18</div> جمع الأعداد الفردية</div>
+        <div class="code-block">int s = 0;<br>for(int i=1; i&lt;=5; i+=2) s += i;<br>cout &lt;&lt; s;</div>
+        <div class="answer-box">الإجابة الصحيحة: 9</div>
+        <div class="explanation">
+            الحلقة تبدأ من 1 وتزيد 2: الأرقام هي <strong>1, 3, 5</strong>.<br>
+            المجموع: 1 + 3 + 5 = <strong>9</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 19 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">19</div> Switch مع حروف</div>
+        <div class="code-block">char c = 'b';<br>switch(c) {<br>  case 'a': cout&lt;&lt;1; break;<br>  default: cout&lt;&lt;0; break;<br>}</div>
+        <div class="answer-box">الإجابة الصحيحة: 0</div>
+        <div class="explanation">
+            قيمة <code>c</code> هي <strong>'b'</strong>. لا يوجد <code>case</code> للحرف 'b'. لذلك يتم تنفيذ أمر <code>default:</code> ويطبع <strong>0</strong>.
+        </div>
+    </div>
+
+    <!-- السؤال 20 -->
+    <div class="card">
+        <div class="q-title"><div class="q-number">20</div> جمع عناصر المصفوفة</div>
+        <div class="code-block">int arr[] = {1, 2, 3, 4, 5};<br>cout &lt;&lt; arr[2] + arr[4];</div>
+        <div class="answer-box">الإجابة الصحيحة: 8</div>
+        <div class="explanation">
+            <ul>
+                <li><code>arr[2]</code> هو العنصر الثالث (رقم 3).</li>
+                <li><code>arr[4]</code> هو العنصر الخامس (رقم 5).</li>
+                <li>المجموع: 3 + 5 = <strong>8</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>تم إعداد هذا الشرح لتثبيت المفاهيم البرمجية الأساسية والمتقدمة</p>
+        <p>&copy; 2023 - قسم البرمجة</p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-AES Step by Step</title>
+<style>
+:root{--bg:#0b0b0d;--card:#141417;--gold:#d4af37;--gold2:#f3d97a;--tx:#e8e6df;--mut:#9a968a;--st:#4fd1c5;--warn:#ff7a7a;--ln:#2a2a2f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1a1608,var(--bg) 45%);color:var(--tx);font:17px/1.9 "Segoe UI",Tahoma,sans-serif;text-align:left}
+.w{max-width:940px;margin:auto;padding:0 16px 60px}
+header{padding:56px 0 10px}
+h1{font-size:clamp(2.4rem,8vw,4rem);margin:0;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:3px}
+header p{color:var(--mut);margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+nav a{color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:0 14px;text-decoration:none;font-size:.9rem}
+nav a:hover{background:var(--gold);color:#000}
+section{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:24px;margin:26px 0}
+h2{color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:8px;margin:0 0 16px;font-size:1.4rem}
+h2 em{font-style:normal;background:var(--gold);color:#000;border-radius:8px;padding:0 10px;margin-right:10px}
+h3{color:var(--gold2);margin:26px 0 6px}
+.ar{direction:rtl;text-align:left;margin:6px 0}
+.st{border-left:4px solid var(--gold);background:#0e0e11;border-radius:10px;padding:10px 16px;margin:16px 0}
+.st h4{margin:0 0 4px;color:var(--gold);font-size:1.05rem}
+.st h4 span{display:inline-block;background:var(--gold);color:#000;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:10px;font-size:.95rem}
+.sy{direction:rtl;text-align:left;background:#0d2422;border:1px solid var(--st);border-left:6px solid var(--st);border-radius:12px;padding:8px 16px;margin:14px 0}
+.sy b{color:var(--st)}
+.wr{direction:rtl;text-align:left;background:#2a1313;border:1px solid var(--warn);border-left:6px solid var(--warn);border-radius:12px;padding:8px 16px;margin:14px 0}
+.wr b{color:var(--warn)}
+.gw{overflow-x:auto}
+table.g{direction:ltr;border-collapse:separate;border-spacing:4px 3px;margin:8px 0}
+.g th{text-align:left;font:600 13px Consolas,monospace;color:var(--mut);white-space:nowrap;padding-right:12px;min-width:110px}
+.g td{min-width:46px;height:34px;text-align:center;font:700 16px Consolas,monospace;background:#000;border:1px solid #6b5a1c;color:var(--gold2);border-radius:6px}
+.g tr.i td{background:none;border-color:transparent;color:var(--mut);font-size:13px;height:22px}
+.g tr.t td{color:var(--st);border-color:var(--st)}
+.g tr.p td{background:none;border-color:transparent;color:var(--mut);font-size:12px;height:22px}
+.g tr.r td{background:#241e08;border:2px solid var(--gold);color:#fff}
+.g tr.x td{border-top:3px solid var(--gold)}
+.g td.n{background:none;border:0;color:var(--st);text-align:left;white-space:nowrap;font-size:14px;padding-left:8px}
+.road{display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:ltr;margin:14px 0}
+.road b{background:#000;border:2px solid var(--gold);border-radius:10px;padding:2px 12px;font-size:.95rem;color:var(--gold2)}
+.road b.o{border-color:var(--st);color:var(--st)}
+.road i{color:var(--gold);font-style:normal;font-size:1.3rem}
+.q{direction:rtl;text-align:left;background:#000;border:2px solid var(--gold);border-radius:14px;padding:10px 18px}
+.dg{display:block;width:100%;max-width:600px;margin:18px 0;background:#07070a;border:1px solid var(--gold);border-radius:14px}
+.bx{fill:#000;stroke:#d4af37;stroke-width:2}.xr{fill:#000;stroke:#4fd1c5;stroke-width:2}
+.ln{stroke:#d4af37;stroke-width:2;fill:none;marker-end:url(#ah)}.nl{stroke:#d4af37;stroke-width:2;fill:none}.pl{stroke:#4fd1c5;stroke-width:2}
+.tx{fill:#e8e6df;font:700 15px "Segoe UI",Tahoma,sans-serif;text-anchor:middle}
+.v{fill:#f3d97a;font:700 14px Consolas,monospace}.e{text-anchor:end}.m{text-anchor:middle}
+.fin{border:2px solid var(--gold);background:linear-gradient(135deg,#241e08,#000);border-radius:14px;padding:12px;font-size:1.3rem;font-family:Consolas,monospace;margin:16px 0}
+li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,max-content) minmax(230px,1fr);gap:18px;align-items:start;margin:10px 0}
+.cols>div:first-child{min-width:0}
+.ex{direction:rtl;text-align:right;background:#0d2422;border:1px solid var(--st);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.8}
+.ex b{display:block;color:var(--st);margin-bottom:2px}
+.ex ol{margin:0;padding-right:20px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.w{max-width:1100px!important}
+.g td{min-width:40px!important;height:32px!important;font-size:15px!important}
+.g th{min-width:96px!important;font-size:12px!important}
+.copy{margin:40px 0 10px;padding:18px;text-align:center;border-top:2px solid var(--gold);color:var(--mut);font-size:15px;line-height:1.9}
+.copy b{color:var(--gold2)}
+.copy span{display:block;color:var(--gold);letter-spacing:2px;font-size:13px;margin-top:4px}
+.note{margin:30px 0 0;padding:14px 18px;direction:rtl;text-align:right;background:#1a1608;border:1px solid var(--gold);border-right:6px solid var(--gold);border-radius:12px;color:var(--tx);font-size:15px;line-height:1.9}
+.note b{color:var(--gold2)}
+.gd{fill:#d4af37;stroke:#d4af37;stroke-width:2}.gk{fill:#000;font:700 15px "Segoe UI",Tahoma,sans-serif;text-anchor:middle}
+.ds{stroke:#4fd1c5;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#ah)}
+.mx{display:inline-grid;grid-template-columns:repeat(2,minmax(34px,auto));gap:4px 14px;border:2px solid var(--gold2);border-top-color:transparent;border-bottom-color:transparent;border-radius:8px;padding:4px 12px;margin:4px 6px;direction:ltr;font:700 18px Consolas,monospace;color:var(--gold2);text-align:center;vertical-align:middle}
+.mx i{font-style:normal}.mx.w{font-size:15px;gap:10px 30px;padding:6px 16px}
+.mr{display:flex;flex-wrap:wrap;align-items:center;gap:4px;direction:ltr;margin:8px 0}
+.mr .op{font:700 22px Consolas,monospace;color:var(--gold);margin:0 4px}.mr .lb{color:var(--mut);font:600 14px Consolas,monospace}
+.gt{direction:ltr;text-align:left;color:var(--gold2);font:700 14px Consolas,monospace;margin:10px 0 2px}
+.tag{display:inline-block;background:var(--gold);color:#000;border-radius:8px;padding:0 10px;margin-right:10px;font-size:.95rem}
+table.sm{direction:ltr;border-collapse:collapse;width:100%;font-size:15px}.sm th,.sm td{border:1px solid var(--gold);padding:4px 10px;text-align:center;direction:ltr}.sm th{background:#241e08;color:var(--gold2);direction:rtl}
+.g td.n,.g tr.r td.n{direction:rtl;text-align:left!important;background:none!important;border:0!important;color:#4fd1c5!important;font-size:13px!important;white-space:nowrap}
+.g td.hl{background:var(--gold)!important;color:#000!important}
+</style>
+<script>
+function GS(rows){var h='<div class="gw"><table class="g">';rows.forEach(function(r){var b=r[1],t=b.indexOf(' ')>-1?b.split(' '):b.split('');h+='<tr class="'+(r[2]||'')+'"><th>'+r[0]+'</th>'+t.map(function(x){return x.slice(-1)==='*'?'<td class="hl">'+x.slice(0,-1)+'</td>':'<td>'+x+'</td>'}).join('')+(r[3]?'<td class="n" colspan="14">'+r[3]+'</td>':'')+'</tr>'});return h+'</table></div>'}
+function G(rows){document.write(GS(rows))}
+function X(rows,ar){var g;if(rows.parts){g=rows.parts.map(function(p){return typeof p==='string'?p:GS(p)}).join('')}else g=GS(rows);return '<div class="cols"><div>'+g+'</div><div class="ex"><b>التعليمة</b>'+ar+'</div></div>'}
+function B(rows,ar){document.write(X(rows,ar))}
+function P(n,t,rows,ar){document.write('<div class="st"><h4><span>'+n+'</span>'+t+'</h4>'+X(rows,ar)+'</div>')}
+</script>
+</head>
+<body><div class="w">
+<header><h1>S-AES</h1>
+<p>Simplified Advanced Encryption Standard </p>
+
+<nav><a href="#a">1 الخريطة</a><a href="#b">2 الأساسيات</a><a href="#c">3 المعطى</a><a href="#d">4 الرسم</a><a href="#q">5 السؤال</a><a href="#k">6 المفاتيح</a><a href="#e">7 التشفير</a><a href="#f">8 فك التشفير</a><a href="#z">9 ملخص</a></nav></header>
+<section id="a"><h2><em>1</em>الخريطة الكاملة</h2>
+<p class="ar">S-AES نسخة مصغّرة من AES الحقيقية للتعليم. النص 16 بت (4 أرقام هكسا)، والمفتاح 16 بت، وفيها جولتين.</p>
+<h3>توليد المفاتيح</h3>
+<div class="road"><b class="o">K0</b><i>→</i><b>w0 , w1</b><i>→</i><b>w2 , w3 = K1</b><i>→</i><b>w4 , w5 = K2</b></div>
+<h3>التشفير</h3>
+<div class="road"><b class="o">P</b><i>→</i><b>Add Key K0</b><i>→</i><b>Nibble Sub</b><i>→</i><b>Shift Row</b><i>→</i><b>Mix Columns</b><i>→</i><b>Add Key K1</b><i>→</i><b>Nibble Sub</b><i>→</i><b>Shift Row</b><i>→</i><b>Add Key K2</b><i>→</i><b class="o">C</b></div>
+<div class="sy"><b>انتبه:</b> الجولة الأولى فيها 4 عمليات، والجولة الثانية بدون Mix Columns</div></section>
+<section id="b"><h2><em>2</em>الأساسيات</h2>
+<h3><b class="tag">2.1</b>النبل والهكسا</h3>
+<script>
+B({"parts": [[["hex", "0 1 2 3 4 5 6 7 8 9 A B C D E F", "i"], ["bits", "0000 0001 0010 0011 0100 0101 0110 0111 1000 1001 1010 1011 1100 1101 1110 1111", "t"]]]},"<ol><li>النبل = 4 بتات = رقم هكسا واحد.</li><li>النص 16 بت = 4 نبلات، مثلاً 0F50.</li><li>نحوّل كل رقم لـ 4 بتات والعكس حسب الجدول.</li></ol>");
+</script>
+<h3><b class="tag">2.2</b>عملية XOR</h3>
+<script>
+B([["5", "0101", ""], ["B", "1011", ""], ["5 ⊕ B", "1110", "r x", "E"]],"<ol><li>نكتب الرقمين سطر تحت سطر بالثنائي.</li><li>XOR بت تحت بت: مختلفين 1، متشابهين 0.</li><li>نحوّل الناتج لهكسا.</li></ol>");
+</script>
+<h3><b class="tag">2.3</b>مصفوفة الحالة</h3>
+<script>
+B({"parts": ["<div class=\"mr\"><span class=\"lb\">نص 16 بت</span><span class=\"op\">=</span><span class=\"lb\">N0 N1 N2 N3</span></div>", "<div class=\"mr\"><span class=\"lb\">المصفوفة</span><span class=\"op\">=</span><span class=\"mx\"><i>N0</i><i>N2</i><i>N1</i><i>N3</i></span></div>", "<div class=\"gt\">مثال: P = 7B5A</div>", "<div class=\"mr\"><span class=\"lb\">N0 N1 N2 N3 =</span><span class=\"lb\">7 B 5 A</span></div>", "<div class=\"mr\"><span class=\"mx\"><i>7</i><i>5</i><i>B</i><i>A</i></span></div>"]},"<ol><li>النبلات N0 N1 N2 N3 بنرتبها بمصفوفة 2×2 <b>بالعمود</b>.</li><li>N0 فوق N1 بالعمود الأول، وN2 فوق N3 بالعمود الثاني.</li><li>هيك 7B5A بتصير المصفوفة المرسومة.</li></ol>");
+</script>
+<h3><b class="tag">2.4</b>RotWord وShiftRow</h3>
+<script>
+B({"parts": ["<div class=\"gt\">RotWord (على بايت)</div>", "<div class=\"mr\"><span class=\"lb\">07</span><span class=\"op\">→</span><span class=\"lb\">70</span></div>", "<div class=\"gt\">ShiftRow (على المصفوفة)</div>", "<div class=\"mr\"><span class=\"mx\"><i>N0</i><i>N2</i><i>N1</i><i>N3</i></span><span class=\"op\">→</span><span class=\"mx\"><i>N0</i><i>N2</i><i>N3</i><i>N1</i></span></div>", "<div class=\"gt\">مثال</div>", "<div class=\"mr\"><span class=\"mx\"><i>B</i><i>1</i><i>9</i><i>5</i></span><span class=\"op\">→</span><span class=\"mx\"><i>B</i><i>1</i><i>5</i><i>9</i></span></div>"]},"<ol><li>RotWord: نبدّل مكان نبلي البايت (07 تصير 70).</li><li>ShiftRow: السطر الأول ثابت، ونبدّل مكان نبلي السطر الثاني.</li><li>يعني N1 وN3 بيتبادلوا.</li></ol>");
+</script>
+<h3><b class="tag">2.5</b>قراءة جدول SubNibbles</h3>
+<script>
+B([["nibble", "7"], ["bits", "0 1 1 1"], ["row: b1 b2", "0 1 · ·", "", "السطر 1 (01)"], ["col: b3 b4", "· · 1 1", "", "العمود 3 (11)"], ["S[1][3]", "5", "r", "7 تتحول لـ 5"]],"<ol><li>نحوّل النبل لـ 4 بتات.</li><li><b>أول بتين = السطر</b>، و<b>آخر بتين = العمود</b>.</li><li>نقرأ الرقم من تقاطعهم بجدول S.</li></ol>");
+</script>
+<h3><b class="tag">2.6</b>الضرب بالعدد 2 و4</h3>
+<div class="sy"><b>شو معنى الضرب هون؟</b> بـ Mix Columns بنضرب أرقام هكسا بالأعداد 1 و4  هالضرب مو ضرب عادي، بننفذو بالإزاحة على البتات.</div><div class="sy"><b>القاعدة:</b><ol><li>الضرب بـ 1: الرقم نفسو.</li><li>الضرب بـ 2: نزيح البتات خانة لليسار.</li><li>قبل الإزاحة نشوف <b>خانة اليسار</b> (أول خانة من اليسار): إذا كانت 1، بعد الإزاحة نجمع الناتج (XOR) مع <code>0011</code>، وهاد اسمو تصحيح. وإذا كانت 0 ما منساوي شي.</li><li>الضرب بـ 4: نعمل خطوة الضرب بـ 2 مرتين ورا بعض.</li></ol></div><div class="wr"><b>انتبه:</b> نشوف خانة اليسار <b>قبل</b> الإزاحة مو بعدها. والإزاحة الثانية بالضرب بـ 4 بتنعمل على ناتج الإزاحة الأولى.</div><div class="sy"><b>ليش 0011؟</b> الرقم لازم يضل 4 خانات. لما نزيح وتطلع من اليسار خانة 1، بنعوّضها بالقيمة 0011 حتى يضل الناتج ضمن 4 بتات.</div><script>
+B({"parts": ["<div class=\"gt\">Example 1:  2 · 3</div>", [["x = 3", "0 0 1 1", ""], ["× 2  ←", "0 1 1 0", "", "خانة اليسار 0: ما منساوي شي"], ["= 2 · 3", "0 1 1 0", "r x", "6"]]]},"<ol><li>نكتب الرقم بالثنائي: 3 = 0011.</li><li>نزيحو خانة لليسار: 0110.</li><li>خانة اليسار قبل الإزاحة كانت 0، فما منساوي شي.</li><li>الناتج 0110 = 6.</li></ol>");
+</script>
+<script>
+B({"parts": ["<div class=\"gt\">Example 2:  2 · B</div>", [["x = B", "1 0 1 1", ""], ["× 2  ←", "0 1 1 0", "", "خانة اليسار 1: نجمع 0011 (تصحيح)"], ["⊕ 0011", "0 1 0 1", ""], ["= 2 · B", "0 1 0 1", "r x", "5"]]]},"<ol><li>B = 1011.</li><li>نزيحو خانة لليسار: 0110.</li><li>خانة اليسار قبل الإزاحة كانت 1، فنجمع (XOR) الناتج مع <code>0011</code>.</li><li>0110 ⊕ 0011 = 0101 = 5.</li></ol>");
+</script>
+<script>
+B({"parts": ["<div class=\"gt\">Example 3:  4 · B</div>", [["x = B", "1 0 1 1", ""], ["× 2  ←", "0 1 1 0", "", "خانة اليسار 1: نجمع 0011 (تصحيح)"], ["⊕ 0011", "0 1 0 1", ""], ["× 2  ←", "1 0 1 0", "", "خانة اليسار 0: ما منساوي شي"], ["= 4 · B", "1 0 1 0", "r x", "A"]]]},"<ol><li>4 = 2 × 2، فنعمل نفس الخطوة مرتين ورا بعض.</li><li>الإزاحة الأولى: خانة اليسار 1، فنجمع 0011 ونوصل لـ 0101.</li><li>الإزاحة الثانية على الناتج (مو على B): خانة اليسار 0، فما منساوي شي.</li><li>الناتج 1010 = A.</li></ol>");
+</script>
+</section>
+<section id="c"><h2><em>3</em>شو معطى وشو مطلوب</h2>
+<p class="ar"><b>معطى:</b> النص P، المفتاح K0، الثوابت RCon[1] وRCon[2]، جدول SubNibbles، ومصفوفة الخلط.</p>
+<p class="ar"><b>مطلوب:</b> t2 وt4، الكلمات w2 إلى w5، المفاتيح K1 وK2، كل مراحل التشفير، والنص المشفّر C.</p>
+<div class="wr"><b>انتبه:</b> لازم تحوّل P وK0 من ثنائي لهكسا قبل ما تبدأ: كل 4 بتات = رقم هكسا.</div></section>
+<section id="d"><h2><em>4</em>رموز الرسم</h2>
+<svg class="dg" viewBox="0 0 700 150"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker></defs><rect class="bx" x="20" y="20" width="150" height="38" rx="8"/><text class="tx" x="95" y="45">Nibble Sub</text><text class="tx" x="95" y="90" style="font-size:13px">مستطيل = عملية</text><text class="tx" x="95" y="110" style="font-size:13px">على الحالة</text><rect class="xr" x="200" y="20" width="150" height="38" rx="8"/><text class="tx" x="275" y="45">K1 = E6E1</text><text class="tx" x="275" y="90" style="font-size:13px">مفتاح يدخل XOR</text><text class="tx" x="275" y="110" style="font-size:13px">مع الحالة</text><circle class="xr" cx="415" cy="39" r="16"/><path class="pl" d="M406 39H424M415 30V48"/><text class="tx" x="415" y="90" style="font-size:13px">دائرة ⊕ = XOR</text><text class="tx" x="415" y="110" style="font-size:13px">بين رقمين</text><path class="ln" d="M490 39H670"/><text class="v m" x="580" y="30" style="font-size:12px">0101 = 5</text><text class="tx" x="580" y="90" style="font-size:13px">السهم = اتجاه الحالة</text><text class="tx" x="580" y="110" style="font-size:13px">وقيمتها: ثنائي = هكسا</text></svg><p class="ar">نرسم من فوق لتحت: كل عملية بمستطيل، والمفتاح بمستطيل ملوّن على اليمين، وعلى كل سهم قيمة الحالة بالثنائي والهكسا.</p></section>
+<section id="q"><h2><em>5</em>السؤال الامتحاني</h2>
+<div class="q"><p>أوجد النص المشفّر C باستخدام S-AES بفرض أن:</p>
+<p>P = <code>0000 1111 0101 0000</code></p><p>K = <code>0011 1111 0000 0111</code></p><p>RCon[1] = 80 ، RCon[2] = 30</p><div class="mr"><span class="lb">مصفوفة Mix Columns =</span><span class="mx"><i>1</i><i>4</i><i>4</i><i>1</i></span></div></div>
+<h3>تحويل المعطيات</h3>
+<script>
+B({"parts": [[["P bits", "0000 1111 0101 0000", ""], ["P hex", "0 F 5 0", "r"], ["K bits", "0011 1111 0000 0111", ""], ["K0 hex", "3 F 0 7", "r"]], "<div class=\"mr\"><span class=\"lb\">P =</span><span class=\"mx\"><i>0</i><i>5</i><i>F</i><i>0</i></span><span class=\"lb\">&nbsp;&nbsp;K0 =</span><span class=\"mx\"><i>3</i><i>0</i><i>F</i><i>7</i></span></div>"]},"<ol><li>نقسم كل 16 بت لأربع مجموعات (4 بتات).</li><li>كل مجموعة = رقم هكسا: P = 0F50 وK0 = 3F07.</li><li>نرتبهم بمصفوفة بالعمود (N0 فوق N1، وN2 فوق N3).</li></ol>");
+</script>
+<h3>جدول SubNibbles</h3>
+<script>
+B([["S", "00 01 10 11", "i"], ["00", "9 4 A B"], ["01", "D 1 B 5"], ["10", "6 2 D 3"], ["11", "C E F 7"]],"<ol><li>هاد جدول SubNibbles المعطى بالسؤال.</li><li>أول بتين = السطر، وآخر بتين = العمود.</li></ol>");
+</script>
+</section>
+<section id="k"><h2><em>6</em>توليد المفاتيح K1 وK2</h2>
+<svg class="dg" viewBox="0 0 760 430" style="max-width:720px"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker></defs><rect class="bx" x="210" y="70" width="140" height="50" rx="8"/><text class="tx" x="280" y="101">w0 = 3F</text><rect class="bx" x="410" y="70" width="140" height="50" rx="8"/><text class="tx" x="480" y="101">w1 = 07</text><rect class="xr" x="610" y="70" width="130" height="50" rx="8"/><text class="tx" x="675" y="101">K0 = 3F07</text><rect class="bx" x="20" y="140" width="130" height="50" rx="8"/><text class="tx" x="85" y="171">t2 = D9</text><rect class="gd" x="210" y="210" width="140" height="50" rx="8"/><text class="gk" x="280" y="241">w2 = E6</text><rect class="gd" x="410" y="210" width="140" height="50" rx="8"/><text class="gk" x="480" y="241">w3 = E1</text><rect class="xr" x="610" y="210" width="130" height="50" rx="8"/><text class="tx" x="675" y="241">K1 = E6E1</text><rect class="bx" x="20" y="280" width="130" height="50" rx="8"/><text class="tx" x="85" y="311">t4 = 7F</text><rect class="gd" x="210" y="350" width="140" height="50" rx="8"/><text class="gk" x="280" y="381">w4 = 99</text><rect class="gd" x="410" y="350" width="140" height="50" rx="8"/><text class="gk" x="480" y="381">w5 = 78</text><rect class="xr" x="610" y="350" width="130" height="50" rx="8"/><text class="tx" x="675" y="381">K2 = 9978</text><circle class="xr" cx="280" cy="165" r="16"/><path class="pl" d="M271 165H289 M280 156V174"/><circle class="xr" cx="480" cy="165" r="16"/><path class="pl" d="M471 165H489 M480 156V174"/><circle class="xr" cx="280" cy="305" r="16"/><path class="pl" d="M271 305H289 M280 296V314"/><circle class="xr" cx="480" cy="305" r="16"/><path class="pl" d="M471 305H489 M480 296V314"/><path class="ln" d="M280 120V149"/><path class="ln" d="M150 165H264"/><path class="ln" d="M280 181V210"/><path class="ln" d="M480 120V149"/><path class="ln" d="M335 210V165H464"/><path class="ln" d="M480 181V210"/><path class="ln" d="M280 260V289"/><path class="ln" d="M150 305H264"/><path class="ln" d="M280 321V350"/><path class="ln" d="M480 260V289"/><path class="ln" d="M335 350V305H464"/><path class="ln" d="M480 321V350"/><path class="ln" d="M550 95H610"/><path class="ln" d="M550 235H610"/><path class="ln" d="M550 375H610"/><path class="ds" d="M480 70V40H130V140"/><path class="ds" d="M535 260V275H130V280"/><text class="v m" x="305" y="33" style="font-size:12px;fill:#4fd1c5">t2 = SubWord(RotWord(w1)) ⊕ RCon[1]</text><text class="v m" x="200" y="269" style="font-size:11px;fill:#4fd1c5">Rot·Sub·⊕RCon[2]</text><text class="tx" x="70" y="100" style="fill:#4fd1c5;font-size:13px">معطاة ←</text></svg><div class="sy"><b>كيف تقرأ الرسم:</b> السهم الذهبي بينزل من كل w، ومعو الرقم اللي من اليسار، وبيدخلوا دائرة XOR، والناتج بينزل ويصير الكلمة اللي تحتها. السهم المتقطع التركوازي بيبيّن إنو t بتتحسب من w الأخيرة بدوران واستبدال وثابت الجولة. والمفتاح K هو كلمتين جنب بعض.</div>
+<h3>جدول الملخص</h3>
+<div class="gw"><table class="sm"><tr><th>الرمز</th><th>القانون</th><th>بالأرقام</th><th>الناتج</th></tr><tr><td>t2</td><td>SubWord(RotWord(w1)) ⊕ RCon[1]</td><td>Sub(70) = 59 ، 59 ⊕ 80</td><td><b>D9</b></td></tr><tr><td>w2</td><td>t2 ⊕ w0</td><td>D9 ⊕ 3F</td><td><b>E6</b></td></tr><tr><td>w3</td><td>w2 ⊕ w1</td><td>E6 ⊕ 07</td><td><b>E1</b></td></tr><tr><td>K1</td><td>w2 w3</td><td>E6 E1</td><td><b>E6E1</b></td></tr><tr><td>t4</td><td>SubWord(RotWord(w3)) ⊕ RCon[2]</td><td>Sub(1E) = 4F ، 4F ⊕ 30</td><td><b>7F</b></td></tr><tr><td>w4</td><td>t4 ⊕ w2</td><td>7F ⊕ E6</td><td><b>99</b></td></tr><tr><td>w5</td><td>w3 ⊕ w4</td><td>E1 ⊕ 99</td><td><b>78</b></td></tr><tr><td>K2</td><td>w4 w5</td><td>99 78</td><td><b>9978</b></td></tr></table></div><h3>الخطوات</h3>
+<script>
+P(1,"تقسيم K0",[["K0", "3 F 0 7"], ["w0", "3 F", "r"], ["w1", "0 7", "r"]],"<ol><li>K0 = 3F07 بيتقسم لبايتين.</li><li>أول بايت w0 = 3F، وتاني بايت w1 = 07.</li></ol>");
+P(2,"RotWord(w1)",[["w1", "0 7"], ["RotWord", "7 0", "r"]],"<ol><li>نبدّل مكان النبلين.</li><li>07 تصير 70.</li></ol>");
+P(3,"SubWord(70)",[["input", "7 0", ""], ["bits", "0111 0000", ""], ["row (b1 b2)", "01 00", ""], ["col (b3 b4)", "11 00", ""], ["S", "5 9", "r"]],"<ol><li>نطبّق جدول S على كل نبل لحاله.</li><li>7: السطر 01 والعمود 11 ← 5.</li><li>0: السطر 00 والعمود 00 ← 9.</li><li>الناتج 59.</li></ol>");
+P(4,"⊕ RCon[1] ← t2",[["SubWord", "0101 1001", ""], ["RCon[1]", "1000 0000", ""], ["t2", "1101 1001", "r x"], ["hex", "D 9", ""]],"<ol><li>نكتب الناتج 59 والثابت 80 بالثنائي.</li><li>XOR بت تحت بت.</li><li>t2 = D9.</li></ol>");
+P(5,"w2 = t2 ⊕ w0",[["t2", "1101 1001", ""], ["w0", "0011 1111", ""], ["w2", "1110 0110", "r x"], ["hex", "E 6", ""]],"<ol><li>بالرسم: السهم من w0 بينزل، ومعو t2 من اليسار، وبيدخلوا دائرة XOR.</li><li>الناتج بينزل ويصير w2 = E6.</li></ol>");
+P(6,"w3 = w2 ⊕ w1 ثم K1",[["w2", "1110 0110", ""], ["w1", "0000 0111", ""], ["w3", "1110 0001", "r x"], ["K1", "E6 E1", "r"]],"<ol><li>بالرسم: w1 بينزل ومعو w2 بيدخلوا دائرة XOR.</li><li>الناتج w3 = E1.</li><li>K1 = w2 w3 = E6E1.</li></ol>");
+P(7,"RotWord(w3)",[["w3", "E 1"], ["RotWord", "1 E", "r"]],"<ol><li>نبدّل مكان نبلي w3.</li><li>E1 تصير 1E.</li></ol>");
+P(8,"SubWord(1E)",[["input", "1 E", ""], ["bits", "0001 1110", ""], ["row (b1 b2)", "00 11", ""], ["col (b3 b4)", "01 10", ""], ["S", "4 F", "r"]],"<ol><li>1: السطر 00 والعمود 01 ← 4.</li><li>E: السطر 11 والعمود 10 ← F.</li><li>الناتج 4F.</li></ol>");
+P(9,"⊕ RCon[2] ← t4",[["SubWord", "0100 1111", ""], ["RCon[2]", "0011 0000", ""], ["t4", "0111 1111", "r x"], ["hex", "7 F", ""]],"<ol><li>XOR بين 4F وRCon[2] = 30.</li><li>t4 = 7F.</li></ol>");
+P(10,"w4 = t4 ⊕ w2",[["t4", "0111 1111", ""], ["w2", "1110 0110", ""], ["w4", "1001 1001", "r x"], ["hex", "9 9", ""]],"<ol><li>بالرسم: w2 بينزل ومعو t4 من اليسار، وبيدخلوا دائرة XOR.</li><li>الناتج w4 = 99.</li></ol>");
+P(11,"w5 = w3 ⊕ w4 ثم K2",[["w3", "1110 0001", ""], ["w4", "1001 1001", ""], ["w5", "0111 1000", "r x"], ["K2", "9 9 7 8", "r"]],"<ol><li>بالرسم: w3 بينزل ومعو w4 بيدخلوا دائرة XOR.</li><li>الناتج w5 = 78.</li><li>K2 = w4 w5 = 9978.</li></ol>");
+</script>
+</section>
+<section id="e"><h2><em>7</em>التشفير</h2>
+<svg class="dg" viewBox="0 0 700 990"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker></defs><rect class="xr" x="135" y="20" width="230" height="40" rx="8"/><text class="tx" x="250" y="46">P = 0F50</text><path class="ln" d="M250 60V116"/><text class="v" x="262" y="90">0000 1111 0101 0000 = 0F50</text><rect class="bx" x="135" y="116" width="230" height="40" rx="8"/><text class="tx" x="250" y="142">Add Round Key</text><rect class="xr" x="470" y="119" width="190" height="34" rx="8"/><text class="tx" x="565" y="141">K0 = 3F07</text><path class="ln" d="M470 136H367"/><path class="ln" d="M250 156V212"/><text class="v" x="262" y="186">0011 0000 0101 0111 = 3057</text><rect class="bx" x="135" y="212" width="230" height="40" rx="8"/><text class="tx" x="250" y="238">Nibble Substitution</text><path class="ln" d="M250 252V308"/><text class="v" x="262" y="282">1011 1001 0001 0101 = B915</text><rect class="bx" x="135" y="308" width="230" height="40" rx="8"/><text class="tx" x="250" y="334">Shift Row</text><path class="ln" d="M250 348V404"/><text class="v" x="262" y="378">1011 0101 0001 1001 = B519</text><rect class="bx" x="135" y="404" width="230" height="40" rx="8"/><text class="tx" x="250" y="430">Mix Columns</text><path class="ln" d="M250 444V500"/><text class="v" x="262" y="474">1100 1111 0011 1101 = CF3D</text><rect class="bx" x="135" y="500" width="230" height="40" rx="8"/><text class="tx" x="250" y="526">Add Round Key</text><rect class="xr" x="470" y="503" width="190" height="34" rx="8"/><text class="tx" x="565" y="525">K1 = E6E1</text><path class="ln" d="M470 520H367"/><path class="ln" d="M250 540V596"/><text class="v" x="262" y="570">0010 1001 1101 1100 = 29DC</text><rect class="bx" x="135" y="596" width="230" height="40" rx="8"/><text class="tx" x="250" y="622">Nibble Substitution</text><path class="ln" d="M250 636V692"/><text class="v" x="262" y="666">1010 0010 1110 1100 = A2EC</text><rect class="bx" x="135" y="692" width="230" height="40" rx="8"/><text class="tx" x="250" y="718">Shift Row</text><path class="ln" d="M250 732V788"/><text class="v" x="262" y="762">1010 1100 1110 0010 = ACE2</text><rect class="bx" x="135" y="788" width="230" height="40" rx="8"/><text class="tx" x="250" y="814">Add Round Key</text><rect class="xr" x="470" y="791" width="190" height="34" rx="8"/><text class="tx" x="565" y="813">K2 = 9978</text><path class="ln" d="M470 808H367"/><path class="ln" d="M250 828V884"/><text class="v" x="262" y="858">0011 0101 1001 1010 = 359A</text><rect class="xr" x="135" y="884" width="230" height="40" rx="8"/><text class="tx" x="250" y="910">C = 359A</text></svg><h3>خطوات التشفير</h3>
+<script>
+P(1,"Add Round Key (K0)",{"parts": [[["P", "0000 1111 0101 0000", ""], ["K0", "0011 1111 0000 0111", ""], ["XOR", "0011 0000 0101 0111", "r x"], ["hex", "3 0 5 7", ""]], "<div class=\"mr\"><span class=\"mx\"><i>0</i><i>5</i><i>F</i><i>0</i></span><span class=\"op\">⊕</span><span class=\"mx\"><i>3</i><i>0</i><i>F</i><i>7</i></span><span class=\"op\">=</span><span class=\"mx\"><i>3</i><i>5</i><i>0</i><i>7</i></span></div>"]},"<ol><li>XOR بين P وK0، نبل مع نبل.</li><li>نفس الشي بالمصفوفات: كل خانة مع الخانة المقابلة.</li><li>الناتج 3057.</li></ol>");
+P(2,"Nibble Substitution",{"parts": [[["input", "3 0 5 7", ""], ["bits", "0011 0000 0101 0111", ""], ["row (b1 b2)", "00 00 01 01", ""], ["col (b3 b4)", "11 00 01 11", ""], ["S", "B 9 1 5", "r"]], "<div class=\"mr\"><span class=\"mx\"><i>3</i><i>5</i><i>0</i><i>7</i></span><span class=\"op\">→</span><span class=\"mx\"><i>B</i><i>1</i><i>9</i><i>5</i></span></div>"]},"<ol><li>كل نبل لحاله: أول بتين السطر وآخر بتين العمود.</li><li>نقرأ من جدول السؤال.</li><li>الناتج B915.</li></ol>");
+P(3,"Shift Row",{"parts": ["<div class=\"mr\"><span class=\"mx\"><i>B</i><i>1</i><i>9</i><i>5</i></span><span class=\"op\">→</span><span class=\"mx\"><i>B</i><i>1</i><i>5</i><i>9</i></span></div>", [["قبل (1D)", "B 9 1 5"], ["بعد (1D)", "B 5 1 9", "r"]]]},"<ol><li>السطر الأول ثابت.</li><li>نبدّل نبلي السطر الثاني: 9 مع 5.</li><li>الناتج B519.</li></ol>");
+P(4,"Mix Columns — الفكرة",{"parts": ["<div class=\"mr\"><span class=\"mx\"><i>1</i><i>4</i><i>4</i><i>1</i></span><span class=\"op\">×</span><span class=\"mx\"><i>B</i><i>1</i><i>5</i><i>9</i></span><span class=\"op\">=</span><span class=\"mx w\"><i>1·B ⊕ 4·5</i><i>1·1 ⊕ 4·9</i><i>4·B ⊕ 1·5</i><i>4·1 ⊕ 1·9</i></span></div>"]},"<ol><li>Mix Columns = ضرب مصفوفة ثابتة بمصفوفة الحالة (ضرب مصفوفات عادي).</li><li>كل خانة بالناتج = صف من الثابتة مع عمود من الحالة.</li><li>الضرب هون مو ضرب عادي، والجمع (⊕) هو XOR.</li><li>الضرب بـ 1 = الرقم نفسو، والضرب بـ 4 = إزاحتين (قسم 2.6).</li></ol>");
+P(5,"Mix Columns — حساب الضرب بـ 4",{"parts": ["<div class=\"gt\">4 · 5</div>", [["x = 5", "0 1 0 1", ""], ["× 2  ←", "1 0 1 0", "", "خانة اليسار 0: ما منساوي شي"], ["× 2  ←", "0 1 0 0", "", "خانة اليسار 1: نجمع 0011 (تصحيح)"], ["⊕ 0011", "0 1 1 1", ""], ["= 4 · 5", "0 1 1 1", "r x", "7"]], "<div class=\"gt\">4 · B</div>", [["x = B", "1 0 1 1", ""], ["× 2  ←", "0 1 1 0", "", "خانة اليسار 1: نجمع 0011 (تصحيح)"], ["⊕ 0011", "0 1 0 1", ""], ["× 2  ←", "1 0 1 0", "", "خانة اليسار 0: ما منساوي شي"], ["= 4 · B", "1 0 1 0", "r x", "A"]], "<div class=\"gt\">4 · 9</div>", [["x = 9", "1 0 0 1", ""], ["× 2  ←", "0 0 1 0", "", "خانة اليسار 1: نجمع 0011 (تصحيح)"], ["⊕ 0011", "0 0 0 1", ""], ["× 2  ←", "0 0 1 0", "", "خانة اليسار 0: ما منساوي شي"], ["= 4 · 9", "0 0 1 0", "r x", "2"]], "<div class=\"gt\">4 · 1</div>", [["x = 1", "0 0 0 1", ""], ["× 2  ←", "0 0 1 0", "", "خانة اليسار 0: ما منساوي شي"], ["× 2  ←", "0 1 0 0", "", "خانة اليسار 0: ما منساوي شي"], ["= 4 · 1", "0 1 0 0", "r x", "4"]]]},"<ol><li>نحتاج 4 ضربات بـ 4: 4·5 و4·B و4·9 و4·1.</li><li>كل ضربة = إزاحتين.</li><li>بعد كل إزاحة: إذا الخانة الأخيرة (اليسار) كانت 1 نجمع 0011، وإذا 0 ما منساوي شي.</li></ol>");
+P(6,"Mix Columns — الجمع XOR",{"parts": ["<div class=\"gt\">N0 = 1·B ⊕ 4·5</div>", [["1·B", "1011", ""], ["4·5", "0111", ""], ["XOR", "1100", "r x", "C"]], "<div class=\"gt\">N1 = 4·B ⊕ 1·5</div>", [["4·B", "1010", ""], ["1·5", "0101", ""], ["XOR", "1111", "r x", "F"]], "<div class=\"gt\">N2 = 1·1 ⊕ 4·9</div>", [["1·1", "0001", ""], ["4·9", "0010", ""], ["XOR", "0011", "r x", "3"]], "<div class=\"gt\">N3 = 4·1 ⊕ 1·9</div>", [["4·1", "0100", ""], ["1·9", "1001", ""], ["XOR", "1101", "r x", "D"]], "<div class=\"mr\"><span class=\"lb\">الناتج =</span><span class=\"mx\"><i>C</i><i>3</i><i>F</i><i>D</i></span></div>"]},"<ol><li>لكل خانة نجمع (XOR) الضربتين.</li><li>الناتج مصفوفة جديدة: CF3D.</li></ol>");
+P(7,"Add Round Key (K1)",{"parts": [[["state", "1100 1111 0011 1101", ""], ["K1", "1110 0110 1110 0001", ""], ["XOR", "0010 1001 1101 1100", "r x"], ["hex", "2 9 D C", ""]], "<div class=\"mr\"><span class=\"mx\"><i>C</i><i>3</i><i>F</i><i>D</i></span><span class=\"op\">⊕</span><span class=\"mx\"><i>E</i><i>E</i><i>6</i><i>1</i></span><span class=\"op\">=</span><span class=\"mx\"><i>2</i><i>D</i><i>9</i><i>C</i></span></div>"]},"<ol><li>XOR مع K1.</li><li>الناتج 29DC.</li></ol>");
+P(8,"Nibble Substitution (الجولة 2)",{"parts": [[["input", "2 9 D C", ""], ["bits", "0010 1001 1101 1100", ""], ["row (b1 b2)", "00 10 11 11", ""], ["col (b3 b4)", "10 01 01 00", ""], ["S", "A 2 E C", "r"]], "<div class=\"mr\"><span class=\"mx\"><i>2</i><i>D</i><i>9</i><i>C</i></span><span class=\"op\">→</span><span class=\"mx\"><i>A</i><i>E</i><i>2</i><i>C</i></span></div>"]},"<ol><li>نفس طريقة القراءة من جدول S.</li><li>الناتج A2EC.</li></ol>");
+P(9,"Shift Row",{"parts": ["<div class=\"mr\"><span class=\"mx\"><i>A</i><i>E</i><i>2</i><i>C</i></span><span class=\"op\">→</span><span class=\"mx\"><i>A</i><i>E</i><i>C</i><i>2</i></span></div>", [["قبل (1D)", "A 2 E C"], ["بعد (1D)", "A C E 2", "r"]]]},"<ol><li>نبدّل نبلي السطر الثاني: 2 مع C.</li><li>الناتج ACE2.</li></ol>");
+P(10,"Add Round Key (K2)",{"parts": [[["state", "1010 1100 1110 0010", ""], ["K2", "1001 1001 0111 1000", ""], ["XOR", "0011 0101 1001 1010", "r x"], ["hex", "3 5 9 A", ""]], "<div class=\"mr\"><span class=\"mx\"><i>A</i><i>E</i><i>C</i><i>2</i></span><span class=\"op\">⊕</span><span class=\"mx\"><i>9</i><i>7</i><i>9</i><i>8</i></span><span class=\"op\">=</span><span class=\"mx\"><i>3</i><i>9</i><i>5</i><i>A</i></span></div>"]},"<ol><li>XOR مع K2، وهي آخر خطوة.</li><li>الناتج النهائي 359A.</li></ol>");
+</script>
+<div class="fin">C = 359A</div></section>
+<section id="f"><h2><em>8</em>فك التشفير</h2>
+<p class="ar"></p>
+<div class="road"><b class="o">C</b><i>→</i><b>Add K2</b><i>→</i><b>Inv Shift</b><i>→</i><b>Inv Sub</b><i>→</i><b>Add K1</b><i>→</i><b>Inv Mix</b><i>→</i><b>Inv Shift</b><i>→</i><b>Inv Sub</b><i>→</i><b>Add K0</b><i>→</i><b class="o">P</b></div>
+<h3>المخطط</h3>
+<svg class="dg" viewBox="0 0 700 990"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker></defs><rect class="xr" x="135" y="20" width="230" height="40" rx="8"/><text class="tx" x="250" y="46">C</text><path class="ln" d="M250 60V116"/><text class="v" x="262" y="90">16 bit</text><rect class="bx" x="135" y="116" width="230" height="40" rx="8"/><text class="tx" x="250" y="142">Add Round Key</text><rect class="xr" x="470" y="119" width="190" height="34" rx="8"/><text class="tx" x="565" y="141">K2</text><path class="ln" d="M470 136H367"/><path class="ln" d="M250 156V212"/><text class="v" x="262" y="186">16 bit</text><rect class="bx" x="135" y="212" width="230" height="40" rx="8"/><text class="tx" x="250" y="238">Inv Shift Row</text><path class="ln" d="M250 252V308"/><text class="v" x="262" y="282">16 bit</text><rect class="bx" x="135" y="308" width="230" height="40" rx="8"/><text class="tx" x="250" y="334">Inv Nibble Substitution</text><path class="ln" d="M250 348V404"/><text class="v" x="262" y="378">16 bit</text><rect class="bx" x="135" y="404" width="230" height="40" rx="8"/><text class="tx" x="250" y="430">Add Round Key</text><rect class="xr" x="470" y="407" width="190" height="34" rx="8"/><text class="tx" x="565" y="429">K1</text><path class="ln" d="M470 424H367"/><path class="ln" d="M250 444V500"/><text class="v" x="262" y="474">16 bit</text><rect class="bx" x="135" y="500" width="230" height="40" rx="8"/><text class="tx" x="250" y="526">Inv Mix Columns</text><path class="ln" d="M250 540V596"/><text class="v" x="262" y="570">16 bit</text><rect class="bx" x="135" y="596" width="230" height="40" rx="8"/><text class="tx" x="250" y="622">Inv Shift Row</text><path class="ln" d="M250 636V692"/><text class="v" x="262" y="666">16 bit</text><rect class="bx" x="135" y="692" width="230" height="40" rx="8"/><text class="tx" x="250" y="718">Inv Nibble Substitution</text><path class="ln" d="M250 732V788"/><text class="v" x="262" y="762">16 bit</text><rect class="bx" x="135" y="788" width="230" height="40" rx="8"/><text class="tx" x="250" y="814">Add Round Key</text><rect class="xr" x="470" y="791" width="190" height="34" rx="8"/><text class="tx" x="565" y="813">K0</text><path class="ln" d="M470 808H367"/><path class="ln" d="M250 828V884"/><text class="v" x="262" y="858">16 bit</text><rect class="xr" x="135" y="884" width="230" height="40" rx="8"/><text class="tx" x="250" y="910">P</text></svg><h3>التسلسل</h3>
+<div class="sy"><ol><li>نبدأ من النص المشفّر C ونعمل XOR مع <b>K2</b> (آخر مفتاح).</li><li>Inv Shift Row، وهي نفس Shift Row.</li><li>Inv Nibble Substitution بجدول inv S. هاي بتفك الجولة الثانية.</li><li>XOR مع <b>K1</b>.</li><li>Inv Mix Columns بالمصفوفة <span class="mx"><i>9</i><i>2</i><i>2</i><i>9</i></span>. بتجي هون لأنو الجولة الثانية بالتشفير ما فيها Mix.</li><li>Inv Shift Row ثم Inv Nibble Substitution، وهدول بيفكوا الجولة الأولى.</li><li>XOR مع <b>K0</b> فنرجع للنص الأصلي P.</li></ol></div>
+
+
+<section id="z"><h2><em>9</em>ملخص الامتحان</h2>
+<ol class="ar">
+<li>حوّل P وK0 لهكسا (كل 4 بتات = رقم).</li>
+<li>المفاتيح: t2 = SubWord(RotWord(w1)) ⊕ RCon[1]، وw2 = t2 ⊕ w0، وw3 = w2 ⊕ w1.</li>
+<li>وt4 = SubWord(RotWord(w3)) ⊕ RCon[2]، وw4 = t4 ⊕ w2، وw5 = w3 ⊕ w4.</li>
+<li>K1 = w2w3 ، وK2 = w4w5.</li>
+<li>التشفير: Add K0 ثم (Sub، Shift، Mix، Add K1) ثم (Sub، Shift، Add K2).</li>
+<li>جدول S: أول بتين سطر، وآخر بتين عمود.</li>
+<li>الضرب بـ 4 = إزاحتين، وإذا الخانة الأخيرة قبل الإزاحة 1 نجمع 0011.</li>
+<li>الفك: نفس الخطوات بالعكس مع inv S والمصفوفة <span class="mx"><i>9</i><i>2</i><i>2</i><i>9</i></span>.</li></ol></section>
+<div class="note">
+  <b>تنبيه:</b> الجداول والمثال من محاضرة الدكتورة ومن سؤال امتحاني في دورات سابقة ، والشرح من إعداد <b>يوسف</b> لغرض الدراسة فقط. يرجى مطابقة الجداول مع المعتمد في المنهاج، ولا يتحمل صاحب الملف مسؤولية أي خطأ.
+</div>
+<footer class="copy" dir="rtl">
+  تصميم وإعداد: <b>Yousef Salkho</b> — جميع الحقوق محفوظة©  2026–2027
+  <span>S-AES STEP BY STEP</span>
+</footer>
+</div></body></html>

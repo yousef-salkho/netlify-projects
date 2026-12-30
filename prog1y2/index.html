@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة الثانية المعتمدة - برمجة 1</title>
+    <style>
+        :root {
+            --primary-color: #1e293b;
+            --accent-color: #0f766e;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --code-bg: #1e1e2e;
+            --code-text: #cdd6f4;
+            --output-bg: #f1f5f9;
+            --output-border: #cbd5e1;
+            --output-text: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid #0d9488;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header .author {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            border-right: 5px solid var(--accent-color);
+            padding-right: 15px;
+            margin: 40px 0 20px 0;
+            background-color: #e2e8f0;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .exercise-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .exercise-card h3 {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .problem-statement {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1e293b;
+            background-color: #f0fdf4;
+            padding: 12px;
+            border-right: 4px solid #22c55e;
+            border-radius: 4px;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 15px;
+            border: 1px solid #313244;
+        }
+
+        .output-container {
+            margin: 20px 0;
+        }
+
+        .output-title {
+            font-weight: bold;
+            color: #b45309;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .output-box {
+            background-color: var(--output-bg);
+            border: 1px solid var(--output-border);
+            border-right: 4px solid #b45309;
+            padding: 12px 15px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: var(--output-text);
+            white-space: pre-line;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .memory-trace-zone {
+            background-color: #fdf6e3;
+            border: 1px solid #eee8d5;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .memory-title {
+            font-weight: bold;
+            color: #b58900;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .memory-box-visual {
+            display: flex;
+            gap: 5px;
+            margin: 15px 0;
+            direction: ltr;
+            justify-content: flex-start;
+        }
+
+        .memory-cell {
+            border: 2px solid #586e75;
+            background-color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            min-width: 60px;
+            position: relative;
+        }
+
+        .memory-cell .index-label {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            font-size: 0.75rem;
+            color: #93a1a1;
+        }
+
+        .explanation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .explanation-table th, .explanation-table td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        .explanation-table th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .explanation-table td.code-cell {
+            direction: ltr;
+            text-align: left;
+            font-family: monospace;
+            background-color: #fafafa;
+            color: #b91c1c;
+            width: 30%;
+            font-weight: bold;
+        }
+
+        .mcq-options {
+            margin: 15px 0;
+            list-style-type: none;
+        }
+
+        .mcq-options li {
+            padding: 8px 15px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .mcq-options li.correct {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>المحاضرة الثانية ل برمجة 1 (المصفوفات )</h1>
+        <div class="author">إعداد وتطوير التتبع: يوسف سلخو</div>
+    </header>
+
+    <div class="container">
+
+        <div class="section-title">القسم الأول: التدرج في أساسيات المصفوفات (مستوى مبتدئ)</div>
+
+        <div class="exercise-card">
+            <h3>التمرين الأول: تعريف مصفوفة والوصول المباشر لعناصرها</h3>
+            <div class="problem-statement">
+                اكتب برنامجاً يقوم بتعريف مصفوفة أعداد صحيحة ثابتة تحتوي على الأرقام {10, 20, 30}، ثم يطبع العنصر الأول والعنصر الأخير منها مباشرة دون حلقات.
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int arr[3] = {10, 20, 30};
+    cout << arr[0] << endl;
+    cout << arr[2] << endl;
+    return 0;
+}</code></pre>
+            <div class="output-container">
+                <div class="output-title">الخرج الظاهر على الشاشة:</div>
+                <div class="output-box">10
+30</div>
+            </div>
+
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 حالة الذاكرة (Memory Representation):</div>
+                <p>عند تعريف <code>int arr[3]</code>، يقوم نظام التشغيل بحجز 3 أماكن متتالية في الذاكرة الحية (RAM)، حجم كل مكان هو 4 بايت (لأنه int):</p>
+                <div class="memory-box-visual">
+                    <div class="memory-cell"><span class="index-label">arr[0]</span>10</div>
+                    <div class="memory-cell"><span class="index-label">arr[1]</span>20</div>
+                    <div class="memory-cell"><span class="index-label">arr[2]</span>30</div>
+                </div>
+            </div>
+            
+            <table class="explanation-table">
+                <thead>
+                    <tr>
+                        <th>السطر البرمجي</th>
+                        <th>تتبع المتغيرات وما يحدث خلف الكواليس بالتفصيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="code-cell">int arr[3] = {10, 20, 30};</td><td><strong>إنشاء وتعبئة:</strong> يتم حجز المصفوفة <code>arr</code> بالذاكرة فوراً وإسناد القيمة 10 للفهرس 0، والقيمة 20 للفهرس 1، والقيمة 30 للفهرس 2.</td></tr>
+                    <tr><td class="code-cell">cout << arr[0] << endl;</td><td><strong>قراءة الذاكرة:</strong> يذهب المعالج إلى عنوان الذاكرة الخاص بـ <code>arr</code> عند الإزاحة صفر، فيجد القيمة 10، فيقوم بطباعتها على الشاشة ثم ينزل سطر لـ <code>endl</code>.</td></tr>
+                    <tr><td class="code-cell">cout << arr[2] << endl;</td><td><strong>قراءة الذاكرة:</strong> يقفز المعالج في الذاكرة خانتين ليصل للفهرس 2، فيجد القيمة 30 ويطبعها.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين الثاني: تعديل قيمة عنصر داخل مصفوفة (Overwriting)</h3>
+            <div class="problem-statement">
+                اكتب برنامجاً يعرّف مصفوفة بها الرقم 55، ثم قم بتغيير هذا الرقم برمجياً إلى 99 واطبعه بعد التعديل.
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int myNumbers[1] = {55};
+    myNumbers[0] = 99;
+    cout << myNumbers[0] << endl;
+    return 0;
+}</code></pre>
+            <div class="output-container">
+                <div class="output-title">الخرج الظاهر على الشاشة:</div>
+                <div class="output-box">99</div>
+            </div>
+
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 تتبع خطوة بخطوة في الذاكرة:</div>
+                <p>1. بعد السطر الأول: يتم حجز الخانة وتخزين القيمة الابتدائية: <code>[ 55 ]</code></p>
+                <p>2. بعد السطر الثاني: تتم عملية تعديل ومسح للقيمة القديمة (Overwrite):</p>
+                <div class="memory-box-visual">
+                    <div class="memory-cell"><span class="index-label">myNumbers[0]</span>99</div>
+                </div>
+                <p style="color: #b91c1c; font-size: 0.9rem; margin-top: 5px;">* القيمة 55 حُذفت تماماً من الذاكرة ولا يمكن استعادتها.</p>
+            </div>
+            
+            <table class="explanation-table">
+                <thead>
+                    <tr>
+                        <th>السطر البرمجي</th>
+                        <th>تتبع المتغيرات وما يحدث خلف الكواليس بالتفصيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="code-cell">int myNumbers[1] = {55};</td><td>يتم حجز خانة وحيدة بالذاكرة باسم <code>myNumbers</code> عند المؤشر 0 وتوضع القيمة 55 بداخلها.</td></tr>
+                    <tr><td class="code-cell">myNumbers[0] = 99;</td><td>عملية الإسناد (<code>=</code>) تجبر المعالج على الذهاب للموقع 0 ومسح ما بداخله وكتابة النمط الثنائي للعدد 99 عوضاً عنه.</td></tr>
+                    <tr><td class="code-cell">cout << myNumbers[0];</td><td>المعالج يقرأ الحالة الحالية للذاكرة عند الموقع 0 فيجدها 99 ويقوم بإخراجها للشاشة.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين الثالث: محاولة الوصول لعنصر غير موجود (خارج الحدود)</h3>
+            <div class="problem-statement">
+                ماذا يحدث إذا قمنا بتعريف مصفوفة من عنصرين وحاولنا طباعة العنصر رقم 5 (الذي هو خارج حدود المصفوفة تماماً)؟ تتبع وفصّل المشكلة.
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int data[2] = {7, 14};
+    cout << data[5] << endl; 
+    return 0;
+}</code></pre>
+            <div class="output-container">
+                <div class="output-title">الخرج الظاهر على الشاشة:</div>
+                <div class="output-box">4203924 (أو أي رقم عشوائي غريب يختلف من جهاز لآخر!)</div>
+            </div>
+
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 فك اللغز وما يحدث في الذاكرة (Garbage Value):</div>
+                <p>البرنامج يحجز خانتين فقط:</p>
+                <div class="memory-box-visual">
+                    <div class="memory-cell"><span class="index-label">data[0]</span>7</div>
+                    <div class="memory-cell"><span class="index-label">data[1]</span>14</div>
+                    <div class="memory-cell" style="background-color: #fca5a5;"><span class="index-label">data[5] !!</span>???</div>
+                </div>
+                <p>عندما تطلب <code>data[5]</code>، لغة C++ لا تمنعك أثناء كتابة الكود، بل يذهب البرنامج في الذاكرة الحية ويقفز 5 خانات متجاوزاً حدود مصفوفتك، ويقرأ بيانات موجودة مسبقاً بالـ RAM تخص برامج أخرى أو مخلفات قديمة، وتسمى علمياً <strong>Garbage Value (قيمة نفاية)</strong>.</p>
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين الرابع: تتبع العداد والمجموع داخل حلقة (Accumulator Loop)</h3>
+            <div class="problem-statement">
+                اكتب برنامجاً يحتوي على مصفوفة بها 4 أعداد، واستخدم حلقة for بسيطة لجمع هذه الأعداد وطباعة الناتج النهائي.
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int box[4] = {1, 2, 3, 4};
+    int total = 0;
+    for(int i = 0; i < 4; i++) {
+        total = total + box[i];
+    }
+    cout << "Total = " << total << endl;
+    return 0;
+}</code></pre>
+            <div class="output-container">
+                <div class="output-title">الخرج الظاهر على الشاشة:</div>
+                <div class="output-box">Total = 10</div>
+            </div>
+
+            <div class="memory-trace-zone">
+                <div class="memory-title">🔄 تتبع حالة المتغيرات مرحلة بمرحلة (Trace Table):</div>
+                <table class="explanation-table" style="margin-top: 10px;">
+                    <thead>
+                        <tr style="background-color: #eee8d5;">
+                            <th>رقم اللفة (i)</th>
+                            <th>شرط الحلقة (i < 4)</th>
+                            <th>العنصر المستهدف box[i]</th>
+                            <th>العملية الحسابية وتأثيرها على المتغير total بالذاكرة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قبل الحلقة</td><td>-</td><td>-</td><td>تم حجز <code>total = 0</code> بالذاكرة كقيمة ابتدائية.</td></tr>
+                        <tr><td><b>i = 0</b></td><td>0 < 4 (صحيح)</td><td>box[0] وهو 1</td><td><code>total = 0 + 1</code> &larr; يصبح بالذاكرة <b>1</b></td></tr>
+                        <tr><td><b>i = 1</b></td><td>1 < 4 (صحيح)</td><td>box[1] وهو 2</td><td><code>total = 1 + 2</code> &larr; يصبح بالذاكرة <b>3</b></td></tr>
+                        <tr><td><b>i = 2</b></td><td>2 < 4 (صحيح)</td><td>box[2] وهو 3</td><td><code>total = 3 + 3</code> &larr; يصبح بالذاكرة <b>6</b></td></tr>
+                        <tr><td><b>i = 3</b></td><td>3 < 4 (صحيح)</td><td>box[3] وهو 4</td><td><code>total = 6 + 4</code> &larr; يصبح بالذاكرة <b>10</b></td></tr>
+                        <tr><td><b>i = 4</b></td><td>4 < 4 (خاطئ)</td><td>-</td><td>تتوقف الحلقة فوراً وينتقل البرنامج للسطر الذي يليها ليطبع 10.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين الخامس: إدخال عناصر مصفوفة ديناميكياً من المستخدم</h3>
+            <div class="problem-statement">
+                اكتب برنامجاً يطلب من المستخدم إدخال 3 أرقام من لوحة المفاتيح، ويقوم بحفظها داخل مصفوفة، ثم يقوم بطباعتها كما هي.
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int userArray[3];
+    for(int i = 0; i < 3; i++) {
+        cin >> userArray[i];
+    }
+    for(int i = 0; i < 3; i++) {
+        cout << userArray[i] << " ";
+    }
+    return 0;
+}</code></pre>
+            <div class="output-container">
+                <div class="output-title">الخرج الظاهر (بافتراض أدخلنا 5 ثم 8 ثم 2):</div>
+                <div class="output-box">5 8 2
+5 8 2 </div>
+            </div>
+
+            <table class="explanation-table">
+                <thead>
+                    <tr>
+                        <th>المرحلة والسطر</th>
+                        <th>حالة الذاكرة والمتغيرات خطوة بخطوة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="code-cell">int userArray[3];</td><td>يتم حجز 3 خانات بالذاكرة، لكن قيمتها مجهولة (تحتوي垃圾) لأننا لم نضع لها قيم ابتدائية.</td></tr>
+                    <tr><td class="code-cell">الحلقة الأولى (i=0) وثم cin</td><td>البرنامج يتوقف وينتظر؛ يدخل المستخدم 5. بالذاكرة: الخانة <code>userArray[0]</code> تصبح قيمتها 5.</td></tr>
+                    <tr><td class="code-cell">الحلقة الأولى (i=1) وثم cin</td><td>البرنامج ينتظر؛ يدخل المستخدم 8. بالذاكرة: الخانة <code>userArray[1]</code> تصبح قيمتها 8.</td></tr>
+                    <tr><td class="code-cell">الحلقة الأولى (i=2) وثم cin</td><td>البرنامج ينتظر؛ يدخل المستخدم 2. بالذاكرة: الخانة <code>userArray[2]</code> تصبح قيمتها 2.</td></tr>
+                    <tr><td class="code-cell">الحلقة الثانية (الطباعة)</td><td>المعالج يمر عبر حلقة ثانية من i=0 لـ 2، ويقرأ القيم المستقرة الآن بالذاكرة ويطبعها بجانب بعضها.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="section-title">القسم الثاني: التطبيقات المتقدمة والتمارين الامتحانية المستخرجة من الصور</div>
+
+        <div class="exercise-card">
+            <h3>التمرين السادس: التوليد العشوائي والبحث مع العدادات بالذاكرة</h3>
+            <div class="problem-statement">
+                اكتب برنامج لإيجاد مواقع وعدد ورود رقم ضمن عناصر مصفوفة A[10] تتولد عناصرها عشوائياً بين 1 و 10، ويطبعها على سطر واحد، ثم يطلب من المستخدم إدخال قيمة x وطباعة الـ Index الخاص بها وعدد التكرارات.
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;cstdlib&gt; 
+#include &lt;ctime&gt;   
+using namespace std;
+int main() {
+    srand(time(0)); 
+    int A[10];
+    for (int i = 0; i < 10; i++) {
+        A[i] = rand() % 10 + 1; 
+        cout << A[i] << " ";
+    }
+    cout << endl;
+    int x;
+    cout << "Enter the number : ";
+    cin >> x;
+    int count = 0;
+    for (int i = 0; i < 10; i++) {
+        if (A[i] == x) {
+            cout << "index = " << i << endl;
+            count++;
+        }
+    }
+    cout << "count of " << x << " = " << count << endl;
+    return 0;
+}</code></pre>
+            
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 تتبع المتغيرات عند البحث بالذاكرة (بفرض المصفوفة العشوائية المتولدة هي: 4 7 5 2 10 5 1 9 3 5 والمستخدم طلب البحث عن x = 5):</div>
+                <table class="explanation-table" style="background-color: #fff;">
+                    <thead>
+                        <tr style="background-color: #f1f5f9;">
+                            <th>قيمة i (الفهرس الحالي)</th>
+                            <th>قيمة العنصر A[i]</th>
+                            <th>الشرط (A[i] == 5)</th>
+                            <th>ما يطبع على الشاشة</th>
+                            <th>حالة المتغير count بالذاكرة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>i = 0</td><td>4</td><td>4 == 5 (خاطئ)</td><td>لا شيء</td><td>يبقى count = 0</td></tr>
+                        <tr><td>i = 1</td><td>7</td><td>7 == 5 (خاطئ)</td><td>لا شيء</td><td>يبقى count = 0</td></tr>
+                        <tr><td>i = 2</td><td><b>5</b></td><td>5 == 5 (صحيح)</td><td>index = 2</td><td>يزداد count ويصبح <b>1</b></td></tr>
+                        <tr><td>i = 3</td><td>2</td><td>2 == 5 (خاطئ)</td><td>لا شيء</td><td>يبقى count = 1</td></tr>
+                        <tr><td>i = 4</td><td>10</td><td>10 == 5 (خاطئ)</td><td>لا شيء</td><td>يبقى count = 1</td></tr>
+                        <tr><td>i = 5</td><td><b>5</b></td><td>5 == 5 (صحيح)</td><td>index = 5</td><td>يزداد count ويصبح <b>2</b></td></tr>
+                        <tr><td>i = 6</td><td>1</td><td>1 == 5 (خاطئ)</td><td>لا شيء</td><td>يبقى count = 2</td></tr>
+                        <tr><td>i = 7</td><td>9</td><td>9 == 5 (خاطئ)</td><td>لا شيء</td><td>يبقى count = 2</td></tr>
+                        <tr><td>i = 8</td><td>3</td><td>3 == 5 (خاطئ)</td><td>لا شيء</td><td>يبقى count = 2</td></tr>
+                        <tr><td>i = 9</td><td><b>5</b></td><td>5 == 5 (صحيح)</td><td>index = 9</td><td>يزداد count ويصبح <b>3</b></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين السابع: تتبع الكود التراكمي الرياضي للمصفوفة (سؤال امتحاني مكرر)</h3>
+            <div class="problem-statement">
+                تتبع الكود التالي واكتب الخرج الذي يظهر على الشاشة تماماً (بفرض القيمة الابتدائية لعنصر المصفوفة الأول صفر).
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int values[5];
+    for (int i = 1; i < 5; i++)
+        values[i] = i + values[i-1];
+    values[0] = values[1] + values[4];
+    for (int i = 0 ; i < 5; i++)
+        cout << values[i] << endl;
+    return 0;
+}</code></pre>
+            
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 مرحلة التتبع الدقيق لسير العمليات في الذاكرة:</div>
+                <p>نبدأ بفرض أن <code>values[0] = 0</code></p>
+                <ul>
+                    <li><strong>اللفة i = 1:</strong> المعادلة تعني <code>values[1] = 1 + values[0]</code> &larr; أي <code>1 + 0 = 1</code>. <br>حالة المصفوفة بالذاكرة الآن: <code>[0, 1, ?, ?, ?]</code></li>
+                    <li><strong>اللفة i = 2:</strong> المعادلة تعني <code>values[2] = 2 + values[1] = 2 + 1 = 3</code>.<br>حالة المصفوفة بالذاكرة الآن: <code>[0, 1, 3, ?, ?]</code></li>
+                    <li><strong>اللفة i = 3:</strong> المعادلة تعني <code>values[3] = 3 + values[2] = 3 + 3 = 6</code>.<br>حالة المصفوفة بالذاكرة الآن: <code>[0, 1, 3, 6, ?]</code></li>
+                    <li><strong>اللفة i = 4:</strong> المعادلة تعني <code>values[4] = 4 + values[3] = 4 + 6 = 10</code>.<br>حالة المصفوفة بالذاكرة النهائية للحلقة: <code>[0, 1, 3, 6, 10]</code></li>
+                    <li style="color: #b91c1c; margin-top: 10px;"><strong>السطر الخطير القادم:</strong> <code>values[0] = values[1] + values[4]</code><br>
+                    المعالج يقرأ القيمة الحالية لـ <code>values[1]</code> وهي 1 ويقرأ قيمة <code>values[4]</code> وهي 10 ويجمعهما (11)، ثم يضعهما في الخانة صفر بدلاً من الصفر القديم.<br>
+                    الحالة النهائية للمصفوفة بالكامل في الذاكرة قبل الطباعة: <strong><code>[11, 1, 3, 6, 10]</code></strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين الثامن: تتبع خوارزمية الترتيب بالاختيار (Selection Sort Line-By-Line)</h3>
+            <div class="problem-statement">
+                تتبع الكود التالي واكتب الخرج الذي يظهر على الشاشة تماماً. (يعتمد على الحلقات المتداخلة وتبديل قيم الذاكرة).
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int list[] = {8, 7, 9, 1};
+    for (int i = 0; i < 4; i++) {
+        for (int k = 0; k < 4; k++)
+            cout << list[k] << " ";
+        cout << endl;
+        for (int j = i + 1; j < 4; j++) {
+            if (list[i] > list[j]) {
+                int tmp = list[i];
+                list[i] = list[j];
+                list[j] = tmp;
+            }
+        }
+    }
+    return 0;
+}</code></pre>
+            
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 التتبع التفصيلي للحلقات المتداخلة وعملية الـ Swap بالذاكرة:</div>
+                <p>لدينا متغير وسيط بالذاكرة اسمه <code>tmp</code> يُستخدم كصندوق مؤقت للتبديل بين المتغيرات دون ضياع قيمها.</p>
+                <ul>
+                    <li><strong>الدورة الخارجيّة i = 0:</strong>
+                        <br>1. يطبع عناصر المصفوفة فورا كما هي: <strong><code>8 7 9 1 </code></strong>.
+                        <br>2. تدخل حلقة j من (i+1) أي من 1 إلى 3 لمقارنة العنصر <code>list[0]</code> (الذي هو 8):
+                        <br>&bull; عند j=1: هل list[0] > list[1] (أي 8 > 7)؟ نعم! يحدث تبديل عبر tmp، فتصبح المصفوفة بالذاكرة <code>{7, 8, 9, 1}</code>.
+                        <br>&bull; عند j=2: هل العنصر الجديد list[0] > list[2] (أي 7 > 9)؟ لا.
+                        <br>&bull; عند j=3: هل list[0] > list[3] (أي 7 > 1)؟ نعم! يحدث تبديل، فتصبح المصفوفة بالذاكرة <code>{1, 8, 9, 7}</code>.
+                    </li>
+                    <li style="margin-top: 10px;"><strong>الدورة الخارجيّة i = 1:</strong>
+                        <br>1. يطبع الحالة الجديدة للمصفوفة المخزنة بالذاكرة: <strong><code>1 8 9 7 </code></strong>.
+                        <br>2. تبدأ حلقة j من (i+1) أي من 2 إلى 3 لمقارنة العنصر <code>list[1]</code> (الذي هو 8):
+                        <br>&bull; عند j=2: هل 8 > 9؟ لا.
+                        <br>&bull; عند j=3: هل 8 > 7؟ نعم! يحدث تبديل بالذاكرة فتصبح المصفوفة <code>{1, 7, 9, 8}</code>.
+                    </li>
+                    <li style="margin-top: 10px;"><strong>الدورة الخارجيّة i = 2:</strong>
+                        <br>1. يطبع الحالة الحالية للمصفوفة: <strong><code>1 7 9 8 </code></strong>.
+                        <br>2. تبدأ حلقة j من الفهرس 3 فقط لمقارنة العنصر <code>list[2]</code> (الذي هو 9):
+                        <br>&bull; عند j=3: هل 9 > 8؟ نعم! يتبادلان الأماكن فتصبح المصفوفة بالذاكرة <code>{1, 7, 8, 9}</code>.
+                    </li>
+                    <li style="margin-top: 10px;"><strong>الدورة الخارجيّة i = 3:</strong>
+                        <br>1. يطبع الحالة النهائية المرتبة للمصفوفة: <strong><code>1 7 8 9 </code></strong>.
+                        <br>2. حلقة j لا تعمل لأن شرط البداية j = 4 وهو ليس أصغر من 4. تنتهي الحلقات.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين التاسع: حجم مصفوفة المحارف (String Literals inside Memory)</h3>
+            <div class="problem-statement">
+                إذا تم التصريح عن مصفوفة العناصر الموضحة فإن حجم المصفوفة الفعلي بالذاكرة هو:
+                <br><code>char city[] = "Aleppo";</code>
+            </div>
+            <ul class="mcq-options">
+                <li>A. عدد عناصر المصفوفة هو 1</li>
+                <li>B. عدد عناصر المصفوفة هو 6</li>
+                <li class="correct">C. عدد عناصر المصفوفة هو 7 (الإجابة الصحيحة)</li>
+                <li>D. التصريح يحوي خطأ</li>
+            </ul>
+
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 شكل تخزين مصفوفة المحارف داخل خلايا الذاكرة:</div>
+                <p>كل حرف يحتاج 1 بايت بالذاكرة. الكومبايلر يحجز المصفوفة كالتالي تلقائياً:</p>
+                <div class="memory-box-visual">
+                    <div class="memory-cell"><span class="index-label">[0]</span>'A'</div>
+                    <div class="memory-cell"><span class="index-label">[1]</span>'l'</div>
+                    <div class="memory-cell"><span class="index-label">[2]</span>'e'</div>
+                    <div class="memory-cell"><span class="index-label">[3]</span>'p'</div>
+                    <div class="memory-cell"><span class="index-label">[4]</span>'p'</div>
+                    <div class="memory-cell"><span class="index-label">[5]</span>'o'</div>
+                    <div class="memory-cell" style="background-color: #a7f3d0;"><span class="index-label">[6]</span>'\0'</div>
+                </div>
+                <p>المحرف <code>'\0'</code> هو <strong>Null Terminator (المحرف الصفري)</strong>، تضعه لغة C++ في الخلفية لتحديد نهاية السلسلة النصية، وبسببه يكون الحجم الفعلي المحجوز بالذاكرة 7 بايت وليس 6.</p>
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <h3>التمرين العاشر: تتبع الشروط الفرعية على عناصر المصفوفة</h3>
+            <div class="problem-statement">
+                تتبع الكود التالي واكتب الخرج الذي يظهر على الشاشة تماماً.
+            </div>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {   
+    int list[5] = {-2, 0, 2, 4, 6};
+    for (int i = 0; i < 5; i++)
+        if (list[i] >= i)
+            cout << list[i] << endl;
+        else
+            cout << i << endl;
+    return 0;
+}</code></pre>
+            <div class="output-container">
+                <div class="output-title">الخرج النهائي الظاهر على الشاشة:</div>
+                <div class="output-box">0
+1
+2
+4
+6</div>
+            </div>
+
+            <div class="memory-trace-zone">
+                <div class="memory-title">🧠 التتبع التفصيلي للمتغيرات والمقارنة خطوة بخطوة:</div>
+                <table class="explanation-table" style="background-color: #fff;">
+                    <thead>
+                        <tr style="background-color: #f1f5f9;">
+                            <th>الدورة i</th>
+                            <th>قيمة العنصر list[i] بالذاكرة</th>
+                            <th>التحقق من الشرط (list[i] >= i)</th>
+                            <th>القسم البرمجي المنفذ</th>
+                            <th>القيمة المطبوعة في الشاشة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><b>i = 0</b></td><td>-2</td><td>هل -2 >= 0 ؟ <b>خطأ (False)</b></td><td>بلوك الـ <code>else</code></td><td>يطبع قيمة i الحالية وهي <b>0</b></td></tr>
+                        <tr><td><b>i = 1</b></td><td>0</td><td>هل 0 >= 1 ؟ <b>خطأ (False)</b></td><td>بلوك الـ <code>else</code></td><td>يطبع قيمة i الحالية وهي <b>1</b></td></tr>
+                        <tr><td><b>i = 2</b></td><td>2</td><td>هل 2 >= 2 ؟ <b>صحيح (True)</b></td><td>بلوك الـ <code>if</code></td><td>يطبع قيمة العنصر نفسه وهي <b>2</b></td></tr>
+                        <tr><td><b>i = 3</b></td><td>4</td><td>هل 4 >= 3 ؟ <b>صحيح (True)</b></td><td>بلوك الـ <code>if</code></td><td>يطبع قيمة العنصر نفسه وهي <b>4</b></td></tr>
+                        <tr><td><b>i = 4</b></td><td>6</td><td>هل 6 >= 4 ؟ <b>صحيح (True)</b></td><td>بلوك الـ <code>if</code></td><td>يطبع قيمة العنصر نفسه وهي <b>6</b></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        الملف التعليمي التفاعلي للمصفوفات - مادة برمجة 1 &copy; 2026 | تطوير  يوسف سلخو
+    </footer>
+
+</body>
+</html>

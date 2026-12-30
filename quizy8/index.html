@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل كود C++ المتقدم</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #34495e; padding: 20px; text-align: center; color: white; }
+        .container { max-width: 700px; margin: 0 auto; background: #ecf0f1; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); color: #333; }
+        h1 { color: #2c3e50; margin-bottom: 5px; }
+        p.subtitle { color: #7f8c8d; margin-bottom: 30px; }
+        .question { margin-bottom: 25px; text-align: right; border: 1px solid #bdc3c7; padding: 15px; border-radius: 8px; background: white; }
+        .question h3 { margin: 0 0 10px 0; color: #c0392b; font-size: 1.1em; }
+        .code-block { background: #2c3e50; color: #2ecc71; padding: 10px; border-radius: 5px; font-family: 'Courier New', Courier, monospace; direction: ltr; text-align: left; margin-bottom: 10px; font-size: 0.9em; }
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; padding: 8px; border-radius: 5px; border: 1px solid #eee; }
+        .options label:hover { background-color: #d5dbdb; }
+        input[type="radio"] { margin-left: 10px; transform: scale(1.2); }
+        button { background-color: #e67e22; color: white; border: none; padding: 15px 40px; font-size: 20px; border-radius: 50px; cursor: pointer; margin-top: 20px; font-weight: bold; box-shadow: 0 5px 0 #d35400; }
+        button:active { box-shadow: 0 2px 0 #d35400; transform: translateY(3px); }
+        #result { margin-top: 25px; padding: 20px; border-radius: 10px; font-weight: bold; display: none; font-size: 1.1em; line-height: 1.6; }
+        .correct { background-color: #27ae60; color: white; border: 1px solid #2ecc71; }
+        .wrong { background-color: #c0392b; color: white; border: 1px solid #e74c3c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>تحدي سي بلس بلس 🧠</h1>
+    <p class="subtitle">أسئلة تحليلية مع كشف الأخطاء التفصيلي</p>
+    <form id="quizForm">
+        <!-- الأسئلة -->
+    </form>
+    <button onclick="checkAnswers()">تحليل النتائج وعرض الأخطاء 🔍</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. ما هو ناتج الكود؟", code: "int x = 5;\ncout << x++ << \" \" << x;", options: ["5 5", "6 5", "5 6", "6 6"], ans: 2 },
+        { q: "2. ماذا يطبع الكود؟", code: "int a = 10, b = 4;\ncout << a / b;", options: ["2.5", "2", "3", "Error"], ans: 1 },
+        { q: "3. ما الناتج؟ (خداع)", code: "int x = 1;\nif(x = 5) cout << \"Yes\";\nelse cout << \"No\";", options: ["Yes", "No", "Error", "Nothing"], ans: 0 },
+        { q: "4. ناتج الحلقة؟", code: "for(int i=0; i<3; i++) {\n  if(i==1) continue;\n  cout << i;\n}", options: ["012", "02", "023", "01"], ans: 1 },
+        { q: "5. ماذا يطبع؟", code: "int x = 5;\nif(x > 10)\n  if(x > 3) cout << \"A\";\n  else cout << \"B\";", options: ["A", "B", "AB", "Nothing"], ans: 3 },
+        { q: "6. المؤشر الشرطي؟", code: "int a = 5, b = 10;\nint max = (a > b) ? a : b;\ncout << max;", options: ["5", "10", "0", "Error"], ans: 1 },
+        { q: "7. باقي القسمة السالب؟", code: "cout << -5 % 2;", options: ["-1", "1", "-2.5", "Error"], ans: 0 },
+        { q: "8. تحويل البيانات؟", code: "int a = 3.9;\ncout << a;", options: ["3.9", "4", "3", "Error"], ans: 2 },
+        { q: "9. Short-circuit؟", code: "int x = 5, y = 10;\nif (x < 0 && y++) cout << \"Hi\";\ncout << y;", options: ["10", "11", "5", "Error"], ans: 0 },
+        { q: "10. عملية الزيادة؟", code: "int a = 5;\ncout << ++a + a++;", options: ["11", "12", "13", "10"], ans: 1 },
+        { q: "11. نسيان المكتبة؟", code: "// No iostream\nint main(){ cout<<\"Hi\"; }", options: ["يطبع Hi", "Syntax Error", "Runtime Error", "Nothing"], ans: 1 },
+        { q: "12. ناتج التكرار المعقد؟", code: "int s = 0;\nfor(int i=0; i<3; s+=i++);\ncout << s;", options: ["3", "6", "0", "Error"], ans: 0 },
+        { q: "13. ASCII Value؟", code: "char c = 'A';\ncout << (int)c;", options: ["A", "65", "97", "Error"], ans: 1 },
+        { q: "14. المنطق (OR)؟", code: "cout << (10 || 0);", options: ["10", "1", "0", "True"], ans: 1 },
+        { q: "15. ناتج الكود؟", code: "int x = 5;\nif(x > 0 && x++ > 6) cout << \"Hi\";\ncout << x;", options: ["5", "6", "Hi6", "Hi5"], ans: 1 },
+        { q: "16. نوع الخطأ؟", code: "int a = \"Hello\";", options: ["Syntax Error", "Logical Error", "Runtime Error", "No Error"], ans: 0 },
+        { q: "17. الحلقة اللانهائية؟", code: "for(int i=0; ; i++) cout << i;", options: ["0 1 2...", "0", "Infinite Loop", "Error"], ans: 2 },
+        { q: "18. المصفوفة خارج الحدود؟", code: "int arr[3] = {1, 2, 3};\ncout << arr[3];", options: ["3", "0", "Error", "Garbage Value"], ans: 3 },
+        { q: "19. عامل الفاصلة؟", code: "int a = (10, 20);\ncout << a;", options: ["10", "20", "30", "Error"], ans: 1 },
+        { q: "20. مكتبة الرياضيات؟", code: "#include <math_lib>", options: ["iostream", "cmath", "stdlib", "string"], ans: 1 }
+    ];
+
+    const form = document.getElementById('quizForm');
+
+    // بناء الأسئلة
+    questions.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        let codeHtml = item.code ? `<div class="code-block">${item.code.replace(/\n/g, '<br>')}</div>` : '';
+        let optionsHtml = '';
+        item.options.forEach((opt, optIndex) => {
+            optionsHtml += `<label><input type="radio" name="q${index}" value="${optIndex}"> ${opt}</label>`;
+        });
+        div.innerHTML = `<h3>${item.q}</h3>${codeHtml}<div class="options">${optionsHtml}</div>`;
+        form.appendChild(div);
+    });
+
+    function checkAnswers() {
+        let score = 0;
+        let allAnswered = true;
+        let wrongQuestionsList = [];
+
+        for (let i = 0; i < questions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+                break;
+            }
+            if (parseInt(selected.value) === questions[i].ans) {
+                score++;
+            } else {
+                wrongQuestionsList.push(i + 1); // تخزين رقم السؤال (1-based)
+            }
+        }
+
+        const resultDiv = document.getElementById('result');
+        if (!allAnswered) {
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'wrong';
+            resultDiv.innerHTML = '⚠️ يرجى الإجابة على جميع الأسئلة قبل التحليل!';
+            return;
+        }
+
+        resultDiv.style.display = 'block';
+        let msg = `درجتك هي: ${score} من 20 <br><br>`;
+        let cssClass = '';
+
+        if (score === 20) {
+            cssClass = 'correct';
+            msg += `🏆 مبروك! جميع الإجابات صحيحة. أنت مبرمج محترف!`;
+        } else {
+            cssClass = 'wrong';
+            msg += `❌ لقد أخطأت في الأسئلة الأرقام: <br> <strong style="font-size:1.2em">${wrongQuestionsList.join('، ')}</strong>`;
+            msg += `<br><br>💡 راجع هذه الأسئلة وحاول مرة أخرى لتصحيح الأخطاء.`;
+        }
+        
+        resultDiv.className = cssClass;
+        resultDiv.innerHTML = msg;
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حل اختبار البرمجة 1 - جامعة قرطبة الخاصة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e293b;
+            --accent-color: #d97706;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --code-bg: #0f172a;
+            --code-text: #38bdf8;
+            --output-bg: #1e1b4b;
+            --output-text: #34d399;
+            --border-radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Style */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            position: relative;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        header .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        header .meta-info span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* Question Card Style */
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+            border-right: 6px solid var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .question-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-title span {
+            background-color: var(--primary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.1rem;
+        }
+
+        /* Code Block Style */
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 20px;
+            border-radius: 8px;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Options Style */
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .option {
+            background-color: #f1f5f9;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-weight: 600;
+        }
+
+        .option.correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #15803d;
+            position: relative;
+        }
+
+        .option.correct::after {
+            content: "✓ الإجابة الصحيحة";
+            float: left;
+            font-size: 0.8rem;
+            background-color: #22c55e;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* Explanation Section */
+        .explanation {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .explanation h4 {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .steps-list {
+            list-style-type: none;
+        }
+
+        .steps-list li {
+            position: relative;
+            padding-right: 25px;
+            margin-bottom: 10px;
+        }
+
+        .steps-list li::before {
+            content: "✦";
+            position: absolute;
+            right: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Output Box Style */
+        .output-box {
+            background-color: var(--output-bg);
+            color: var(--output-text);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            direction: ltr;
+            text-align: left;
+            white-space: pre-wrap;
+            font-weight: bold;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .output-box::before {
+            content: "الخرج النهائي (Output):";
+            display: block;
+            font-family: 'Cairo', sans-serif;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            direction: rtl;
+            text-align: right;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #64748b;
+            font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .badge-keyword { background-color: #fbcfe8; color: #9d174d; }
+        .badge-var { background-color: #dbeafe; color: #1e40af; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>جامعة قرطبة الخاصة</h1>
+        <h2>كلية الهندسة والتكنولوجيا</h2>
+        <p style="margin-top: 10px; font-weight: 600; color: var(--accent-color);">حل أسئلة الاختبار الثاني - الفصل الثاني للعام الدراسي (2025 - 2026)</p>
+        <div class="meta-info">
+            <span><strong>اسم المادة:</strong> برمجة (1)</span>
+            <span><strong>النموذج:</strong> A</span>
+            <span><strong>العلامة العظمى:</strong> 15</span>
+            <span><strong>المدة:</strong> ساعة واحدة</span>
+        </div>
+    </header>
+
+    <div class="question-card">
+        <div class="question-title"><span>1</span> ما عدد مرات تكرار الحلقة التالية؟</div>
+        <pre>for(i=11; i>1; i-=2)</pre>
+        <div class="options-container">
+            <div class="option">a) 6</div>
+            <div class="option">b) 11</div>
+            <div class="option correct">c) 5</div>
+            <div class="option">d) كل ما سبق خاطئ</div>
+        </div>
+        <div class="explanation">
+            <h4>الشرح والتتبع بالتفصيل الفني:</h4>
+            <ul class="steps-list">
+                <li>تبدأ الحلقة بالقيمة الابتدائية للمتغير <span class="badge badge-var">i = 11</span>.</li>
+                <li>شرط الاستمرار هو أن تكون قيمة <span class="badge badge-var">i</span> أكبر تماماً من 1 (<span class="badge-keyword">i &gt; 1</span>).</li>
+                <li>في نهاية كل دورة، تنقص قيمة <span class="badge badge-var">i</span> بمقدار 2 (<span class="badge-keyword">i -= 2</span>).</li>
+                <li><strong>الدورة الأولى:</strong> <span class="badge badge-var">i = 11</span> (الشرط محقق لأن 11 > 1) ← التكرار رقم 1.</li>
+                <li><strong>الدورة الثانية:</strong> تنقص بمقدار 2 لتصبح <span class="badge badge-var">i = 9</span> (الشرط محقق لأن 9 > 1) ← التكرار رقم 2.</li>
+                <li><strong>الدورة الثالث:</strong> تنقص بمقدار 2 لتصبح <span class="badge badge-var">i = 7</span> (الشرط محقق لأن 7 > 1) ← التكرار رقم 3.</li>
+                <li><strong>الدورة الرابعة:</strong> تنقص بمقدار 2 لتصبح <span class="badge badge-var">i = 5</span> (الشرط محقق لأن 5 > 1) ← التكرار رقم 4.</li>
+                <li><strong>الدورة الخامسة:</strong> تنقص بمقدار 2 لتصبح <span class="badge badge-var">i = 3</span> (الشرط محقق لأن 3 > 1) ← التكرار رقم 5.</li>
+                <li>بعد الدورة الخامسة تصبح <span class="badge badge-var">i = 1</span> وعند فحص الشرط (<span class="badge-keyword">1 &gt; 1</span>) نجد أنه خاطئ (False) فتتوقف الحلقة فوراً.</li>
+                <li>وبذلك يكون عدد المرات الكلي هو <strong>5 مرات</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>2</span> ما هو خرج البرنامج التالي؟ (ملاحظة: بافتراض إصلاح أخطاء الكلمات المحجوزة المكتوبة بحرف كبير مثل Int و While)</div>
+        <pre>
+int n=5, num=1;
+while(num<4)
+{
+    switch(num){
+        case(1||2): cout &lt;&lt; 2*n &lt;&lt; endl;
+        case(3):    cout &lt;&lt; num-4 &lt;&lt; endl;
+                    break;
+        case(4):    cout &lt;&lt; "large";
+        default:    cout &lt;&lt; "error";
+    }
+    num++;
+}</pre>
+        <div class="explanation">
+            <h4>الشرح والتتبع بالتفصيل الفني (سؤال خدعة):</h4>
+            <ul class="steps-list">
+                <li><strong>ملاحظة هامة جداً:</strong> التعبير <span class="badge-keyword">case(1||2)</span> في لغة C++ لا يعني الحالتين 1 أو 2 كما يظن البعض! بل يقوم الكومبايلر بتقييم العملية المنطقية <span class="badge-keyword">1 || 2</span> أولاً، ونتيجتها دائماً <span class="badge badge-var">1</span> (True). أي أن هذه الحالة هي فعلياً <span class="badge-keyword">case 1:</span> فقط!</li>
+                <li><strong>الدورة الأولى (num = 1):</strong> يدخل الـ <span class="badge-keyword">switch</span> ويطابق <span class="badge-keyword">case 1</span>:
+                    <ul>
+                        <li>يطبع <span class="badge-keyword">2 * n</span> أي <span class="badge-keyword">2 * 5 = 10</span> وينزل سطر جديد.</li>
+                        <li><strong>انتبه!</strong> لا يوجد عبارة <span class="badge-keyword">break</span> بعد السطر الأول، لذلك سينزلق البرنامج تلقائياً (Fall-through) وينفذ الحالة التالية <span class="badge-keyword">case(3)</span> مباشرة دون فحص قيمتها!</li>
+                        <li>سينفذ سطر طباعة <span class="badge-keyword">num - 4</span> أي <span class="badge-keyword">1 - 4 = -3</span> وينزل سطر جديد.</li>
+                        <li>يواجه الآن عبارة <span class="badge-keyword">break;</span> فيخرج من الـ switch.</li>
+                        <li>تزداد القيمة <span class="badge-keyword">num++</span> لتصبح <span class="badge badge-var">num = 2</span>.</li>
+                    </ul>
+                </li>
+                <li><strong>الدورة الثانية (num = 2):</strong> يدخل الـ <span class="badge-keyword">switch</span> ويبحث عن <span class="badge-keyword">case 2</span>. لا يجدها (لأن الحالة الأولى قيمتها 1 فقط كما أسلفنا)، فينتقل مباشرة إلى القسم الافتراضي <span class="badge-keyword">default</span>:
+                    <ul>
+                        <li>يطبع الكلمة <span class="badge-keyword">error</span> (بدون نزول سطر جديد).</li>
+                        <li>تزداد القيمة <span class="badge-keyword">num++</span> لتصبح <span class="badge badge-var">num = 3</span>.</li>
+                    </ul>
+                </li>
+                <li><strong>الدورة الثالثة (num = 3):</strong> يدخل الـ <span class="badge-keyword">switch</span> ويطابق <span class="badge-keyword">case(3)</span>:
+                    <ul>
+                        <li>يطبع <span class="badge-keyword">num - 4</span> أي <span class="badge-keyword">3 - 4 = -1</span> وينزل سطر جديد.</li>
+                        <li>يواجه عبارة <span class="badge-keyword">break;</span> فيخرج من الـ switch.</li>
+                        <li>تزداد القيمة <span class="badge-keyword">num++</span> لتصبح <span class="badge badge-var">num = 4</span>.</li>
+                    </ul>
+                </li>
+                <li>عند العودة لشرط الـ <span class="badge-keyword">while</span> نجد أن الشرط أصبح (<span class="badge-keyword">4 &lt; 4</span>) وهو خاطئ، فتتوقف الحلقة كاملة.</li>
+            </ul>
+        </div>
+        <div class="output-box">10
+-3
+error-1</div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>3</span> إذا كانت x=2, y=3, z=4 متغيرات صحيحة فما ناتج العملية الحسابية التالية؟</div>
+        <pre>x -= y * (7 + (z + 5 % 2) / 2)</pre>
+        <div class="options-container">
+            <div class="option">a) -16</div>
+            <div class="option correct">b) -25</div>
+            <div class="option">c) 12</div>
+            <div class="option">d) كل ما سبق خاطئ</div>
+        </div>
+        <div class="explanation">
+            <h4>ترتيب العمليات الحسابية خطوة بخطوة:</h4>
+            <ul class="steps-list">
+                <li>نبدأ دائماً بفك الأقواس الداخلية والعمليات ذات الأولوية الأعلى (باقي القسمة % ثم القسمة / والجمع).</li>
+                <li>العملية داخل القوس الصغير: <span class="badge-keyword">z + 5 % 2</span>. بما أن <span class="badge badge-var">z=4</span>، نحسب أولاً <span class="badge-keyword">5 % 2 = 1</span> (باقي قسمة 5 على 2 هو 1).</li>
+                <li>نجمع الناتج مع z: تصبح <span class="badge-keyword">4 + 1 = 5</span>.</li>
+                <li>الآن القوس الكبير يحتوي على: <span class="badge-keyword">(7 + 5 / 2)</span>. الأولوية للقسمة! <span class="badge-keyword">5 / 2 = 2</span> (قسمة صحيحة Integer Division لأن المتغيرات من نوع int، ويتم إهمال الفواصل).</li>
+                <li>نجمع داخل القوس الكبير: <span class="badge-keyword">7 + 2 = 9</span>.</li>
+                <li>تصبح المعادلة بالشكل التالي: <span class="badge-keyword">x -= y * 9</span>.</li>
+                <li>الأولوية للضرب قبل الطرح المركب: <span class="badge-keyword">y * 9</span> تعني <span class="badge-keyword">3 * 9 = 27</span>.</li>
+                <li>الآن ننفذ عملية الطرح المركب والتعيين (<span class="badge-keyword">x -= 27</span>) والتي تكافئ: <span class="badge-keyword">x = x - 27</span>.</li>
+                <li>بما أن القيمة الابتدائية لـ <span class="badge badge-var">x = 2</span>، فإن <span class="badge-keyword">x = 2 - 27 = -25</span>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>4</span> ما خرج الحلقة التالية؟</div>
+        <pre>
+int k = 5;
+while(k &lt;= 8){
+    k *= 4;
+    k -= 2;
+}
+cout &lt;&lt; k;</pre>
+        <div class="options-container">
+            <div class="option correct">a) 18</div>
+            <div class="option">b) 22</div>
+            <div class="option">c) 20</div>
+            <div class="option">d) كل ما سبق خاطئ</div>
+        </div>
+        <div class="explanation">
+            <h4>التتبع التفصيلي:</h4>
+            <ul class="steps-list">
+                <li>تبدأ القيمة بـ <span class="badge badge-var">k = 5</span>.</li>
+                <li>يتم فحص الشرط: هل (<span class="badge-keyword">5 &lt;= 8</span>)؟ نعم، محقق، يدخل للحلقة:
+                    <ul>
+                        <li><span class="badge-keyword">k *= 4;</span> تصبح قيمة k تساوي <span class="badge-keyword">5 * 4 = 20</span>.</li>
+                        <li><span class="badge-keyword">k -= 2;</span> تصبح قيمة k تساوي <span class="badge-keyword">20 - 2 = 18</span>.</li>
+                    </ul>
+                </li>
+                <li>العودة لفحص الشرط مجدداً: هل (<span class="badge-keyword">18 &lt;= 8</span>)؟ لا، الشرط خاطئ (False).</li>
+                <li>تخرج الحلقة من التكرار، وتنفذ السطر الذي يليها وهو طباعة قيمة k الحالية.</li>
+                <li>القيمة الحالية لـ k عند الطباعة هي <strong>18</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>5</span> ما خرج الحلقة التالية؟</div>
+        <pre>
+int n = 4;
+int i = 4;
+for( ; i &gt;= 2; i -= 2)
+    n *= i;
+cout &lt;&lt; n;</pre>
+        <div class="explanation">
+            <h4>التتبع التفصيلي:</h4>
+            <ul class="steps-list">
+                <li>الحلقة تبدأ بدون قيمة ابتدائية داخلها لأن <span class="badge badge-var">i</span> تم تعريفه وإعطاؤه القيمة 4 مسبقاً.</li>
+                <li><strong>الدورة الأولى:</strong> <span class="badge badge-var">i = 4</span>، الشرط محقق (<span class="badge-keyword">4 &gt;= 2</span>). يتم تنفيذ جسم الحلقة:
+                    <ul>
+                        <li><span class="badge-keyword">n *= i;</span> تعني <span class="badge-keyword">n = 4 * 4 = 16</span>.</li>
+                        <li>تحديث الحلقة (<span class="badge-keyword">i -= 2</span>): تصبح <span class="badge badge-var">i = 2</span>.</li>
+                    </ul>
+                </li>
+                <li><strong>الدورة الثانية:</strong> <span class="badge badge-var">i = 2</span>، الشرط محقق (<span class="badge-keyword">2 &gt;= 2</span>). يتم التنفيذ:
+                    <ul>
+                        <li><span class="badge-keyword">n *= i;</span> تعني <span class="badge-keyword">n = 16 * 2 = 32</span>.</li>
+                        <li>تحديث الحلقة (<span class="badge-keyword">i -= 2</span>): تصبح <span class="badge badge-var">i = 0</span>.</li>
+                    </ul>
+                </li>
+                <li><strong>فحص الشرط:</strong> هل (<span class="badge-keyword">0 &gt;= 2</span>)؟ لا، خاطئ، تنتهي الحلقة.</li>
+                <li>يطبع البرنامج القيمة النهائية لـ n وهي <strong>32</strong>.</li>
+            </ul>
+        </div>
+        <div class="output-box">32</div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>6</span> ما هو خرج الحلقة التالية؟</div>
+        <pre>
+int x = 20;
+while(--x &gt; 10)
+    x -= 4;
+cout &lt;&lt; x;</pre>
+        <div class="options-container">
+            <div class="option correct">a) 9</div>
+            <div class="option">b) 11</div>
+            <div class="option">c) 10</div>
+            <div class="option">d) كل ما سبق خاطئ</div>
+        </div>
+        <div class="explanation">
+            <h4>الشرح والتتبع (انتبه للمنقص القبلي --x):</h4>
+            <ul class="steps-list">
+                <li>المنقص القبلي <span class="badge-keyword">--x</span> ينقص من القيمة أولاً ثم يختبر الشرط بها.</li>
+                <li><strong>الدورة الأولى:</strong> ينقص x تصبح <span class="badge badge-var">19</span>. فحص الشرط: هل (<span class="badge-keyword">19 &gt; 10</span>)؟ نعم محقق. يدخل للحلقة وينفذ: <span class="badge-keyword">x -= 4</span> فتصبح <span class="badge badge-var">x = 15</span>.</li>
+                <li><strong>الدورة الثانية:</strong> يعود للشرط، ينقص x أولاً لتصبح <span class="badge badge-var">14</span>. فحص الشرط: هل (<span class="badge-keyword">14 &gt; 10</span>)؟ نعم محقق. ينفذ داخل الحلقة: <span class="badge-keyword">x -= 4</span> فتصبح <span class="badge badge-var">x = 10</span>.</li>
+                <li><strong>الدورة الثالثة:</strong> يعود للشرط، ينقص x أولاً لتصبح <span class="badge badge-var">9</span>. فحص الشرط: هل (<span class="badge-keyword">9 &gt; 10</span>)؟ لا، الشرط غير محقق (False) فتتوقف الحلقة مباشرة.</li>
+                <li>يخرج البرنامج ليطبع القيمة الحالية لـ x، وهي القيمة التي توقفت عندها تماماً وهي <strong>9</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>7</span> إذا كانت x=4, y=3 فإن قيمة z بعد تنفيذ السطر التالي هي:</div>
+        <pre>(x &lt; y) ? z = x-- : z = --y - x++</pre>
+        <div class="options-container">
+            <div class="option correct">a) -2</div>
+            <div class="option">b) -3</div>
+            <div class="option">c) -4</div>
+            <div class="option">d) كل ما سبق خاطئ</div>
+        </div>
+        <div class="explanation">
+            <h4>شرح العمليات الثلاثية والمؤثرات اللاحقة والقبلية:</h4>
+            <ul class="steps-list">
+                <li>هذا السطر يمثل العبارة الشرطية المختصرة <span class="badge-keyword">(Condition) ? True_Expression : False_Expression</span>.</li>
+                <li>أولاً نختبر الشرط: <span class="badge-keyword">x &lt; y</span> أي <span class="badge-keyword">4 &lt; 3</span> وهو شرط <strong>خاطئ (False)</strong>.</li>
+                <li>بما أنه خاطئ، يتم إهمال القسم الأول تماماً، والذهاب مباشرة لتنفيذ التعبير بعد النقطتين وهو: <span class="badge-keyword">z = --y - x++</span>.</li>
+                <li>نحسب قيم التعبير بالترتيب:
+                    <ul>
+                        <li><span class="badge-keyword">--y</span>: منقص قبلي، ينقص y بمقدار 1 مباشرة فتصبح قيمتها <span class="badge badge-var">2</span> ويتم التعويض بـ 2 في المعادلة.</li>
+                        <li><span class="badge-keyword">x++</span>: زيادة لاحقة، يتم استخدام قيمة x الحالية أولاً في العملية (التي هي 4) ثم تزداد قيمتها في الذاكرة لتصبح 5 لاحقاً. أي سنعوض بـ <span class="badge badge-var">4</span>.</li>
+                    </ul>
+                </li>
+                <li>تصبح المعادلة الحسابية: <span class="badge-keyword">z = 2 - 4</span>.</li>
+                <li>إذن ناتج القيمة المخزنة في z هو <strong>-2</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>8</span> أوجد خرج البرنامج التالي:</div>
+        <pre>
+#include&lt;iostream&gt;
+using namespace std;
+int main(){
+    int num;
+    for (num=24; num&lt;=40; num++)
+        if(num%2)
+            continue;
+        else if(num%4)
+            continue;
+        else if(num%6)
+            continue;
+        else
+            cout&lt;&lt;num&lt;&lt;" ";
+    cout&lt;&lt;"\n";
+    return 0;
+}</pre>
+        <div class="explanation">
+            <h4>التحليل البرمجي والمنطقي للحلقة:</h4>
+            <ul class="steps-list">
+                <li>الحلقة تدور من الأعداد <span class="badge badge-var">24</span> إلى <span class="badge badge-var">40</span>.</li>
+                <li>الشرط الأول: <span class="badge-keyword">if(num%2)</span> يعني إذا كان باقي قسمة العدد على 2 هو 1 (أي أن العدد فردي)، قم بعمل <span class="badge-keyword">continue</span> (تخطي الدورة الحالية). إذن استبعدنا كل الأعداد الفردية.</li>
+                <li>الشرط الثاني: <span class="badge-keyword">else if(num%4)</span> يعني للأعداد الزوجية المتبقية، إذا كان العدد لا يقبل القسمة على 4 بدون باقي، تخطاه. إذن أبقينا فقط مضاعفات الـ 4 الزوجية.</li>
+                <li>الشرط الثالث: <span class="badge-keyword">else if(num%6)</span> يعني إذا كان العدد لا يقبل القسمة على 6 بدون باقي، تخطاه أيضاً.</li>
+                <li>الخلاصة: لكي يصل البرنامج إلى عبارة الطباعة <span class="badge-keyword">else</span>، يجب ألا يحقق أي شرط من شروط التخطي السابقة، أي يجب أن يكون العدد <strong>يقبل القسمة على 2 و 4 و 6 معاً في نفس الوقت</strong> (مضاعف مشترك أصغر وهو 12).</li>
+                <li>لنختبر الأعداد ضمن المجال [24, 40]:
+                    <ul>
+                        <li><strong>24:</strong> يقبل على 2 (باقي 0)، يقبل على 4 (باقي 0)، يقبل على 6 (باقي 0). لا يحقق أي if ← <strong>يتم طباعته</strong>.</li>
+                        <li>الأعداد التالية كلها ستحقق أحد شروط التخطي حتى نصل إلى:</li>
+                        <li><strong>36:</strong> يقبل على 2 (باقي 0)، وعلى 4 (باقي 0)، وعلى 6 (باقي 0) ← <strong>يتم طباعته</strong>.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="output-box">24 36 </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>9</span> أوجد خرج البرنامج التالي:</div>
+        <pre>
+#include&lt;iostream&gt;
+using namespace std;
+int main(){
+    int i=3, j=1, n=8, m=5;
+    cout &lt;&lt; n*m/(i+j) &lt;&lt; "\n";
+    n = n + m++;
+    cout &lt;&lt; "n=" &lt;&lt; n &lt;&lt; "\n";
+    cout &lt;&lt; "m=" &lt;&lt; m &lt;&lt; "\n";
+    for(i=1; i&lt;=4; i++)
+    { 
+        for(j=1; j&lt;=4; j++)
+            cout &lt;&lt; (i&gt;=j ? "*" : "#");
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</pre>
+        <div class="explanation">
+            <h4>تتبع البرنامج خطوة بخطوة:</h4>
+            <ul class="steps-list">
+                <li>السطر الأول: <span class="badge-keyword">n*m/(i+j)</span> يعوض القيم: <span class="badge-keyword">8 * 5 / (3 + 1) = 40 / 4 = 10</span>. يطبع <strong>10</strong>.</li>
+                <li>السطر الثاني: <span class="badge-keyword">n = n + m++</span>. زيادة لاحقة لـ m، يتم استخدام قيمة m الأصلية (5) في الجمع أولاً: <span class="badge-keyword">n = 8 + 5 = 13</span>. بعد انتهاء السطر تزداد m وتصبح <span class="badge badge-var">6</span>.</li>
+                <li>السطر الثالث يطبع قيمة n الحالية: <strong>n=13</strong>.</li>
+                <li>السطر الرابع يطبع قيمة m الحالية بعد الزيادة: <strong>m=6</strong>.</li>
+                <li>الحلقات المتداخلة (المصفوفة الثنائية للشكل): تدور i من 1 لـ 4، و j من 1 لـ 4. الشرط للطباعة هو <span class="badge-keyword">i &gt;= j</span> فإذا تحقق يطبع نجمة وإلا يطبع مربع.
+                    <ul>
+                        <li>عندما <span class="badge-keyword">i=1</span>: يطبع نجمة عند j=1 فقط، والباقي مربعات: <span class="badge-keyword">*###</span></li>
+                        <li>عندما <span class="badge-keyword">i=2</span>: يطبع نجمتين عند j=1,2 والباقي مربعات: <span class="badge-keyword">**##</span></li>
+                        <li>عندما <span class="badge-keyword">i=3</span>: يطبع ثلاث نجمات والباقي مربعات: <span class="badge-keyword">***#</span></li>
+                        <li>عندما <span class="badge-keyword">i=4</span>: الكل محقق فيطبع أربع نجمات: <span class="badge-keyword">****</span></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="output-box">10
+n=13
+m=6
+*###
+**##
+***#
+****</div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>10</span> ما هو خرج البرنامج التالي؟</div>
+        <pre>
+int y, x=3, c=0;
+while (x&lt;7){
+    y = x + x++;
+    cout &lt;&lt; y &lt;&lt; endl;
+    c += y;
+    ++x;
+}
+cout &lt;&lt; "c=" &lt;&lt; c &lt;&lt; endl;</pre>
+        <div class="explanation">
+            <h4>تحليل دقيق ومهم جداً لآلية التقييم (Evaluation):</h4>
+            <ul class="steps-list">
+                <li>السطر الحرج: <span class="badge-keyword">y = x + x++</span>. أكاديمياً، يتم استخدام قيمة x الحالية (وهي 3) في كلا الطرفين للجمع، فتصبح <span class="badge-keyword">3 + 3 = 6</span>. بعد حساب التعبير يتم تطبيق الزيادة اللاحقة لـ <span class="badge-keyword">x++</span> فتصبح قيمة x تساوي 4.</li>
+                <li><strong>الدورة الأولى (x = 3):</strong>
+                    <ul>
+                        <li>الشرط محقق (<span class="badge-keyword">3 &lt; 7</span>).</li>
+                        <li>يحسب <span class="badge-keyword">y = 3 + 3 = 6</span> وتصبح x تساوي 4 بسبب الـ ++ اللاحقة.</li>
+                        <li>يطبع قيمة y وهي <strong>6</strong>.</li>
+                        <li>يجمع لـ c القيمة: <span class="badge-keyword">c = 0 + 6 = 6</span>.</li>
+                        <li>ينفذ السطر الأخير في الحلقة <span class="badge-keyword">++x;</span> فتزداد x من 4 لتصبح <span class="badge badge-var">5</span>.</li>
+                    </ul>
+                </li>
+                <li><strong>الدورة الثانية (x = 5):</strong>
+                    <ul>
+                        <li>الشرط محقق (<span class="badge-keyword">5 &lt; 7</span>).</li>
+                        <li>يحسب <span class="badge-keyword">y = 5 + 5 = 10</span> وتصبح x تساوي 6 بسبب الـ ++ اللاحقة.</li>
+                        <li>يطبع قيمة y وهي <strong>10</strong>.</li>
+                        <li>يجمع لـ c القيمة: <span class="badge-keyword">c = 6 + 10 = 16</span>.</li>
+                        <li>ينفذ <span class="badge-keyword">++x;</span> فتزداد x لتصبح <span class="badge badge-var">7</span>.</li>
+                    </ul>
+                </li>
+                <li>عند فحص شرط الحلقة مجدداً نجد أن (<span class="badge-keyword">7 &lt; 7</span>) خاطئ تماماً فتتوقف الحلقة فوراً.</li>
+                <li>يطبع السطر الأخير خارج الحلقة قيمة c النهائية وهي <strong>c=16</strong>.</li>
+            </ul>
+        </div>
+        <div class="output-box">6
+10
+c=16</div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title"><span>11</span> أوجد خرج البرنامج التالي:</div>
+        <pre>
+#include&lt;iostream&gt;
+using namespace std;
+int main(){
+    int i, j;
+    for(i=1; i&lt;=3; i++)
+    { 
+        for(j=1; j&lt;=4; j++)
+            cout &lt;&lt; i*j &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+        <div class="explanation">
+            <h4>شرح آلية الحلقات المتداخلة (جدول الضرب):</h4>
+            <ul class="steps-list">
+                <li>البرنامج يقوم بطباعة حاصل ضرب العداد الخارجي <span class="badge badge-var">i</span> بالعداد الداخلي <span class="badge badge-var">j</span>.</li>
+                <li><strong>السطر الأول (i = 1):</strong> يدور j من 1 إلى 4 ويطبع حاصل الضرب مع فراغ: <span class="badge-keyword">1*1  1*2  1*3  1*4</span> مما ينتج: <span class="badge-keyword">1 2 3 4 </span> ثم ينزل سطر جديد بسبب <span class="badge-keyword">endl</span>.</li>
+                <li><strong>السطر الثاني (i = 2):</strong> يدور j من 1 إلى 4 ويطبع: <span class="badge-keyword">2*1  2*2  2*3  2*4</span> مما ينتج: <span class="badge-keyword">2 4 6 8 </span> ثم ينزل سطر جديد.</li>
+                <li><strong>السطر الثالث (i = 3):</strong> يدور j من 1 إلى 4 ويطبع: <span class="badge-keyword">3*1  3*2  3*3  3*4</span> مما ينتج: <span class="badge-keyword">3 6 9 12 </span> ثم ينزل سطر جديد وتتوقف الحلقات.</li>
+            </ul>
+        </div>
+        <div class="output-box">1 2 3 4 
+2 4 6 8 
+3 6 9 12 </div>
+    </div>
+
+    <footer>
+        <p>تم إعداد وتنسيق هذا الحل بالتفصيل الكامل لطلاب كلية الهندسة والتكنولوجيا مع تمنياتنا لكم بالتوفيق والنجاح الدائم.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-DES Step by Step</title>
+<style>
+:root{--bg:#0b0b0d;--card:#141417;--gold:#d4af37;--gold2:#f3d97a;--tx:#e8e6df;--mut:#9a968a;--st:#4fd1c5;--warn:#ff7a7a;--ln:#2a2a2f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1a1608,var(--bg) 45%);color:var(--tx);font:17px/1.9 "Segoe UI",Tahoma,sans-serif;text-align:left}
+.w{max-width:940px;margin:auto;padding:0 16px 60px}
+header{padding:56px 0 10px}
+h1{font-size:clamp(2.4rem,8vw,4rem);margin:0;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:3px}
+header p{color:var(--mut);margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+nav a{color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:0 14px;text-decoration:none;font-size:.9rem}
+nav a:hover{background:var(--gold);color:#000}
+section{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:24px;margin:26px 0}
+h2{color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:8px;margin:0 0 16px;font-size:1.4rem}
+h2 em{font-style:normal;background:var(--gold);color:#000;border-radius:8px;padding:0 10px;margin-right:10px}
+h3{color:var(--gold2);margin:26px 0 6px}
+.ar{direction:rtl;text-align:left;margin:6px 0}
+.st{border-left:4px solid var(--gold);background:#0e0e11;border-radius:10px;padding:10px 16px;margin:16px 0}
+.st h4{margin:0 0 4px;color:var(--gold);font-size:1.05rem}
+.st h4 span{display:inline-block;background:var(--gold);color:#000;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:10px;font-size:.95rem}
+.sy{direction:rtl;text-align:left;background:#0d2422;border:1px solid var(--st);border-left:6px solid var(--st);border-radius:12px;padding:8px 16px;margin:14px 0}
+.sy b{color:var(--st)}
+.wr{direction:rtl;text-align:left;background:#2a1313;border:1px solid var(--warn);border-left:6px solid var(--warn);border-radius:12px;padding:8px 16px;margin:14px 0}
+.wr b{color:var(--warn)}
+.gw{overflow-x:auto}
+table.g{direction:ltr;border-collapse:separate;border-spacing:4px 3px;margin:8px 0}
+.g th{text-align:left;font:600 13px Consolas,monospace;color:var(--mut);white-space:nowrap;padding-right:12px;min-width:110px}
+.g td{min-width:46px;height:34px;text-align:center;font:700 16px Consolas,monospace;background:#000;border:1px solid #6b5a1c;color:var(--gold2);border-radius:6px}
+.g tr.i td{background:none;border-color:transparent;color:var(--mut);font-size:13px;height:22px}
+.g tr.t td{color:var(--st);border-color:var(--st)}
+.g tr.p td{background:none;border-color:transparent;color:var(--mut);font-size:12px;height:22px}
+.g tr.r td{background:#241e08;border:2px solid var(--gold);color:#fff}
+.g tr.x td{border-top:3px solid var(--gold)}
+.g td.n{background:none;border:0;color:var(--st);text-align:left;white-space:nowrap;font-size:14px;padding-left:8px}
+.road{display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:ltr;margin:14px 0}
+.road b{background:#000;border:2px solid var(--gold);border-radius:10px;padding:2px 12px;font-size:.95rem;color:var(--gold2)}
+.road b.o{border-color:var(--st);color:var(--st)}
+.road i{color:var(--gold);font-style:normal;font-size:1.3rem}
+.q{direction:rtl;text-align:left;background:#000;border:2px solid var(--gold);border-radius:14px;padding:10px 18px}
+.dg{display:block;width:100%;max-width:600px;margin:18px 0;background:#07070a;border:1px solid var(--gold);border-radius:14px}
+.bx{fill:#000;stroke:#d4af37;stroke-width:2}.xr{fill:#000;stroke:#4fd1c5;stroke-width:2}
+.ln{stroke:#d4af37;stroke-width:2;fill:none;marker-end:url(#a)}.nl{stroke:#d4af37;stroke-width:2;fill:none}.pl{stroke:#4fd1c5;stroke-width:2}
+.tx{fill:#e8e6df;font:700 15px "Segoe UI",Tahoma,sans-serif;text-anchor:middle}
+.v{fill:#f3d97a;font:700 14px Consolas,monospace}.e{text-anchor:end}.m{text-anchor:middle}
+.fin{border:2px solid var(--gold);background:linear-gradient(135deg,#241e08,#000);border-radius:14px;padding:12px;font-size:1.3rem;font-family:Consolas,monospace;margin:16px 0}
+li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,max-content) minmax(230px,1fr);gap:18px;align-items:start;margin:10px 0}
+.cols>div:first-child{min-width:0}
+.ex{direction:rtl;text-align:right;background:#0d2422;border:1px solid var(--st);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.8}
+.ex b{display:block;color:var(--st);margin-bottom:2px}
+.ex ol{margin:0;padding-right:20px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.w{max-width:1100px!important}
+.g td{min-width:40px!important;height:32px!important;font-size:15px!important}
+.g th{min-width:96px!important;font-size:12px!important}
+.copy{margin:40px 0 10px;padding:18px;text-align:center;border-top:2px solid var(--gold);color:var(--mut);font-size:15px;line-height:1.9}
+.copy b{color:var(--gold2)}
+.copy span{display:block;color:var(--gold);letter-spacing:2px;font-size:13px;margin-top:4px}
+.note{margin:30px 0 0;padding:14px 18px;direction:rtl;text-align:right;background:#1a1608;border:1px solid var(--gold);border-right:6px solid var(--gold);border-radius:12px;color:var(--tx);font-size:15px;line-height:1.9}
+.note b{color:var(--gold2)}
+</style>
+<script>
+function G(rows){var h='<div class="gw"><table class="g">';rows.forEach(function(r){var b=r[1],t=b.indexOf(' ')>-1?b.split(' '):b.split('');h+='<tr class="'+(r[2]||'')+'"><th>'+r[0]+'</th>'+t.map(function(x){return '<td>'+x+'</td>'}).join('')+(r[3]?'<td class="n" colspan="14">'+r[3]+'</td>':'')+'</tr>'});h+='</table></div>';if(window.cap)window.cap.push(h);else document.write(h)}
+function X(rows,ar){window.cap=[];G(rows);var g=window.cap[0];window.cap=null;return '<div class="cols"><div>'+g+'</div><div class="ex"><b>التعليمة</b>'+ar+'</div></div>'}
+function B(rows,ar){document.write(X(rows,ar))}
+function P(n,t,rows,ar){document.write('<div class="st"><h4><span>'+n+'</span>'+t+'</h4>'+X(rows,ar)+'</div>')}
+</script>
+</head>
+<body><div class="w">
+<header><h1>S-DES</h1>
+<p>Simplified Data Encryption Standard</p>
+<nav><a href="#a">1 الخريطة</a><a href="#b">2 الأساسيات</a><a href="#c">3 المعطى</a><a href="#d">4 الرسم</a><a href="#q">5 السؤال</a><a href="#k">6 المفاتيح</a><a href="#e">7 التشفير</a><a href="#z">8 ملخص</a></nav></header>
+
+<section id="a"><h2><em>1</em>الخريطة الكاملة</h2>
+<p class="ar">S-DES خوارزمية ابتكرها Edward Schaefer سنة 1996، نسخة مصغّرة من DES للتعليم. بتاخد نص 8 بت ومفتاح 10 بت وبتطلّع نص مشفّر 8 بت.</p>
+<h3>ترتيب العمل</h3>
+<div class="road"><b class="o">K (10 bit)</b><i>→</i><b>K1 , K2</b><i>→</i><b>IP</b><i>→</i><b>Round 1 (K1)</b><i>→</i><b>SW</b><i>→</i><b>Round 2 (K2)</b><i>→</i><b>IP⁻¹</b><i>→</i><b class="o">C</b></div>
+<h3>داخل كل جولة</h3>
+<div class="road"><b>R</b><i>→</i><b>E/P</b><i>→</i><b>⊕ Key</b><i>→</i><b>S0 | S1</b><i>→</i><b>P4</b><i>→</i><b>⊕ L</b></div>
+<div class="sy"><b>الفكرة:</b> المفتاح الكبير بنطلّع منو K1 وK2 (8 بت)، كل جولة بتستخدم مفتاح. تشفير: K1 ثم K2. فك تشفير: K2 ثم K1.</div></section>
+
+<section id="b"><h2><em>2</em>الأساسيات</h2>
+<h3>XOR ‏(⊕)</h3>
+<script>B([["A","1 0 1 0"],["B","0 1 1 0"],["A ⊕ B","1 1 0 0","r x"]],"بنقارن كل بت مع البت يلي تحتو: مختلفين = 1 ، متشابهين = 0.")</script>
+<h3>التبديل_البعثرة Permutation</h3>
+<script>B([["input","1 0 1 1"],["index","1 2 3 4","i"],["table","2 4 3 1","t"],["pick","b2 b4 b3 b1","p"],["output","0 1 1 1","r"]],"الجدول بيقلك: الخانة الأولى بالناتج ناخدها من أي خانة بالمدخل. نكتب أرقام الخانات، ونمشي على الجدول من اليسار.")</script>
+<h3>الإزاحة الدائرية LS</h3>
+<script>B([["start","1 0 1 1 0"],["LS-1","0 1 1 0 1"],["LS-2","1 1 0 1 0","r"]],"كل البتات خانة لليسار، والبت الأول يروح لآخر المجموعة. LS-2 يعني نعمل الإزاحة مرتين.")</script></section>
+
+<section id="c"><h2><em>3</em>شو معطى وشو مطلوب</h2>
+<p class="ar"><b>معطى:</b> المفتاح K والنص P (أو C)، وجداول IP وE/P وP8 وP10 وP4، وصندوقا S0 وS1.</p>
+<p class="ar"><b>مطلوب:</b> المفاتيح K1 وK2، كل مراحل التشفير، وجدول IP⁻¹، والناتج النهائي.</p>
+<div class="wr"><b>انتبه:</b> جدول IP⁻¹ ما بينعطى بالسؤال! بنحسبو من IP: ندور على الأرقام 1 لـ 8 وبنكتب رقم الخانة يلي موجود فيها.</div>
+<script>B([["position","1 2 3 4 5 6 7 8","i"],["IP","2 6 3 1 4 8 5 7","t"],["IP⁻¹","4 1 3 5 7 2 8 6","r"]],"<ol><li>ندور على الرقم 1 داخل جدول IP: موجود بالخانة 4، فنكتب 4.</li><li>الرقم 2 موجود بالخانة 1، فنكتب 1.</li><li>الرقم 3 بالخانة 3، فنكتب 3. ونكمل لحد الرقم 8.</li></ol>")</script></section>
+
+<section id="d"><h2><em>4</em>رموز الرسم</h2>
+<svg class="dg" viewBox="0 0 640 150" style="max-width:600px">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker></defs>
+<rect class="bx" x="20" y="20" width="110" height="36" rx="6"/><text class="tx" x="75" y="44">P10 / LS</text>
+<text class="tx" x="75" y="90" style="font-size:13px">مستطيل = تبديل</text><text class="tx" x="75" y="108" style="font-size:13px">أو إزاحة</text>
+<polygon class="bx" points="170,20 290,20 310,56 150,56"/><text class="tx" x="230" y="44">E/P</text>
+<text class="tx" x="230" y="90" style="font-size:13px">شبه منحرف (يوسّع)</text><text class="tx" x="230" y="108" style="font-size:13px">8bit ← 4bit</text>
+<polygon class="bx" points="350,20 470,20 450,56 370,56"/><text class="tx" x="410" y="44">S0 / P8</text>
+<text class="tx" x="410" y="90" style="font-size:13px">شبه منحرف (يضغط)</text><text class="tx" x="410" y="108" style="font-size:13px">S: 2←4 ، P8: 8←10</text>
+<circle class="xr" cx="560" cy="38" r="18"/><path class="pl" d="M548 38H572M560 26V50"/>
+<text class="tx" x="560" y="90" style="font-size:13px">دائرة + = XOR</text>
+<path class="ln" d="M20 130H620" style="stroke-dasharray:4 4"/><text class="tx" x="320" y="146" style="font-size:12px">السهم = اتجاه تمرير البتات، والرقم بجانبو هو قيمتها</text></svg>
+<p class="ar">نرسم من فوق لتحت، ونكتب قيمة البتات على كل سهم. مستطيل = تبديل أو إزاحة، شبه منحرف = توسيع أو ضغط، دائرة + = XOR.</p></section>
+
+<section id="q"><h2><em>5</em>السؤال الامتحاني</h2>
+<div class="q"><p>أوجد النص المعمّى C باستخدام S-DES علماً أن:</p>
+<script>G([["P","1 1 1 1 1 1 1 1"],["K","1 0 1 0 0 0 0 1 1 1"]])</script></div>
+<h3>الجداول المعطاة</h3>
+<script>G([["IP","2 6 3 1 4 8 5 7","t"],["E/P","4 1 2 3 2 3 4 1","t"],["P8","6 3 7 4 8 5 10 9","t"],["P10","3 5 2 7 4 10 1 9 8 6","t"],["P4","2 3 4 1","t"]])</script>
+<script>G([["S0","00 01 10 11","i"],["00","0 1 2 3"],["01","2 0 1 3"],["10","3 0 1 0"],["11","2 1 0 3"]]);G([["S1","00 01 10 11","i"],["00","1 0 3 2"],["01","3 2 1 0"],["10","0 2 1 3"],["11","3 1 3 2"]])</script>
+<div class="sy"><b>طريقة قراءة S:</b> الدخل b1 b2 b3 b4. السطر من b1 وb4 (الأول والأخير). العمود من b2 وb3 (الوسط). الرقم يلي بالتقاطع نحوّلو لـ 2 بت.</div></section>
+
+<section id="k"><h2><em>6</em>توليد المفاتيح K1 وK2</h2>
+<svg class="dg" viewBox="0 0 720 750">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker></defs>
+<rect class="bx" x="210" y="10" width="300" height="50" rx="8"/><text class="tx" x="360" y="29">K (10 bit)</text><text class="v m" x="360" y="50" style="font-size:16px;letter-spacing:2px">1 0 1 0 0 0 0 1 1 1</text>
+<path class="ln" d="M360 60V120"/><text class="v" x="372" y="96">1000011110</text>
+<rect class="bx" x="280" y="120" width="160" height="40" rx="8"/><text class="tx" x="360" y="146">P10</text>
+<path class="nl" d="M360 160V190"/><path class="ln" d="M360 190H140V225"/><path class="ln" d="M360 190H580V225"/>
+<text class="v e" x="130" y="212">10000</text><text class="v" x="590" y="212">11110</text>
+<rect class="bx" x="75" y="225" width="130" height="40" rx="8"/><text class="tx" x="140" y="251">LS-1</text>
+<rect class="bx" x="515" y="225" width="130" height="40" rx="8"/><text class="tx" x="580" y="251">LS-1</text>
+<path class="ln" d="M140 265V500"/><path class="ln" d="M580 265V500"/>
+<text class="v e" x="130" y="290">00001</text><text class="v" x="590" y="290">11101</text>
+<path class="nl" d="M140 330H360"/><path class="nl" d="M580 330H360"/><path class="ln" d="M360 330V362"/>
+<text class="v" x="372" y="352">0000111101</text>
+<polygon class="bx" points="280,362 440,362 420,398 300,398"/><text class="tx" x="360" y="386">P8</text>
+<path class="ln" d="M360 398V424"/>
+<rect class="xr" x="260" y="424" width="200" height="40" rx="8"/><text class="tx" x="360" y="450">K1 = 10101110</text>
+<rect class="bx" x="75" y="500" width="130" height="40" rx="8"/><text class="tx" x="140" y="526">LS-2</text>
+<rect class="bx" x="515" y="500" width="130" height="40" rx="8"/><text class="tx" x="580" y="526">LS-2</text>
+<path class="nl" d="M140 540V600H360"/><path class="nl" d="M580 540V600H360"/><path class="ln" d="M360 600V632"/>
+<text class="v e" x="130" y="566">00100</text><text class="v" x="590" y="566">10111</text><text class="v" x="372" y="622">0010010111</text>
+<polygon class="bx" points="280,632 440,632 420,668 300,668"/><text class="tx" x="360" y="656">P8</text>
+<path class="ln" d="M360 668V694"/>
+<rect class="xr" x="260" y="694" width="200" height="40" rx="8"/><text class="tx" x="360" y="720">K2 = 11001011</text></svg>
+<script>
+P(1,"P10",[["K","1 0 1 0 0 0 0 1 1 1"],["index","1 2 3 4 5 6 7 8 9 10","i"],["P10","3 5 2 7 4 10 1 9 8 6","t"],["pick","b3 b5 b2 b7 b4 b10 b1 b9 b8 b6","p"],["result","1 0 0 0 0 1 1 1 1 0","r"]],"نكتب أرقام الخانات تحت المفتاح، وناخد البتات حسب ترتيب جدول P10. الناتج 1000011110.");
+P(2,"Split — قسمة نصفين",[["left 5","1 0 0 0 0"],["right 5","1 1 1 1 0"]],"أول 5 بتات يسار، وآخر 5 بتات يمين.");
+P(3,"LS-1",[["left","1 0 0 0 0"],["LS-1","0 0 0 0 1","r"],["right","1 1 1 1 0"],["LS-1","1 1 1 0 1","r"]],"كل نصف لحالو: نزيح خانة لليسار، والبت الأول يروح لآخر النصف.");
+P(4,"P8 ← K1",[["L + R","0 0 0 0 1 1 1 1 0 1"],["index","1 2 3 4 5 6 7 8 9 10","i"],["P8","6 3 7 4 8 5 10 9","t"],["pick","b6 b3 b7 b4 b8 b5 b10 b9","p"],["K1","1 0 1 0 1 1 1 0","r"]],"ندمج النصفين ونطبّق P8 (بياخد 8 بتات بس من 10). الناتج هو المفتاح K1.");
+P(5,"LS-2",[["left (step 3)","0 0 0 0 1"],["shift 1","0 0 0 1 0"],["shift 2","0 0 1 0 0","r"],["right (step 3)","1 1 1 0 1"],["shift 1","1 1 0 1 1"],["shift 2","1 0 1 1 1","r"]],"نبدأ من ناتج LS-1 وليس من النصفين الأصليين، ونزيح مرتين.");
+P(6,"P8 ← K2",[["L + R","0 0 1 0 0 1 0 1 1 1"],["index","1 2 3 4 5 6 7 8 9 10","i"],["P8","6 3 7 4 8 5 10 9","t"],["pick","b6 b3 b7 b4 b8 b5 b10 b9","p"],["K2","1 1 0 0 1 0 1 1","r"]],"نفس P8 على النصفين بعد LS-2. الناتج هو المفتاح K2.")
+</script></section>
+
+<section id="e"><h2><em>7</em>التشفير</h2>
+<svg class="dg" viewBox="0 0 760 1120">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker></defs>
+<rect class="bx" x="290" y="10" width="180" height="40" rx="8"/><text class="tx" x="380" y="36">P = 11111111</text>
+<path class="ln" d="M380 50V80"/>
+<rect class="bx" x="300" y="80" width="160" height="36" rx="8"/><text class="tx" x="380" y="104">IP</text>
+<path class="nl" d="M380 116V150"/><text class="v e" x="372" y="138">11111111</text>
+<path class="ln" d="M380 150H100V510H362"/><path class="ln" d="M380 150H700V578H510"/><path class="ln" d="M380 150V180"/>
+<text class="v m" x="200" y="142">L = 1111</text><text class="v m" x="540" y="142">R = 1111</text>
+<polygon class="bx" points="310,180 450,180 470,216 290,216"/><text class="tx" x="380" y="203">E/P</text>
+<path class="ln" d="M380 216V244"/><text class="v" x="392" y="236">11111111</text>
+<circle class="xr" cx="380" cy="262" r="18"/><path class="pl" d="M368 262H392M380 250V274"/>
+<rect class="xr" x="500" y="247" width="170" height="30" rx="8"/><text class="tx" x="585" y="267" style="font-size:14px">K1 = 10101110</text><path class="ln" d="M500 262H398"/>
+<path class="nl" d="M380 280V310"/><text class="v" x="392" y="300">01010001</text>
+<path class="ln" d="M380 310H300V332"/><path class="ln" d="M380 310H460V332"/>
+<text class="v e" x="296" y="326">0101</text><text class="v" x="464" y="326">0001</text>
+<polygon class="bx" points="240,332 360,332 340,366 260,366"/><text class="tx" x="300" y="354">S0</text>
+<polygon class="bx" points="400,332 520,332 500,366 420,366"/><text class="tx" x="460" y="354">S1</text>
+<path class="nl" d="M300 366V400H380"/><path class="nl" d="M460 366V400H380"/><path class="ln" d="M380 400V426"/>
+<text class="v e" x="292" y="388">01</text><text class="v" x="468" y="388">11</text><text class="v" x="392" y="418">0111</text>
+<rect class="bx" x="330" y="426" width="100" height="32" rx="8"/><text class="tx" x="380" y="448">P4</text>
+<path class="ln" d="M380 458V492"/><text class="v" x="392" y="480">1110</text>
+<circle class="xr" cx="380" cy="510" r="18"/><path class="pl" d="M368 510H392M380 498V522"/>
+<path class="ln" d="M380 528V560"/><text class="v" x="392" y="548">0001</text>
+<rect class="bx" x="250" y="560" width="260" height="36" rx="8"/><text class="tx" x="380" y="584">SW (تبديل)</text>
+<path class="ln" d="M300 596V620H100V956H362"/>
+<path class="nl" d="M460 596V618"/><path class="ln" d="M460 618H380V640"/><path class="ln" d="M460 618H700V1018H460"/>
+<text class="v m" x="200" y="612">L′ = 1111</text><text class="v m" x="580" y="610">R′ = 0001</text>
+<polygon class="bx" points="310,640 450,640 470,676 290,676"/><text class="tx" x="380" y="663">E/P</text>
+<path class="ln" d="M380 676V704"/><text class="v" x="392" y="696">10000010</text>
+<circle class="xr" cx="380" cy="722" r="18"/><path class="pl" d="M368 722H392M380 710V734"/>
+<rect class="xr" x="500" y="707" width="170" height="30" rx="8"/><text class="tx" x="585" y="727" style="font-size:14px">K2 = 11001011</text><path class="ln" d="M500 722H398"/>
+<path class="nl" d="M380 740V770"/><text class="v" x="392" y="760">01001001</text>
+<path class="ln" d="M380 770H300V792"/><path class="ln" d="M380 770H460V792"/>
+<text class="v e" x="296" y="786">0100</text><text class="v" x="464" y="786">1001</text>
+<polygon class="bx" points="240,792 360,792 340,826 260,826"/><text class="tx" x="300" y="814">S0</text>
+<polygon class="bx" points="400,792 520,792 500,826 420,826"/><text class="tx" x="460" y="814">S1</text>
+<path class="nl" d="M300 826V860H380"/><path class="nl" d="M460 826V860H380"/><path class="ln" d="M380 860V886"/>
+<text class="v e" x="292" y="848">10</text><text class="v" x="468" y="848">11</text><text class="v" x="392" y="878">1011</text>
+<rect class="bx" x="330" y="886" width="100" height="32" rx="8"/><text class="tx" x="380" y="908">P4</text>
+<path class="ln" d="M380 918V938"/><text class="v" x="392" y="932">0111</text>
+<circle class="xr" cx="380" cy="956" r="18"/><path class="pl" d="M368 956H392M380 944V968"/>
+<path class="ln" d="M380 974V1000"/><text class="v" x="392" y="992">1000</text>
+<rect class="bx" x="300" y="1000" width="160" height="36" rx="8"/><text class="tx" x="380" y="1024">IP⁻¹</text>
+<path class="ln" d="M380 1036V1064"/><text class="v" x="392" y="1056">10000001</text>
+<rect class="xr" x="290" y="1064" width="180" height="40" rx="8"/><text class="tx" x="380" y="1090">C = 01000010</text></svg>
+<h3>الجولة الأولى (K1)</h3>
+<script>
+P(1,"IP",[["P","1 1 1 1 1 1 1 1"],["index","1 2 3 4 5 6 7 8","i"],["IP","2 6 3 1 4 8 5 7","t"],["pick","b2 b6 b3 b1 b4 b8 b5 b7","p"],["result","1 1 1 1 1 1 1 1","r"],["L","1 1 1 1"],["R","1 1 1 1"]],"النص كلو آحاد فالتبديل ما بيغيّر شي. ثم نقسمو: L يسار وR يمين.");
+P(2,"E/P على R",[["R","1 1 1 1"],["index","1 2 3 4","i"],["E/P","4 1 2 3 2 3 4 1","t"],["pick","b4 b1 b2 b3 b2 b3 b4 b1","p"],["result","1 1 1 1 1 1 1 1","r"]],"نوسّع R من 4 لـ 8 بت بتكرار بعض البتات.");
+P(3,"XOR مع K1",[["E/P","1 1 1 1 1 1 1 1"],["K1","1 0 1 0 1 1 1 0"],["XOR","0 1 0 1 0 0 0 1","r x"],["left 4","0 1 0 1"],["right 4","0 0 0 1"]],"<ol><li>نكتب E/P والمفتاح سطر تحت سطر.</li><li>نعمل XOR بت تحت بت.</li><li>نقسم الناتج: 4 يسار لـ S0 و4 يمين لـ S1.</li></ol>");
+P(4,"S0 — الدخل 0101",[["input","0 1 0 1"],["row: b1 b4","0 · · 1","","→ 01 = 1"],["col: b2 b3","· 1 0 ·","","→ 10 = 2"],["S0[1][2]","0 1","r","→ القيمة 1 = 01"]],"<ol><li>السطر = b1 مع b4 (الأول والأخير).</li><li>العمود = b2 مع b3 (الوسط).</li><li>نروح لتقاطعهم بجدول S0 ونقرأ الرقم.</li><li>نحوّل الرقم لبتين.</li></ol>");
+P(4,"S1 — الدخل 0001",[["input","0 0 0 1"],["row: b1 b4","0 · · 1","","→ 01 = 1"],["col: b2 b3","· 0 0 ·","","→ 00 = 0"],["S1[1][0]","1 1","r","→ القيمة 3 = 11"]],"<ol><li>السطر = b1 مع b4 (الأول والأخير).</li><li>العمود = b2 مع b3 (الوسط).</li><li>نروح لتقاطعهم بجدول S1 ونقرأ الرقم.</li><li>نحوّل الرقم لبتين.</li></ol>");
+P(5,"P4 ثم XOR مع L",[["S0 | S1","0 1 1 1"],["index","1 2 3 4","i"],["P4","2 3 4 1","t"],["pick","b2 b3 b4 b1","p"],["P4 out","1 1 1 0","r"],["L","1 1 1 1"],["P4 out","1 1 1 0"],["XOR","0 0 0 1","r x"]],"ندمج ناتج S0 وS1 (4 بت) ونرتّبو بـ P4، وبعدين XOR مع L.");
+P(6,"SW — تبديل النصفين",[["new left","0 0 0 1"],["R (same)","1 1 1 1"],["after SW: L′","1 1 1 1","r"],["after SW: R′","0 0 0 1","r"]],"R ما تغيّر. بالتبديل بيصير L′ هو R القديم، وR′ هو الناتج الجديد.")
+</script>
+<h3>الجولة الثانية (K2)</h3>
+<script>
+P(7,"E/P على R′",[["R′","0 0 0 1"],["index","1 2 3 4","i"],["E/P","4 1 2 3 2 3 4 1","t"],["pick","b4 b1 b2 b3 b2 b3 b4 b1","p"],["result","1 0 0 0 0 0 1 0","r"]],"نوسّع R′ من 4 لـ 8 بت.");
+P(8,"XOR مع K2",[["E/P","1 0 0 0 0 0 1 0"],["K2","1 1 0 0 1 0 1 1"],["XOR","0 1 0 0 1 0 0 1","r x"],["left 4","0 1 0 0"],["right 4","1 0 0 1"]],"<ol><li>نكتب E/P وK2 سطر تحت سطر.</li><li>XOR بت تحت بت.</li><li>نقسم الناتج: يسار لـ S0 ويمين لـ S1.</li></ol>");
+P(9,"S0 — الدخل 0100",[["input","0 1 0 0"],["row: b1 b4","0 · · 0","","→ 00 = 0"],["col: b2 b3","· 1 0 ·","","→ 10 = 2"],["S0[0][2]","1 0","r","→ القيمة 2 = 10"]],"<ol><li>السطر = b1 مع b4 (الأول والأخير).</li><li>العمود = b2 مع b3 (الوسط).</li><li>نروح لتقاطعهم بجدول S0 ونقرأ الرقم.</li><li>نحوّل الرقم لبتين.</li></ol>");
+P(9,"S1 — الدخل 1001",[["input","1 0 0 1"],["row: b1 b4","1 · · 1","","→ 11 = 3"],["col: b2 b3","· 0 0 ·","","→ 00 = 0"],["S1[3][0]","1 1","r","→ القيمة 3 = 11"]],"<ol><li>السطر = b1 مع b4 (الأول والأخير).</li><li>العمود = b2 مع b3 (الوسط).</li><li>نروح لتقاطعهم بجدول S1 ونقرأ الرقم.</li><li>نحوّل الرقم لبتين.</li></ol>");
+P(10,"P4 ثم XOR مع L′",[["S0 | S1","1 0 1 1"],["index","1 2 3 4","i"],["P4","2 3 4 1","t"],["pick","b2 b3 b4 b1","p"],["P4 out","0 1 1 1","r"],["L′","1 1 1 1"],["P4 out","0 1 1 1"],["XOR","1 0 0 0","r x"],["R′ (same)","0 0 0 1"],["join","1 0 0 0 0 0 0 1","r"]],"بعد الجولة الأخيرة ما في تبديل. منحط الناتج بجانب R′ بدون تبديل.");
+P(11,"IP⁻¹",[["input","1 0 0 0 0 0 0 1"],["index","1 2 3 4 5 6 7 8","i"],["IP⁻¹","4 1 3 5 7 2 8 6","t"],["pick","b4 b1 b3 b5 b7 b2 b8 b6","p"],["C","0 1 0 0 0 0 1 0","r"]],"نطبّق IP⁻¹ ونحصل على النص المشفّر.")
+</script>
+<div class="fin">C = 01000010</div></section>
+
+<section id="z"><h2><em>8</em>ملخص </h2>
+<ol class="ar">
+<li>اكتب ترقيم الخانات تحت أي سلسلة قبل أي تبديل.</li>
+<li>المفاتيح: P10، قسمة، LS-1، P8 يعطي K1. ثم LS-2 على نفس النصفين، P8 يعطي K2.</li>
+<li>الجولة: E/P، XOR مع المفتاح، S0 وS1، P4، XOR مع L.</li>
+<li>التبديل SW مرة وحدة بين الجولتين، وما في تبديل بعد الأخيرة.</li>
+<li>السطر من b1 وb4، والعمود من b2 وb3.</li>
+<li>احسب IP⁻¹ من IP إذا ما انعطى.</li>
+<li>فك التشفير: نفس الخطوات بس نبدأ بـ K2 ثم K1.</li></ol></section>
+<div class="note">
+  <b>تنبيه:</b> الجداول والمثال من محاضرة الدكتورة ومن سؤال امتحاني في دورات سابقة ، والشرح من إعداد <b>يوسف</b> لغرض الدراسة فقط. يرجى مطابقة الجداول مع المعتمد في المنهاج، ولا يتحمل صاحب الملف مسؤولية أي خطأ.
+</div>
+<footer class="copy" dir="rtl">
+  تصميم وإعداد: <b>Yousef Salkho</b> — جميع الحقوق محفوظة©  2026–2027
+  <span>S-DES STEP BY STEP</span>
+</footer>
+</div></body></html>

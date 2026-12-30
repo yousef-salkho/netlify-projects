@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلول الاختبار الشامل النهائي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        header h1 { margin: 0; font-size: 2.2em; }
+        header p { margin: 10px 0 0; opacity: 0.9; font-size: 1.1em; }
+
+        .section-header {
+            background: #c0392b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 40px 0 20px;
+            font-size: 1.4em;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-right: 5px solid #34495e;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .q-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 15px 0;
+            font-size: 0.9em;
+            overflow-x: auto;
+            border: 1px solid #3e4451;
+        }
+
+        .answer-box {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-right: 4px solid #28a745;
+            font-weight: bold;
+        }
+
+        .explanation {
+            line-height: 1.7;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .explanation strong {
+            color: #2c3e50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #777;
+            font-size: 0.9em;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 حلول الاختبار الشامل النهائي</h1>
+        <p>شرح تفصيلي لكل سؤال نظري وعملي</p>
+    </header>
+
+    <!-- القسم الأول: النظري -->
+    <div class="section-header">القسم الأول: الأسئلة النظرية (1-20)</div>
+
+    <div class="card">
+        <div class="q-title">1. أي من التالي يُستخدم للإخراج على الشاشة؟</div>
+        <div class="answer-box">الإجابة: cout</div>
+        <div class="explanation">
+            الدالة <code>cout</code> (Console Output) هي الكائن المستخدم في مكتبة <code>&lt;iostream&gt;</code> لطباعة البيانات على الشاشة.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">2. ما هو حجم نوع البيانات char بالبايت؟</div>
+        <div class="answer-box">الإجابة: 1 بايت</div>
+        <div class="explanation">
+            نوع البيانات <code>char</code> في لغة C++ يستخدم لتخزين حرف واحد، وحجمه دائماً <strong>1 بايت</strong> (8 بت) في جميع الأنظمة تقريباً.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">3. أي مكتبة تحتوي على الدالة sqrt (الجذر التربيعي)؟</div>
+        <div class="answer-box">الإجابة: &lt;cmath&gt;</div>
+        <div class="explanation">
+            الدوال الرياضية مثل <code>sqrt</code>، <code>pow</code>، و <code>sin</code> موجودة في المكتبة <code>&lt;cmath&gt;</code> (أو <code>&lt;math.h&gt;</code> في C).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">4. ما هي قيمة العبارة (10 > 5) ? 1 : 0؟</div>
+        <div class="answer-box">الإجابة: 1</div>
+        <div class="explanation">
+            هذا مؤشر شرطي (Ternary Operator). الشرط <code>(10 > 5)</code> صحيح (True). لذا يتم اختيار القيمة الأولى بعد علامة الاستفهام وهي <strong>1</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">5. ماذا يفعل الأمر break داخل الحلقة؟</div>
+        <div class="answer-box">الإجابة: يخرج من الحلقة تماماً</div>
+        <div class="explanation">
+            الأمر <code>break</code> ينهي تنفيذ الحلقة الحالية فوراً ويخرج البرنامج منها لينفذ الكود الذي يلي الحلقة.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">6. أي حلقة تضمن تنفيذ الكود مرة واحدة على الأقل؟</div>
+        <div class="answer-box">الإجابة: do-while loop</div>
+        <div class="explanation">
+            في حلقة <code>do-while</code>، يتم تنفيذ الكود أولاً ثم فحص الشرط. لذا حتى لو الشرط خاطئ من البداية، الكود نفذ مرة واحدة.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">7. كيف نبدأ مصفوفة من الفهرس الصحيح 0؟</div>
+        <div class="answer-box">الإجابة: تلقائياً</div>
+        <div class="explanation">
+            المصفوفات في C++ تبدأ الفهرسة (Indexing) تلقائياً من الصفر (0). أول عنصر في المصفوفة `arr` هو `arr[0]`.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">8. أي عامل يُستخدم للإسناد (Assignment)؟</div>
+        <div class="answer-box">الإجابة: =</div>
+        <div class="explanation">
+            علامة <code>=</code> تُستخدم لوضع قيمة داخل متغير (مثلاً `x = 5`). بينما <code>==</code> تُستخدم للمقارنة.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">9. ما هي نتيجة !0 (Not Zero)؟</div>
+        <div class="answer-box">الإجابة: 1 (True)</div>
+        <div class="explanation">
+            الرمز <code>!</code> هو عامل النفي. الرقم 0 يعني False. نفي False يعني True، وتمثله القيمة <strong>1</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">10. ماذا تطبع sizeof(int) في معظم الأنظمة الحديثة؟</div>
+        <div class="answer-box">الإجابة: 4</div>
+        <div class="explanation">
+            في الأنظمة 32-bit و 64-bit الحديثة، حجم نوع البيانات الصحيح <code>int</code> هو <strong>4 بايت</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">11. أي رمز يُستخدم للتعليق على سطر واحد؟</div>
+        <div class="answer-box">الإجابة: //</div>
+        <div class="explanation">
+            الشرطتان المائلتان `//` تجعل كل ما يليهما في نفس السطر تعليقاً يتجاهله المترجم.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">12. ما هي وظيفة using namespace std؛؟</div>
+        <div class="answer-box">الإجابة: تجنب كتابة std:: قبل كل أمر</div>
+        <div class="explanation">
+            بدون هذا السطر، يجب كتابة `std::cout` و `std::cin`. هذا السطر يخبر المترجم أن نستخدم المساحة الاسمية `std` بشكل افتراضي.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">13. في switch، إذا لم نضع break بعد case؟</div>
+        <div class="answer-box">الإجابة: يسقط للـ case التالية (Fall-through)</div>
+        <div class="explanation">
+            إذا لم يكن هناك <code>break</code>، يستمر التنفيذ للسطر التالي (الـ case التالية) وكأنها تنتمي لنفس الحالة الحالية.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">14. أي من التالي نوع بيانات حقيقي (Floating Point)؟</div>
+        <div class="answer-box">الإجابة: double</div>
+        <div class="explanation">
+            <code>double</code> يستخدم لتخزين الأرقام العشرية (مثل 3.14). أما <code>int</code> و <code>char</code> و <code>long</code> فهي أنواع صحيحة.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">15. ما هي نتيجة 5 % 2 (باقي القسمة)؟</div>
+        <div class="answer-box">الإجابة: 1</div>
+        <div class="explanation">
+            العملية <code>%</code> تعطي باقي القسمة. 5 تقسم على 2 يساوي 2 وباقي <strong>1</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">16. ماذا يُرجع التعبير (10 && 0)؟</div>
+        <div class="answer-box">الإجابة: 0</div>
+        <div class="explanation">
+            في العملية المنطقية AND (`&&`)، إذا كان أحد الطرفين 0 (False)، فإن النتيجة كلها False وتكون القيمة 0.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">17. أي دالة تُستخدم لإنهاء البرنامج فوراً؟</div>
+        <div class="answer-box">الإجابة: exit(0)</div>
+        <div class="explanation">
+            الدالة <code>exit(0)</code> (الموجودة في <code>&lt;cstdlib&gt;</code>) توقف البرنامج بالكامل وترجع التحكم لنظام التشغيل.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">18. القيمة '\n' تمثل:</div>
+        <div class="answer-box">الإجابة: سطر جديد</div>
+        <div class="explanation">
+            هذا حرف هروب (Escape Character) يمثل "الانتقال إلى سطر جديد" (New Line).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">19. أي عامل له أولوية أعلى: * (ضرب) أم + (جمع)؟</div>
+        <div class="answer-box">الإجابة: *</div>
+        <div class="explanation">
+            الضرب والقسمة (`*`, `/`, `%`) لها أولوية أعلى من الجمع والطرح (`+`, `-`). يتم تنفيذها أولاً.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">20. ما هو الغرض من الماكرو #define؟</div>
+        <div class="answer-box">الإجابة: تعريف ثابت بديل (Constant)</div>
+        <div class="explanation">
+            يستخدم لتعريف ثوابت أو ماكروز تُستبدل بالنص قبل الترجمة (مثل `#define PI 3.14`).
+        </div>
+    </div>
+
+
+    <!-- القسم الثاني: الكود -->
+    <div class="section-header">القسم الثاني: أسئلة الكود والتحليل (21-40)</div>
+
+    <div class="card">
+        <div class="q-title">21. خداع الزيادة المركب</div>
+        <div class="code-block">int a = 10;<br>cout &lt;&lt; a-- + --a;</div>
+        <div class="answer-box">الإجابة: 18</div>
+        <div class="explanation">
+            1. <code>a--</code>: تأخذ القيمة الحالية وهي <strong>10</strong> للجمع، ثم تقلل a لتصبح 9.<br>
+            2. <code>--a</code>: تقلل a أولاً (من 9 إلى 8) ثم تأخذ القيمة الجديدة وهي <strong>8</strong> للجمع.<br>
+            3. المجموع: <strong>10 + 8 = 18</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">22. حلقة بسيطة</div>
+        <div class="code-block">for(int k=1; k&lt;=3; k++) cout &lt;&lt; k;</div>
+        <div class="answer-box">الإجابة: 123</div>
+        <div class="explanation">
+            الحلقة تبدأ من 1 وتنتهي عند 3. تطبع 1، ثم 2، ثم 3 بجانب بعضها.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">23. قسمة أعداد صحيحة</div>
+        <div class="code-block">int x = 15, y = 4;<br>cout &lt;&lt; x / y;</div>
+        <div class="answer-box">الإجابة: 3</div>
+        <div class="explanation">
+            النتيجة الحقيقية هي 3.75. ولكن لأن النوع <code>int</code>، يتم تجاهل الكسور (Truncation) والناتج هو <strong>3</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">24. الإسناد بدلاً من المقارنة</div>
+        <div class="code-block">int z = 10;<br>if(z = 5) cout &lt;&lt; "Yes";</div>
+        <div class="answer-box">الإجابة: Yes</div>
+        <div class="explanation">
+            الشرط يحتوي على إسناد `=` وليس مقارنة `==`. الكود يضع القيمة 5 داخل <code>z</code>. وبما أن 5 قيمة غير صفرية، فهي تعتبر True. لذا يطبع "Yes".
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">25. تهيئة المصفوفة</div>
+        <div class="code-block">int vals[4] = {50};<br>cout &lt;&lt; vals[2];</div>
+        <div class="answer-box">الإجابة: 0</div>
+        <div class="explanation">
+            عند تعريف مصفوفة بقيمة واحدة `{50}`، يتم وضع 50 في العنصر الأول فقط (`vals[0]`). باقي العناصر (`vals[1]`, `vals[2]`, `vals[3]`) تُهيأ تلقائياً بالقيمة <strong>0</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">26. الاختصار في OR (Short-circuit)</div>
+        <div class="code-block">int a = 5, b = 10;<br>if(a > b || a++) cout &lt;&lt; a;</div>
+        <div class="answer-box">الإجابة: 6</div>
+        <div class="explanation">
+            1. الشرط الأول `a > b` (5 > 10) هو **False**.<br>
+            2. يذهب للشرط الثاني `a++`. هذه العملية تعطي 5 (True) وتزيد <code>a</code> لتصبح <strong>6</strong>.<br>
+            3. يطبع قيمة a الجديدة: <strong>6</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">27. كسر الحلقة</div>
+        <div class="code-block">for(int i=0; i&lt;10; i++) {<br>  if(i==2) break;<br>  cout &lt;&lt; i;<br>}</div>
+        <div class="answer-box">الإجابة: 01</div>
+        <div class="explanation">
+            تطبع 0، ثم 1. عندما تصل <code>i</code> إلى 2، يتحقق الشرط وتنفذ <code>break</code> فتتوقف الحلقة قبل طباعة 2.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">28. خداع الزيادة المكرر</div>
+        <div class="code-block">int m = 5;<br>int n = m-- + --m;<br>cout &lt;&lt; n;</div>
+        <div class="answer-box">الإجابة: 8</div>
+        <div class="explanation">
+            1. <code>m--</code>: تأخذ 5، m تصبح 4.<br>
+            2. <code>--m</code>: تنقص m (من 4 إلى 3) وتأخذ 3.<br>
+            3. المجموع: 5 + 3 = <strong>8</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">29. Switch بدون Break</div>
+        <div class="code-block">int grade = 8;<br>switch(grade) {<br>  case 8: cout &lt;&lt; 'A';<br>  default: cout &lt;&lt; 'F';<br>}</div>
+        <div class="answer-box">الإجابة: AF</div>
+        <div class="explanation">
+            <code>grade</code> يساوي 8، فيدخل <code>case 8</code> ويطبع 'A'. بما أنه لا يوجد <code>break</code>، يسقط إلى <code>default</code> ويطبع أيضاً 'F'.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">30. تحويل النوع (Casting)</div>
+        <div class="code-block">double f = 9.5;<br>cout &lt;&lt; (int)f;</div>
+        <div class="answer-box">الإجابة: 9</div>
+        <div class="explanation">
+            عند تحويل `double` إلى `int`، يتم حذف الكسور (Truncation) بدون تقريب. الناتج هو <strong>9</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">31. مجموع الأرقام</div>
+        <div class="code-block">int total = 0;<br>for(int i=1; i&lt;=4; i++) total+=i;<br>cout &lt;&lt; total;</div>
+        <div class="answer-box">الإجابة: 10</div>
+        <div class="explanation">
+            المجموع: 1 + 2 + 3 + 4 = <strong>10</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">32. العملية البتية AND</div>
+        <div class="code-block">cout &lt;&lt; (12 &amp; 6);</div>
+        <div class="answer-box">الإجابة: 4</div>
+        <div class="explanation">
+            12 بالثنائي: <code>1100</code><br>
+            6 بالثنائي : <code>0110</code><br>
+            AND (مطابقة): <code>0100</code> (وهو الرقم 4).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">33. قيمة ASCII</div>
+        <div class="code-block">char ch = 'Z';<br>cout &lt;&lt; (int)ch;</div>
+        <div class="answer-box">الإجابة: 90</div>
+        <div class="explanation">
+            الحرف الكبير 'Z' هو الحرف الـ 26 في الأبجدية الإنجليزية. في جدول ASCII، 'A' هي 65، لذا 'Z' هي <strong>90</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">34. طباعة Decrement</div>
+        <div class="code-block">int p = 8;<br>cout &lt;&lt; p-- &lt;&lt; --p;</div>
+        <div class="answer-box">الإجابة: 86</div>
+        <div class="explanation">
+            1. <code>p--</code>: تطبع <strong>8</strong>، ثم تصبح p = 7.<br>
+            2. <code>--p</code>: تقلل p لتصبح 6، ثم تطبع <strong>6</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">35. حلقة بزيادة 2</div>
+        <div class="code-block">for(int i=2; i&lt;=8; i+=2) cout &lt;&lt; i;</div>
+        <div class="answer-box">الإجابة: 2468</div>
+        <div class="explanation">
+            الحلقة تطبع الأرقام الزوجية من 2 إلى 8: <strong>2 4 6 8</strong>.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">36. أكبر ثلاثة أرقام (Nested Ternary)</div>
+        <div class="code-block">int a=10, b=5, c=8;<br>cout &lt;&lt; (a>b?a:b>c?b:c);</div>
+        <div class="answer-box">الإجابة: 10</div>
+        <div class="explanation">
+            الترتيب: <code>(a>b) ? a : ( (b>c) ? b : c )</code>.<br>
+            1. <code>a>b</code> (10 > 5) صحيح. يختار <strong>a</strong> (10) فوراً ويتوقف.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">37. Do-While مع شرط كاذب</div>
+        <div class="code-block">int x = 15;<br>do { cout &lt;&lt; x; x++; } while(x &lt; 10);</div>
+        <div class="answer-box">الإجابة: 15</div>
+        <div class="explanation">
+            <code>do-while</code> تنفذ الكود أولاً مهما كان الشرط. تطبع 15. ثم تزيد x لتصبح 16. يفحص الشرط (16 < 10) خطأ، فتتوقف.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">38. حجم المصفوفة</div>
+        <div class="code-block">int arr[] = {2, 4, 6};<br>cout &lt;&lt; sizeof(arr);</div>
+        <div class="answer-box">الإجابة: 12</div>
+        <div class="explanation">
+            المصفوفة تحتوي على 3 عناصر. حجم <code>int</code> هو 4 بايت. <br>
+            الحجم الكلي = 3 × 4 = <strong>12</strong> بايت.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">39. Short-circuit AND مع طباعة</div>
+        <div class="code-block">int i = 10, j = 10;<br>if(i++ &gt; 10 &amp;&amp; j++ &gt; 10) cout &lt;&lt; 1;<br>else cout &lt;&lt; i &lt;&lt; j;</div>
+        <div class="answer-box">الإجابة: 11 10</div>
+        <div class="explanation">
+            1. الشرط الأول `i++ > 10`: <code>i</code> هي 10 (ليس أكبر من 10). False. لكن <code>i++</code> تنفذ فتصبح <strong>11</strong>.<br>
+            2. بما أن الأول False في عملية AND، يتجاهل الثاني تماماً. <code>j</code> تبقى <strong>10</strong>.<br>
+            3. يطبع <code>i</code> ثم <code>j</code>: 11 10.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="q-title">40. الحلقة المتداخلة (Nested Loop)</div>
+        <div class="code-block">int s = 0;<br>for(int i=1; i&lt;=2; i++)<br>  for(int j=1; j&lt;=3; j++)<br>    s++;<br>cout &lt;&lt; s;</div>
+        <div class="answer-box">الإجابة: 6</div>
+        <div class="explanation">
+            الحلقة الخارجية تعمل مرتين (i=1, i=2).<br>
+            في كل مرة، الحلقة الداخلية تعمل 3 مرات (j=1,2,3).<br>
+            مجموع المرات = 2 × 3 = <strong>6</strong> مرات.
+        </div>
+    </div>
+
+    <footer>
+        <p>تم إعداد هذا الشرح لضمان فهم الطلاب لكل تفصيلة</p>
+        <p>&copy; 2023 - قسم البرمجة</p>
+    </footer>
+</div>
+
+</body>
+</html>

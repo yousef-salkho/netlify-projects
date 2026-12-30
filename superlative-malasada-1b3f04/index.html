@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة المعدل الجامعي</title>
+    <style>
+        /* ====== Reset & Fonts ====== */
+        * { margin:0; padding:0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 100vh; background: #f4f6f8; padding: 20px; }/* ====== Header ====== */
+    h1 { margin-bottom: 10px; color: #1e3a8a; }
+    p.instructions { margin-bottom: 20px; color: #374151; text-align: center; max-width: 400px; }
+
+    /* ====== Form ====== */
+    .form-container { background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+    .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+    label { margin-bottom: 5px; color: #1f2937; font-weight: bold; }
+    input[type="number"] { padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 16px; }
+
+    button { padding: 10px; width: 100%; border:none; border-radius: 8px; background: #1e3a8a; color: #fff; font-size: 16px; cursor: pointer; transition: all 0.3s ease; }
+    button:hover { background: #3b82f6; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+    /* ====== Result ====== */
+    .result-container { margin-top: 20px; background: #e0f2fe; padding: 20px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; display: none; animation: fadeIn 0.6s ease-in-out; }
+    .result-container h2 { color: #1e3a8a; font-size: 28px; margin-bottom: 10px; }
+
+    @keyframes fadeIn { from {opacity:0; transform: translateY(-10px);} to {opacity:1; transform: translateY(0);} }
+
+    /* ====== Footer ====== */
+    footer { margin-top: 40px; color: #6b7280; font-size: 14px; }
+</style>
+
+</head>
+<body><h1>حاسبة المعدل الجامعي</h1>
+<p class="instructions">أدخل علامتك وعدد الوحدات لكل مادة، وسيتم حساب معدلك التراكمي فوراً.</p>
+
+<div class="form-container">
+    <div class="form-group">
+        <label for="grade">العلامة (0 - 100)</label>
+        <input type="number" id="grade" min="0" max="100" placeholder="مثال: 85">
+    </div>
+    <div class="form-group">
+        <label for="units">عدد الوحدات</label>
+        <input type="number" id="units" min="1" placeholder="مثال: 3">
+    </div>
+    <button id="calculateBtn">حساب المعدل</button>
+    <button id="resetBtn" style="margin-top:10px; background:#f97316;">🔄 حساب جديد</button>
+</div>
+
+<div class="result-container" id="resultContainer">
+    <h2>معدلك الحالي:</h2>
+    <p id="resultNumber" style="font-size:36px; font-weight:bold;"></p>
+</div>
+
+<footer>© 2026 نظام حساب المعدل – جامعة قرطبة الخاصة</footer>
+
+<script>
+    const gradeInput = document.getElementById('grade');
+    const unitsInput = document.getElementById('units');
+    const calculateBtn = document.getElementById('calculateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultContainer = document.getElementById('resultContainer');
+    const resultNumber = document.getElementById('resultNumber');
+
+    calculateBtn.addEventListener('click', () => {
+        const grade = parseFloat(gradeInput.value);
+        const units = parseFloat(unitsInput.value);
+
+        // Validation
+        if(isNaN(grade) || isNaN(units)){
+            alert('⚠️ الرجاء تعبئة جميع الحقول بالأرقام الصحيحة');
+            return;
+        }
+        if(grade < 0 || grade > 100){
+            alert('❌ العلامة يجب أن تكون بين 0 و 100');
+            return;
+        }
+        if(units < 1){
+            alert('❌ عدد الوحدات يجب أن يكون أكبر من صفر');
+            return;
+        }
+
+        const result = (grade * units / units).toFixed(2); // حاليًا رقم فقط
+        resultNumber.textContent = result;
+        resultContainer.style.display = 'block';
+    });resetBtn.addEventListener('click', () => {
+        gradeInput.value = '';
+        unitsInput.value = '';
+        resultContainer.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>

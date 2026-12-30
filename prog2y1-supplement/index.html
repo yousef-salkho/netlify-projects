@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملحق البرمجة 2 – الملحق الأول</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--bg2:#070b16;--card:#0a1020;--line:#16264a;--b1:#2f7bff;--b2:#00c2ff;--tx:#e8efff;--mu:#8fa3cc;--ok:#2ee6a6;--bad:#ff5d73}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,#0b2150 0,transparent 60%),var(--bg);color:var(--tx);font-family:'Cairo',Tahoma,sans-serif;line-height:1.9;min-height:100vh}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--b1),var(--b2));z-index:50;box-shadow:0 0 12px var(--b2)}
+nav{position:sticky;top:0;z-index:40;background:#000c;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px}
+nav a{color:var(--mu);text-decoration:none;padding:4px 16px;border-radius:99px;font-size:.92rem;transition:.2s}
+nav a:hover{color:#fff;background:var(--line)}
+header{text-align:center;padding:90px 20px 60px}
+header small{color:var(--b2);font-size:1rem}
+h1{font-size:clamp(2rem,6vw,4rem);font-weight:800;line-height:1.3;margin:14px 0;background:linear-gradient(100deg,#fff 10%,var(--b2) 50%,var(--b1));-webkit-background-clip:text;background-clip:text;color:transparent;animation:in 1s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+header p{color:var(--mu);max-width:640px;margin:0 auto}
+main{max-width:980px;margin:0 auto;padding:0 16px 60px}
+section{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:26px;margin:34px 0;box-shadow:0 0 40px #2f7bff14}
+section h2{font-size:1.5rem;color:#fff;border-right:4px solid var(--b2);padding-right:12px;margin-bottom:6px}
+h3{color:var(--b2);font-size:1.1rem;margin:26px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{background:#0d1f45;border:1px solid var(--b1);color:#bcd3ff;padding:2px 12px;border-radius:99px;font-size:.85rem}
+.need{width:100%;border-collapse:collapse;font-size:.92rem;overflow:hidden;border-radius:12px;display:block;overflow-x:auto}
+.need th{background:linear-gradient(90deg,#0d2a66,#08306e);color:#fff;padding:8px 12px;text-align:right;white-space:nowrap}
+.need td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.need code{direction:ltr;unicode-bidi:embed;color:var(--b2);font-family:'Fira Code',monospace}
+.code{direction:ltr;text-align:left;background:#02050d;border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:500 .88rem/1.7 'Fira Code',monospace;position:relative}
+.code .l{display:flex;padding:0 14px 0 0;transition:.2s;white-space:pre}
+.code .l b{width:44px;flex:none;text-align:right;padding-right:12px;color:#3b4d78;font-weight:400;user-select:none}
+.code .l.on{background:#2f7bff30;box-shadow:inset 3px 0 var(--b2)}
+.code .l.on b{color:var(--b2)}
+.code i{font-style:normal}.k{color:#59a4ff}.n{color:#ffb86b}.p{color:#9d7bff}.s{color:var(--ok)}
+.cp{position:absolute;top:8px;right:8px;background:var(--line);color:#fff;border:0;border-radius:8px;padding:2px 12px;cursor:pointer;font:600 .8rem Cairo}
+.cp:hover{background:var(--b1)}
+.exp{list-style:none}
+.exp li{display:flex;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:.2s}
+.exp li:hover,.exp li.on{background:#0d1f45;border-color:var(--b1)}
+.exp .t{flex:none;min-width:74px;text-align:center;color:var(--b2);font-weight:700;font-size:.85rem;background:#02050d;border-radius:8px;padding:0 6px;height:fit-content;direction:rtl}
+.hint{color:var(--mu);font-size:.85rem;margin-bottom:6px}
+.tr{width:100%;border-collapse:collapse;text-align:center;font-size:.9rem;display:block;overflow-x:auto}
+.tr th{background:#0d2a66;padding:7px 10px;white-space:nowrap}
+.tr td{border:1px solid var(--line);padding:6px 10px}
+.tr code{direction:ltr;unicode-bidi:embed;font-family:'Fira Code',monospace;color:#bcd3ff}
+.out{direction:ltr;background:#000;border:1px solid var(--b1);border-radius:12px;box-shadow:0 0 22px #00c2ff25;font:500 .95rem/1.6 'Fira Code',monospace;padding:34px 16px 12px;position:relative;color:var(--ok);white-space:pre;overflow-x:auto}
+.out:before{content:"Output";position:absolute;top:6px;left:14px;color:var(--mu);font-size:.75rem}
+.trap{background:#2f7bff14;border:1px dashed var(--b1);border-radius:12px;padding:10px 16px;margin-top:16px}
+.q{font-size:1.1rem;margin:14px 0}
+.opt{list-style:none}
+.opt li{background:#08122a;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;transition:.2s}
+.opt li:hover{border-color:var(--b1)}
+.opt li p{display:none;color:var(--mu);font-size:.92rem;margin-top:4px}
+.opt li.open p{display:block}
+.opt li.good{border-color:var(--ok);background:#0a2a22}
+.opt li.bad{border-color:var(--bad);background:#2a0a12}
+.opt b{color:var(--b2);margin-left:8px}
+footer{text-align:center;padding:60px 20px 40px;border-top:1px solid var(--line);background:linear-gradient(0deg,#07142e,transparent)}
+footer span{color:var(--mu);font-size:.9rem}
+footer strong{display:block;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:800;margin-top:6px;background:linear-gradient(100deg,var(--b1),var(--b2),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cb{direction:ltr;text-align:left;background:#02050d;border:1px solid var(--line);border-radius:12px;padding:14px 18px;overflow-x:auto;font:500 .88rem/1.7 'Fira Code',monospace;white-space:pre;margin:8px 0}
+.cb i{font-style:normal}
+section code{direction:ltr;unicode-bidi:embed;font-family:'Fira Code',monospace;color:var(--b2)}
+.pl{margin:8px 22px 0}.pl li{margin:2px 0}
+.add{color:#ffc857}
+.addbox{background:#ffc85712;border:1px solid #ffc857;border-radius:12px;padding:10px 16px;margin:14px 0;color:#ffe3a3}
+.addbox b{color:#ffc857}
+.addbox code{color:#ffc857}
+.chip.add{background:#2a2000;border-color:#ffc857;color:#ffc857}
+tr.add td{background:#ffc85712;color:#ffe3a3;border-bottom:1px solid #ffc85755}
+.key{background:linear-gradient(90deg,#0d2a66,#06142f);border:1px solid var(--b2);border-radius:12px;padding:12px 18px;margin-top:16px;font-weight:600}
+footer .rt{display:block;margin-top:18px;color:var(--mu);font-size:.85rem;letter-spacing:.5px}
+.no{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acc);color:#000;font-weight:800;margin-left:10px;box-shadow:0 0 18px var(--acc)}
+section.ex{border-top:3px solid var(--acc)}
+.ex h2{border-right-color:var(--acc)}
+.ex h3{color:var(--acc)}
+.ex .li.on,.ex .exp li.on{border-color:var(--acc)}
+.qbox{background:#9d7bff14;border:1px solid #9d7bff;border-radius:12px;padding:12px 18px;color:#e3d9ff}
+.qbox b{color:#b79bff}
+.pit{background:#ff8a5c12;border:1px dashed #ff8a5c;border-radius:12px;padding:10px 16px;margin-top:18px;color:#ffd7c6}
+.out.in{border-color:#9d7bff;color:#d2c3ff;box-shadow:0 0 22px #9d7bff25}
+.out.in:before{content:"Input"}
+.tr td{unicode-bidi:plaintext;font-family:'Fira Code','Cairo',monospace;color:#bcd3ff}
+.code .c,.cb .c{color:#5d7399;font-style:italic}
+@media(max-width:600px){section{padding:16px}.exp li{flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><a href="#th">شرح static</a><a href="#q1">السؤال 1</a><a href="#e1">التمرين 1</a><a href="#e2">التمرين 2</a><a href="#e3">التمرين 3</a></nav>
+<header>
+<small>برمجة 2 – لغة C++</small>
+<h1>ملحق البرمجة 2 _ الملحق الأول</h1>
+<p>أسئلة تتبّع الكود وكتابته مع المتحولات الساكنة (static). لكل تمرين: نص السؤال، ما يلزم من توابع، شرح سطراً بسطر، جداول تتبّع، والخرج النهائي. اضغط على أي سطر شرح ليتلوّن سطره في الكود.</p>
+</header>
+<main>
+
+<section id="th">
+<h2>شرح Static في لغة C++</h2>
+<div class="chips"><span class="chip">شرح نظري</span><span class="chip">مقارنة بين 3 أنواع من المتحولات</span><span class="chip add">الأجزاء الذهبية = إضافات</span></div>
+
+<h3>أولاً: ما معنى static؟</h3>
+<p>كلمة static تعني <b>ساكن</b>. عندما نستخدمها مع متحول داخل تابع، فإن المتحول يحتفظ بقيمته بين استدعاءات التابع، ولا يُعاد إنشاؤه من الصفر في كل مرة. أي أنه يحتفظ بآخر قيمة وصل إليها حتى بعد انتهاء تنفيذ التابع.</p>
+<div class="addbox"><b>إضافة:</b> معنى "ساكن" هنا أنه <b>باقٍ في الذاكرة</b> طوال تشغيل البرنامج، وليس "ثابتاً" كالمتحول <code>const</code>. قيمته تتغير بشكل طبيعي، لكن عمره يمتد ولا يُدمَّر بنهاية التابع.</div>
+
+<h3>ثانياً: المتحول العادي (Normal Variable)</h3>
+<p>يُنشأ من جديد عند كل استدعاء للتابع، وتنتهي حياته بانتهاء التابع.</p>
+<pre class="cb">#include &lt;iostream&gt;
+using namespace std;
+
+void test() {
+    int x = 0;
+    x++;
+    cout &lt;&lt; x &lt;&lt; endl;
+}
+
+int main() {
+    test();
+    test();
+    test();
+    return 0;
+}</pre>
+<ul class="pl"><li>الاستدعاء الأول: x = 0 ثم تصبح 1.</li><li>الاستدعاء الثاني: يعود x إلى 0 ثم يصبح 1.</li><li>الاستدعاء الثالث: يعود x إلى 0 ثم يصبح 1.</li></ul>
+<p style="margin-top:8px">السبب: المتحول العادي يُنشأ من جديد في كل استدعاء.</p>
+<div class="out">1
+1
+1</div>
+
+<h3>ثالثاً: المتحول الساكن (Static Variable)</h3>
+<p>يحتفظ بقيمته بين استدعاءات التابع، ويتم تهيئته مرة واحدة فقط.</p>
+<pre class="cb">#include &lt;iostream&gt;
+using namespace std;
+
+void test() {
+    static int x = 0;
+    x++;
+    cout &lt;&lt; x &lt;&lt; endl;
+}
+
+int main() {
+    test();
+    test();
+    test();
+    return 0;
+}</pre>
+<ul class="pl"><li>الاستدعاء الأول: x = 0 ثم تصبح 1.</li><li>الاستدعاء الثاني: يحتفظ بالقيمة 1 ثم تصبح 2.</li><li>الاستدعاء الثالث: يحتفظ بالقيمة 2 ثم تصبح 3.</li></ul>
+<p style="margin-top:8px">السبب: المتحول الساكن لا يفقد قيمته عند انتهاء التابع.</p>
+<div class="out">1
+2
+3</div>
+<div class="addbox"><b>إضافة (متى تتم التهيئة؟):</b> سطر <code>static int x = 0;</code> يُنفَّذ <b>مرة واحدة فقط</b>، عند أول مرور عليه (أي في أول استدعاء للتابع). في الاستدعاءات التالية يتم تجاوز هذا السطر، ولهذا لا يعيد x إلى 0.</div>
+
+<h3>رابعاً: ماذا لو عرّفنا المتحول خارج التابع؟</h3>
+<p>إذا عرّفنا المتحول خارج جميع التوابع يسمى <b>Global Variable</b> (متحول عام).</p>
+<pre class="cb">#include &lt;iostream&gt;
+using namespace std;
+
+int x = 0;
+
+void test() {
+    x++;
+    cout &lt;&lt; x &lt;&lt; endl;
+}
+
+int main() {
+    test();
+    test();
+    test();
+    return 0;
+}</pre>
+<ul class="pl"><li>المتحول x معرّف خارج التابع.</li><li>يمكن الوصول إليه من التوابع التي يقع ضمن نطاق رؤيتها.</li><li>يحتفظ بقيمته طوال تشغيل البرنامج.</li></ul>
+<div class="out">1
+2
+3</div>
+
+<h3>خامساً: الفرق بين Static و Global</h3>
+<table class="need"><tr><th>الميزة</th><th>Static داخل التابع</th><th>Global خارج التابع</th></tr>
+<tr><td>نطاق الوصول (Scope)</td><td>محصور بالتابع</td><td>يمكن الوصول إليه من عدة توابع ضمن نطاق رؤيته</td></tr>
+<tr><td>الاحتفاظ بالقيمة</td><td>يحتفظ بقيمته بين الاستدعاءات</td><td>يحتفظ بقيمته</td></tr>
+<tr><td>العمر</td><td>طوال تشغيل البرنامج</td><td>طوال تشغيل البرنامج</td></tr></table>
+<p style="margin-top:8px"><b>ملاحظة:</b> كلاهما يحتفظ بقيمته، لكن الفرق الأساسي هو نطاق الوصول (Scope).</p>
+
+<h3 class="add">إضافة: القيمة الافتراضية إذا لم نهيّئ المتحول</h3>
+<table class="need"><tr><th>نوع المتحول</th><th>قيمته إذا لم نعطه قيمة</th></tr>
+<tr class="add"><td>Static داخل تابع</td><td>0 تلقائياً</td></tr>
+<tr class="add"><td>Global خارج التوابع</td><td>0 تلقائياً</td></tr>
+<tr class="add"><td>عادي داخل تابع</td><td>قيمة عشوائية غير معرّفة (garbage)، ولا يجوز الاعتماد عليها</td></tr></table>
+<div class="addbox"><b>مهم للاختيار من متعدد:</b> عبارة "قيم عشوائية جديدة في كل استدعاء" تصف المتحول العادي غير المهيّأ، وليس الـ static.</div>
+
+<h3>سادساً: أهم الفروقات للحفظ</h3>
+<ul class="pl"><li><b>Normal Variable:</b> يُعاد إنشاؤه عند كل استدعاء للتابع.</li><li><b>Static Variable:</b> يُهيَّأ مرة واحدة ويحتفظ بقيمته بين الاستدعاءات.</li><li><b>Global Variable:</b> يُعرَّف خارج التوابع ويمكن الوصول إليه من عدة أماكن حسب نطاق رؤيته.</li><li><b>static لا تعني أن القيمة لا تتغير</b>، بل تعني أن عمر المتحول يمتد طوال تشغيل البرنامج.</li></ul>
+
+<h3>سابعاً: خلاصة مهمة للامتحان</h3>
+<p>إذا رأيت داخل تابع: <code>int x = 0;</code> فالمتحول عادي ويبدأ من جديد مع كل استدعاء. أما إذا رأيت: <code>static int x = 0;</code> فالمتحول يحتفظ بقيمته بين الاستدعاءات.</p>
+<div class="key">احفظ هذه الجملة: Static Variable = متحول يحتفظ بآخر قيمة وصل إليها ولا يفقدها بانتهاء تنفيذ التابع.</div>
+</section>
+
+<section id="q1">
+<h2>السؤال 1: المتحولات الساكنة (Static Variables)</h2>
+<div class="chips"><span class="chip">سؤال نظري</span><span class="chip">اختيار من متعدد</span><span class="chip">لا يحتاج كتابة كود</span></div>
+<p class="q">في التوابع، المتحولات الـ <code style="direction:ltr;unicode-bidi:embed">static</code> هي التي تسمح:</p>
+<p class="hint">اضغط على أي خيار لترى هل هو صحيح ولماذا.</p>
+<ul class="opt">
+<li data-ok="0"><b>A</b>بإعطاء قيم عشوائية جديدة للمتحولات في كل مرة يتم استدعاء التابع.<p>خطأ. القيم العشوائية (غير المعرّفة) تخص المتحول المحلي العادي إذا لم نهيّئه. أما الـ static فيُهيَّأ مرة واحدة فقط، وقيمته الافتراضية 0.</p></li>
+<li data-ok="0"><b>B</b>بإعطاء قيم ثابتة للمتحول في كل مرة يتم استدعاء التابع.<p>خطأ. هذا يشبه المتحول المحلي العادي المهيّأ (يعود لقيمته الابتدائية عند كل استدعاء) أو الثابت const. قيمة الـ static تتغير ويتم تذكرها.</p></li>
+<li data-ok="1"><b>C</b>بالمحافظة على آخر قيمة للمتحول عند انتهاء عمل التابع.<p>صحيح. المتحول الساكن يبقى موجوداً طوال عمر البرنامج، فعند الاستدعاء التالي يكمل من آخر قيمة وصل إليها، وسطر تعريفه لا يُنفَّذ إلا في أول استدعاء.</p></li>
+<li data-ok="0"><b>D</b>ولا واحدة من الخيارات السابقة صحيح.<p>خطأ، لأن الخيار C صحيح.</p></li>
+</ul>
+<div class="trap"><b>الجواب: C.</b> القاعدة: المتحول العادي يُنشأ ويُدمَّر مع كل استدعاء، والمتحول الـ static يُنشأ مرة واحدة ويبقى حياً.</div>
+</section>
+
+<div id="ex"></div>
+</main>
+<footer><span>ملحق البرمجة 2 – الملحق الأول</span><span style="display:block;margin-top:14px">تصميم وتطوير</span><strong>يوسف سلخو</strong><small class="rt">جميع الحقوق محفوظة © 2026 _ 2027</small></footer>
+
+<script>
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hl=s=>{let c='',i=s.indexOf('//');if(i>=0){c=s.slice(i);s=s.slice(0,i)}
+ return esc(s).replace(/(#include\s*&lt;[^&]*&gt;)/g,'<i class=p>$1</i>').replace(/\b(int|void|bool|true|false|for|while|if|else|return|static|using|namespace|cout|cin|endl)\b/g,'<i class=k>$1</i>').replace(/\b(\d+)\b/g,'<i class=n>$1</i>').replace(/(".*?")/g,'<i class=s>$1</i>')+(c?'<i class=c>'+esc(c)+'</i>':'')};
+
+const EX=[
+{id:'e1',no:1,acc:'#00c2ff',title:'التمرين 1: مجموع الخانات وعدّاد الاستدعاءات',
+chips:['تتبّع الخرج','3 توابع','متحول static','تمرير صف مصفوفة لتابع'],
+qt:'نص السؤال المقترح',
+q:'<b>سؤال:</b> التابع <code>checksum</code> يجمع خانات العدد، ثم يعيد (باقي قسمة المجموع على 5) مضافاً إليه عدد المرات التي استُدعي فيها التابع حتى الآن (متحول <code>static</code>). والتابع <code>evalRow</code> يمر على صف من المصفوفة: عند الفهارس الزوجية يضيف <code>checksum</code> للعنصر، وعند الفهارس الفردية يطرح باقي قسمة العنصر على 3. اتبع تنفيذ البرنامج الآتي واكتب ما يطبعه، مع جدول تتبّع لقيم <code>calls</code>.',
+need:[['<code>checksum(int n)</code>','بارمتر واحد <code>int n</code> (يُمرَّر بالقيمة، أي نسخة)','<code>int</code>','فيها <code>static int calls</code>. تُستدعى 4 مرات: للفهرس 0 و2 من كل صف.'],
+['<code>evalRow(int row[], int len)</code>','بارمتران: مصفوفة أحادية <code>row[]</code> (تُمرَّر كعنوان) وطولها <code>len</code>','<code>int</code> (ترجع total)','تُستدعى مرتين، مرة لكل صف، وتستدعي checksum.'],
+['<code>main()</code>','لا يوجد','<code>int</code> (يرجع 0)','يعرّف المصفوفة 2×4 ويستدعي evalRow ويطبع.']],
+ct:'الكود',
+code:`#include <iostream>
+using namespace std;
+
+int checksum(int n) {
+    static int calls = 0;      // كم مرة انستدعى التابع
+    calls++;
+    int sum = 0;
+    while (n > 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+    return sum % 5 + calls;
+}
+
+int evalRow(int row[], int len) {
+    int total = 0;
+    for (int i = 0; i < len; i++) {
+        if (i % 2 == 0)
+            total += checksum(row[i]);
+        else
+            total -= row[i] % 3;
+    }
+    return total;
+}
+
+int main() {
+    int data[2][4] = {
+        {19, 8, 27, 14},
+        {35, 6, 41, 10}
+    };
+
+    int r0 = evalRow(data[0], 4);
+    int r1 = evalRow(data[1], 4);
+    cout << r0 << " " << r1 << endl;
+    return 0;
+}`,
+exp:[['1-2','تضمين مكتبة الإدخال والإخراج واستخدام فضاء الأسماء std.'],
+['4','تعريف التابع checksum: بارمتر واحد n من نوع int (نسخة)، ويرجع int.'],
+['5','المتحول الساكن calls: يُهيَّأ بـ 0 مرة واحدة فقط (أول استدعاء) ويحتفظ بقيمته بين الاستدعاءات. وظيفته عدّ كم مرة استُدعي التابع في كل البرنامج.'],
+['6','كل استدعاء يزيد calls بمقدار 1 قبل أي حساب.'],
+['7','المتحول العادي sum يبدأ من 0 في كل استدعاء (يُعاد إنشاؤه).'],
+['8','حلقة while تستمر ما دام n>0، أي حتى نستهلك كل خانات العدد.'],
+['9','n % 10 يعطي آخر خانة فنجمعها إلى sum. مثال: 19%10 = 9.'],
+['10','n /= 10 قسمة صحيحة تحذف آخر خانة. مثال: 19/10 = 1. وn نسخة محلية، فلا تتغير قيمة العنصر في المصفوفة.'],
+['12','نرجع (باقي قسمة sum على 5) + calls. لذلك تتغير النتيجة مع كل استدعاء حتى لو تكرر نفس العدد.'],
+['15','تعريف evalRow: بارمتران: مصفوفة أحادية row وطولها len، وترجع int.'],
+['16','total متحول عادي يبدأ من 0 عند كل استدعاء لـ evalRow.'],
+['17','حلقة على فهارس الصف من 0 إلى len-1 (4 دورات).'],
+['18-19','إذا كان الفهرس i زوجياً (0 أو 2): نضيف إلى total ما يرجعه checksum(row[i]). بدون أقواس، فالتعليمة التابعة للشرط هي السطر 19 فقط.'],
+['20-21','وإلا (الفهرس فردي 1 أو 3): نطرح من total باقي قسمة العنصر على 3، ولا نستدعي checksum.'],
+['23','نرجع total للمستدعي.'],
+['26-30','بداية main وتعريف المصفوفة data بحجم 2×4: الصف الأول {19,8,27,14} والثاني {35,6,41,10}.'],
+['32','استدعاء evalRow على الصف الأول: data[0] هو الصف الأول كمصفوفة أحادية. يُستدعى checksum مرتين (للعنصرين 19 و27).'],
+['33','استدعاء evalRow على الصف الثاني. الـ calls لا تُصفَّر، فتكمل من 2 إلى 3 ثم 4.'],
+['34','طباعة r0 ثم مسافة ثم r1 في سطر واحد.'],
+['35','return 0.']],
+tr:[['تتبّع checksum (كل استدعاء)',[['الاستدعاء','n','مجموع الخانات','sum%5','calls','يرجع'],['1','19','1+9 = 10','0','1','0+1 = 1'],['2','27','2+7 = 9','4','2','4+2 = 6'],['3','35','3+5 = 8','3','3','3+3 = 6'],['4','41','4+1 = 5','0','4','0+4 = 4']]],
+['تتبّع evalRow',[['الصف','i','العملية','total بعد'],['0','0 (زوجي)','total += checksum(19) = 1','1'],['0','1 (فردي)','total -= 8%3 (=2)','-1'],['0','2 (زوجي)','total += checksum(27) = 6','5'],['0','3 (فردي)','total -= 14%3 (=2)','3'],['1','0 (زوجي)','total += checksum(35) = 6','6'],['1','1 (فردي)','total -= 6%3 (=0)','6'],['1','2 (زوجي)','total += checksum(41) = 4','10'],['1','3 (فردي)','total -= 10%3 (=1)','9']]]],
+out:'3 9',
+pit:'الفخ: calls لا تعود إلى 0 بين الصفين، لذلك الصف الثاني يبدأ من calls=3. والعناصر ذات الفهرس الفردي لا تستدعي checksum أبداً، فلا تزيد calls.'},
+
+{id:'e2',no:2,acc:'#9d7bff',title:'التمرين 2: تتبّع الأعداد الأولية',
+chips:['تتبّع الخرج','3 توابع','متحول static','تابع يرجع bool','تقصير عامل &&'],
+qt:'نص السؤال المقترح',
+q:'<b>سؤال:</b> البرنامج يمر على مصفوفة 2×3 ويحسب في كل خطوة <b>عدد الأعداد الأولية الأكبر من 5</b> التي مرّت حتى الآن، باستخدام عدّاد <code>static</code> داخل <code>trackPrimes</code>، بينما <code>primeCheck</code> يتحقق إن كان العدد أولياً. اتبع التنفيذ واكتب ما يطبعه البرنامج.',
+need:[['<code>primeCheck(int x)</code>','بارمتر واحد <code>int x</code>','<code>bool</code> (true أو false)','لا تُستدعى إلا للأعداد الأكبر من 5: هنا 13 و9 و17 و21، أي 4 مرات.'],
+['<code>trackPrimes(int val)</code>','بارمتر واحد <code>int val</code>','<code>int</code> (قيمة count)','فيها <code>static int count</code>. تُستدعى 6 مرات، مرة لكل عنصر.'],
+['<code>main()</code>','لا يوجد','<code>int</code> (يرجع 0)','يعرّف المصفوفة 2×3 ويطبع ناتج trackPrimes لكل عنصر.']],
+ct:'الكود',
+code:`#include <iostream>
+using namespace std;
+
+bool primeCheck(int x) {
+    if (x < 2) return false;
+    for (int i = 2; i * i <= x; i++) {
+        if (x % i == 0) return false;
+    }
+    return true;
+}
+
+int trackPrimes(int val) {
+    static int count = 0;
+    if (val > 5 && primeCheck(val)) {
+        count++;
+    }
+    return count;
+}
+
+int main() {
+    int mat[2][3] = {
+        {5,  13, 9},
+        {17, 1,  21}
+    };
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << trackPrimes(mat[i][j]) << " ";
+        }
+        cout << endl;
+    }
+    return 0;
+}`,
+exp:[['1-2','تضمين مكتبة الإدخال والإخراج وفضاء الأسماء std.'],
+['4','تعريف primeCheck: بارمتر x، ونوع الإرجاع bool (true أو false).'],
+['5','أي عدد أصغر من 2 (0 أو 1 أو سالب) ليس أولياً، فنرجع false وينتهي التابع فوراً.'],
+['6','حلقة نجرّب فيها القواسم i من 2 طالما i*i<=x. يكفي البحث حتى جذر x لأن أي قاسم أكبر من الجذر يقابله قاسم أصغر منه.'],
+['7','إذا قبل x القسمة على i بدون باقٍ فله قاسم، فهو غير أولي: نرجع false فوراً.'],
+['9','انتهت الحلقة بدون قاسم، إذن العدد أولي: نرجع true.'],
+['12','تعريف trackPrimes: بارمتر val، وترجع int.'],
+['13','المتحول الساكن count يُهيَّأ بـ 0 مرة واحدة، ويعدّ الأوليات (الأكبر من 5) التي مرّت في كل البرنامج.'],
+['14','الشرط: val>5 && primeCheck(val). عامل && يقيّم من اليسار، وإذا كان الطرف الأيسر false لا يُستدعى primeCheck أصلاً.'],
+['15','إذا تحقق الشرط نزيد count بمقدار 1.'],
+['17','نرجع القيمة الحالية لـ count سواء زادت أو لا، وهي قيمة تراكمية.'],
+['20-24','بداية main وتعريف المصفوفة mat بحجم 2×3: الصف الأول {5,13,9} والثاني {17,1,21}.'],
+['25-26','حلقتان تمران على العناصر الستة صفاً صفاً.'],
+['27','نستدعي trackPrimes لكل عنصر ونطبع ما يرجعه متبوعاً بمسافة.'],
+['29','endl للانتقال لسطر جديد بعد كل صف.'],
+['31','return 0.']],
+tr:[['تتبّع trackPrimes (كل استدعاء)',[['الاستدعاء','val','val>5','primeCheck(val)','count بعد','المطبوع'],['1','5','لا','لا تُستدعى','0','0'],['2','13','نعم','true','1','1'],['3','9','نعم','false','1','1'],['4','17','نعم','true','2','2'],['5','1','لا','لا تُستدعى','2','2'],['6','21','نعم','false','2','2']]],
+['ماذا يحدث داخل primeCheck',[['العدد','القواسم المجرّبة','النتيجة'],['13','i=2 (13%2=1) ثم i=3 (13%3=1) ثم i=4 (16>13 تتوقف)','true'],['9','i=2 (9%2=1) ثم i=3 (9%3=0 قاسم)','false'],['17','i=2 ثم 3 ثم 4 بدون قاسم، ثم i=5 (25>17 تتوقف)','true'],['21','i=2 (21%2=1) ثم i=3 (21%3=0 قاسم)','false']]]],
+out:'0 1 1 \n2 2 2 ',
+pit:'الفخ: (1) العدد 5 أولي لكنه لا يُعدّ لأن الشرط val>5 يعني أكبر تماماً. (2) العددان 5 و1 لا يستدعيان primeCheck بسبب تقصير &&. (3) count تراكمي ولا يعود إلى 0 في الصف الثاني، لذلك يبدأ الصف الثاني بـ 2.'},
+
+{id:'e3',no:3,acc:'#2ee6a6',title:'التمرين 3: لعبة النقاط 🎯 (اكتب الكود)',
+chips:['اكتب الكود','تابع واحد + main','تابع بدون وسائط','متحول static','قراءة cin'],
+qt:'نص السؤال',
+q:'<p>اكتب برنامجاً بلغة C++ يقوم بما يلي:</p><ol class="pl"><li>يعرّف مصفوفة أحادية <code>int scores[6]</code> ويقرأ قيمها من المستخدم (علامات لاعب في 6 جولات).</li><li>يعرّف تابعاً <code>bonus</code> بدون وسائط يعيد في كل استدعاء قيمة أكبر بمقدار 2 من الاستدعاء السابق (الأول يعيد 2، ثم 4، ثم 6، وهكذا). استخدم <code>static</code>.</li><li>يمرّ البرنامج على الجولات بالترتيب، وفي كل جولة علامتها أكبر من 5 يضيف قيمة <code>bonus()</code> إلى مجموع اللاعب بدل العلامة نفسها، أما الجولات الأخرى فيضيف علامتها كما هي.</li><li>يطبع المجموع النهائي.</li></ol><p><b>ملاحظة:</b> <code>bonus</code> تُستدعى فقط عند الجولات التي علامتها أكبر من 5.</p>',
+need:[['<code>bonus()</code>','لا يوجد (بدون وسائط)','<code>int</code>','فيها <code>static int b = 0</code>: كل استدعاء يزيد b بمقدار 2 ويرجعها. تُستدعى فقط للعلامات الأكبر من 5.'],
+['<code>main()</code>','لا يوجد','<code>int</code> (يرجع 0)','يقرأ العلامات، يمر عليها، يجمع، ويطبع.']],
+ct:'الحل',
+code:`#include <iostream>
+using namespace std;
+
+int bonus() {
+    static int b = 0;
+    b += 2;
+    return b;
+}
+
+int main() {
+    int scores[6];
+    int total = 0;
+
+    for (int i = 0; i < 6; i++)
+        cin >> scores[i];
+
+    for (int i = 0; i < 6; i++) {
+        if (scores[i] > 5)
+            total += bonus();
+        else
+            total += scores[i];
+    }
+
+    cout << "Total = " << total << endl;
+    return 0;
+}`,
+exp:[['1-2','تضمين مكتبة الإدخال والإخراج (نحتاج cin وcout) واستخدام فضاء الأسماء std.'],
+['4','تعريف bonus: بدون وسائط (الأقواس فارغة) وترجع int.'],
+['5','المتحول الساكن b يُهيَّأ بـ 0 مرة واحدة فقط ويحتفظ بقيمته بين الاستدعاءات.'],
+['6','نزيد b بمقدار 2 قبل الإرجاع. لذلك أول استدعاء يعطي 2 وليس 0.'],
+['7','نرجع b: القيم المتتالية 2 ثم 4 ثم 6 وهكذا.'],
+['10','بداية main.'],
+['11','مصفوفة scores بـ 6 عناصر لعلامات الجولات الست.'],
+['12','المتحول total للمجموع. يجب تهيئته بـ 0 لأن المتحول العادي غير المهيّأ قيمته عشوائية.'],
+['14-15','حلقة قراءة: 6 مرات نقرأ علامة من المستخدم بـ cin ونخزّنها في scores[i]. بدون أقواس، فالتعليمة التابعة للحلقة هي السطر 15 فقط.'],
+['17','حلقة ثانية تمر على الجولات بالترتيب من 0 إلى 5.'],
+['18-19','إذا كانت العلامة أكبر من 5: نضيف bonus() إلى total بدل العلامة نفسها. هذا هو المكان الوحيد الذي يُستدعى فيه bonus.'],
+['20-21','وإلا: نضيف العلامة scores[i] كما هي.'],
+['24','طباعة المجموع النهائي مع النص Total = .'],
+['25','return 0.']],
+req:[['متطلب السؤال','أين تحقق في الكود'],['مصفوفة scores[6] وقراءة قيمها','الأسطر 11 و14-15'],['تابع bonus بدون وسائط وبمتحول static يزيد 2','الأسطر 4-8'],['علامة أكبر من 5: نضيف bonus() بدلها، وإلا نضيف العلامة','الأسطر 17-22'],['bonus تُستدعى فقط عند العلامات الأكبر من 5','السطر 19 (داخل if فقط)'],['طباعة المجموع النهائي','السطر 24']],
+inp:'3 8 5 9 6 2',
+tr:[['مثال تشغيل: تتبّع الجولات',[['الجولة i','scores[i]','أكبر من 5؟','ما يُضاف','total بعد'],['0','3','لا','3','3'],['1','8','نعم','bonus() = 2','5'],['2','5','لا (5 ليست أكبر من 5)','5','10'],['3','9','نعم','bonus() = 4','14'],['4','6','نعم','bonus() = 6','20'],['5','2','لا','2','22']]]],
+out:'Total = 22',
+pit:'الفخ: العلامة 5 ليست أكبر من 5 فتُضاف كما هي. وفي المثال استُدعي bonus 3 مرات فقط. ولو عرّفنا b بدون static لأرجع bonus القيمة 2 دائماً.'}
+];
+
+document.querySelectorAll('pre.cb').forEach(p=>p.innerHTML=hl(p.textContent));
+const host=document.getElementById('ex');
+const rows=a=>a.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+const tbl=(c,t)=>`<table class="${c}"><tr>${t[0].map(h=>'<th>'+h+'</th>').join('')}</tr>${rows(t.slice(1))}</table>`;
+EX.forEach(e=>{
+ const lines=e.code.split('\n');
+ host.insertAdjacentHTML('beforeend',`<section id="${e.id}" class="ex" style="--acc:${e.acc}">
+ <h2><span class="no">${e.no}</span>${e.title}</h2>
+ <div class="chips">${e.chips.map((c,i)=>'<span class="chip"'+(i?'':' style="border-color:var(--acc);color:var(--acc)"')+'>'+c+'</span>').join('')}</div>
+ <h3>${e.qt}</h3><div class="qbox">${e.q}</div>
+ <h3>ما يلزم في هذا التمرين (التوابع)</h3>
+ ${tbl('need',[['التابع','البارمترات','نوع الإرجاع','ملاحظات'],...e.need])}
+ <h3>${e.ct}</h3>
+ <div class="code"><button class="cp">نسخ</button>${lines.map((l,i)=>`<div class="l" data-n="${i+1}"><b>${i+1}</b><span>${hl(l)||' '}</span></div>`).join('')}</div>
+ <h3>الشرح سطراً بسطر</h3><p class="hint">اضغط على الشرح لتمييز السطر في الكود.</p>
+ <ul class="exp">${e.exp.map(x=>`<li data-r="${x[0]}"><span class="t">سطر ${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>
+ ${e.req?'<h3>مطابقة المتطلبات مع الحل</h3>'+tbl('need',e.req):''}
+ ${e.tr.map(t=>'<h3>'+t[0]+'</h3>'+tbl('tr',t[1])).join('')}
+ ${e.inp?'<h3>المدخلات</h3><div class="out in">'+esc(e.inp)+'</div>':''}
+ <h3>الخرج</h3><div class="out">${esc(e.out)}</div>
+ <div class="pit">${e.pit}</div></section>`);
+});
+
+document.addEventListener('click',ev=>{
+ const li=ev.target.closest('.exp li');
+ if(li){const s=li.closest('section');const [a,b]=li.dataset.r.split('-').map(Number);const was=li.classList.contains('on');
+  s.querySelectorAll('.exp li.on,.l.on').forEach(x=>x.classList.remove('on'));
+  if(!was){li.classList.add('on');s.querySelectorAll('.l').forEach(l=>{const n=+l.dataset.n;if(n>=a&&n<=(b||a))l.classList.add('on')});
+   const f=s.querySelector('.l.on');if(f)f.scrollIntoView({block:'nearest'})}return}
+ const o=ev.target.closest('.opt li');
+ if(o){o.classList.add('open',o.dataset.ok==='1'?'good':'bad');return}
+ const c=ev.target.closest('.cp');
+ if(c){const t=[...c.parentNode.querySelectorAll('.l span')].map(x=>x.textContent).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>c.textContent='تم النسخ').catch(()=>c.textContent='تعذّر النسخ');
+  setTimeout(()=>c.textContent='نسخ',1500)}
+});
+addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('bar').style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%'});
+</script>
+</body>
+</html>

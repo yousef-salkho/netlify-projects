@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<!-- saved from url=(0012)about:srcdoc -->
+<html lang="en" dir="rtl" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+				
+				<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<style>
+					body {
+						background-color: white; /* Ensure the iframe has a white background */
+					}
+				</style>
+				<script>
+					const CDN_WHITELIST = [
+						'cdn.jsdelivr.net',
+						'cdnjs.cloudflare.com',
+						'cdn.tailwindcss.com',
+						'unpkg.com',
+						'fonts.googleapis.com',
+						'd3js.org',
+						'cdn.babylonjs.com',
+						'html2canvas.hertzen.com',
+						'code.jquery.com',
+						'cdn.datatables.net',
+						'kit.fontawesome.com',
+						'code.createjs.com',
+						'cdn.plot.ly',
+						'fonts.gstatic.com',
+						'www.rgraph.net',
+						'api.mapbox.com',
+						'polyfill.io',
+						'cdn.quilljs.com',
+						'picsum.photos',
+						'esm.sh'
+					];
+
+					function isUrlInWhitelist(url) {
+						if (!url || typeof url !== 'string') {
+							return false;
+						}
+						try {
+							const urlObj = new URL(url);
+							const hostname = urlObj.hostname;
+							return CDN_WHITELIST.some(domain => hostname === domain);
+						} catch (e) {
+							return false;
+						}
+					}
+
+					function proxyCdnUrl(url) {
+						if (!url || !url.startsWith('http')) {
+							return url;
+						}
+						if (!isUrlInWhitelist(url)) {
+							return url;
+						}
+						if (!url.startsWith('https://artifacts-cdn.chatglm.site/')) {
+							return 'https://artifacts-cdn.chatglm.site/' + url;
+						}
+						return url;
+					}
+
+					const rawCreateElement = document.createElement;
+
+					document.createElement = function (tagName, ...args) {
+						const el = rawCreateElement.call(this, tagName, ...args);
+
+						if (tagName.toLowerCase() === 'script') {
+							const rawSetAttribute = el.setAttribute;
+							const rawGetAttribute = el.getAttribute;
+							let srcValue = '';
+							
+							el.setAttribute = function (name, value) {
+								if (name === 'src' && typeof value === 'string') {
+									value = proxyCdnUrl(value);
+									srcValue = value;
+								}
+								return rawSetAttribute.call(this, name, value);
+							};
+
+							Object.defineProperty(el, 'src', {
+								get: function() {
+									return srcValue || rawGetAttribute.call(this, 'src') || '';
+								},
+								set: function(value) {
+									if (typeof value === 'string') {
+										srcValue = proxyCdnUrl(value);
+										rawSetAttribute.call(this, 'src', srcValue);
+									} else {
+										srcValue = value;
+									}
+								},
+								configurable: true,
+								enumerable: true
+							});
+						}
+
+						if (tagName.toLowerCase() === 'link') {
+							const rawSetAttribute = el.setAttribute;
+							const rawGetAttribute = el.getAttribute;
+							let hrefValue = '';
+							
+							el.setAttribute = function (name, value) {
+								if (name === 'href' && typeof value === 'string') {
+									value = proxyCdnUrl(value);
+									hrefValue = value;
+								}
+								return rawSetAttribute.call(this, name, value);
+							};
+
+							Object.defineProperty(el, 'href', {
+								get: function() {
+									return hrefValue || rawGetAttribute.call(this, 'href') || '';
+								},
+								set: function(value) {
+									if (typeof value === 'string') {
+										hrefValue = proxyCdnUrl(value);
+										rawSetAttribute.call(this, 'href', hrefValue);
+									} else {
+										hrefValue = value;
+									}
+								},
+								configurable: true,
+								enumerable: true
+							});
+						}
+
+						return el;
+					};
+
+					const OriginalXMLHttpRequest = window.XMLHttpRequest;
+					window.XMLHttpRequest = function (...args) {
+						const xhr = new OriginalXMLHttpRequest(...args);
+						const rawOpen = xhr.open;
+
+						xhr.open = function (method, url, ...rest) {
+							if (typeof url === 'string') {
+								const methodUpper = (method || '').toUpperCase();
+								if (methodUpper === 'GET' && isUrlInWhitelist(url)) {
+									url = proxyCdnUrl(url);
+								}
+							}
+							return rawOpen.call(this, method, url, ...rest);
+						};
+
+						return xhr;
+					};
+
+					window.XMLHttpRequest.prototype = OriginalXMLHttpRequest.prototype;
+					Object.setPrototypeOf(window.XMLHttpRequest, OriginalXMLHttpRequest);
+
+					const originalFetch = window.fetch;
+					window.fetch = async function (...args) {
+						if (args.length > 0) {
+							let url = '';
+							let method = 'GET';
+							
+							if (typeof args[0] === 'string') {
+								url = args[0];
+								if (args[1] && args[1].method) {
+									method = args[1].method.toUpperCase();
+								}
+								if (method === 'GET' && isUrlInWhitelist(url)) {
+									args[0] = proxyCdnUrl(url);
+								}
+							} else if (args[0] instanceof Request) {
+								const originalUrl = args[0].url;
+								method = (args[0].method || 'GET').toUpperCase();
+								if (method === 'GET' && isUrlInWhitelist(originalUrl)) {
+									const proxiedUrl = proxyCdnUrl(originalUrl);
+									if (proxiedUrl !== originalUrl) {
+										args[0] = new Request(proxiedUrl, args[0]);
+									}
+								}
+							}
+						}
+						return originalFetch.apply(this, args);
+					};
+				</script>
+			</head>
+			<body>
+				
+    
+    <!-- Viewport Meta Tag is Crucial for Mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>نظام حساب المعدل - جامعة قرطبة الخاصة</title>
+    <link rel="preconnect" href="https://artifacts-cdn.chatglm.site/https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://artifacts-cdn.chatglm.site/https://fonts.gstatic.com" crossorigin="">
+    <link href="https://artifacts-cdn.chatglm.site/https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --bg-color: #f0f2f5;
+            --header-bg: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            --card-bg: #ffffff;
+            --card-border: #e0e0e0;
+            --text-primary: #1a1a1a;
+            --text-secondary: #546e7a;
+            --primary-btn: #1a237e;
+            --primary-btn-hover: #0d1557;
+            --success-color: #2e7d32;
+            --error-color: #c62828;
+            --warning-color: #f9a825;
+            --input-bg: #f5f7fa;
+            --input-border: #cfd8dc;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 24px rgba(26, 35, 126, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --header-bg: linear-gradient(135deg, #0d1557 0%, #1a237e 100%);
+            --card-bg: #1e1e24;
+            --card-border: #333333;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0bec5;
+            --primary-btn: #3949ab;
+            --primary-btn-hover: #5c6bc0;
+            --input-bg: #2c2c35;
+            --input-border: #424242;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-primary); 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden; 
+        }
+
+        /* --- Header --- */
+        header { 
+            background: var(--header-bg); 
+            color: white; 
+            padding: 1rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-icon { 
+            font-size: 1.5rem; 
+            background: rgba(255,255,255,0.15); 
+            width: 40px; height: 40px; 
+            display: flex; align-items: center; justify-content: center; 
+            border-radius: 10px; 
+        }
+        .brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+        .brand-text p { font-size: 0.75rem; opacity: 0.9; }
+        .theme-toggle { 
+            background: rgba(255,255,255,0.1); 
+            border: 1px solid rgba(255,255,255,0.2); 
+            color: white; 
+            width: 40px; height: 40px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 1.2rem; 
+        }
+
+        /* --- Main Container --- */
+        main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 1rem; }
+
+        /* --- Landing Page (Enhanced) --- */
+        .landing-container { text-align: center; padding: 2rem 1rem; animation: fadeIn 0.8s ease-out; }
+        .landing-header { margin-bottom: 2.5rem; }
+        .landing-container h2 { font-size: 1.8rem; margin-bottom: 0.5rem; background: linear-gradient(to right, #1a237e, #3949ab); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; line-height: 1.4; }
+        .landing-container h3 { font-size: 1.1rem; color: var(--primary-btn); font-weight: 700; margin-bottom: 1rem; }
+        [data-theme="dark"] .landing-container h2 { background: linear-gradient(to right, #7986cb, #e8eaf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .landing-container p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .landing-subtitle { font-size: 0.85rem; color: var(--primary-btn); font-weight: 600; margin-bottom: 2.5rem; display: inline-block; background: rgba(26, 35, 126, 0.05); padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid rgba(26, 35, 126, 0.1); }
+
+        /* Steps Guide Section */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--card-border);
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0; 
+            animation: slideUpFade 0.6s ease-out forwards;
+        }
+        
+        .step-card:nth-child(1) { animation-delay: 0.1s; }
+        .step-card:nth-child(2) { animation-delay: 0.2s; }
+        .step-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .step-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--primary-btn); }
+        
+        .step-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+        .step-title { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .step-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .btn-start { background: var(--primary-btn); color: white; padding: 0.8rem 3rem; border-radius: 50px; border: none; font-size: 1.1rem; font-weight: 700; cursor: pointer; box-shadow: 0 10px 25px rgba(26, 35, 126, 0.25); transition: var(--transition); width: 100%; max-width: 350px; }
+        .btn-start:hover { background: var(--primary-btn-hover); transform: translateY(-3px); box-shadow: 0 15px 35px rgba(26, 35, 126, 0.4); }
+
+        /* --- App Interface --- */
+        .app-container { display: none; opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .app-container.active { display: block; opacity: 1; transform: translateY(0); }
+
+        /* --- Mode Selector (Tabs) --- */
+        .mode-tabs { 
+            display: flex; 
+            justify-content: flex-start; 
+            gap: 0.5rem; 
+            margin-bottom: 2rem; 
+            overflow-x: auto; 
+            white-space: nowrap; 
+            padding-bottom: 5px; 
+            background: var(--card-bg); 
+            padding: 0.5rem; 
+            border-radius: 50px; 
+            box-shadow: var(--shadow-sm); 
+            border: 1px solid var(--card-border); 
+            width: 100%; 
+            -ms-overflow-style: none; 
+            scrollbar-width: none; 
+        }
+        .mode-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn { background: transparent; border: none; padding: 0.6rem 1.2rem; border-radius: 30px; color: var(--text-secondary); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
+        .tab-btn.active { background: var(--primary-btn); color: white; }
+
+        /* --- Semester Section --- */
+        .semester-wrapper { background: var(--card-bg); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-md); border: 1px solid var(--card-border); margin-bottom: 1.5rem; }
+        .semester-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid rgba(0,0,0,0.05); }
+        .semester-title { color: var(--primary-btn); font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .semester-title::before { content: ''; display: block; width: 5px; height: 20px; background: var(--primary-btn); border-radius: 3px; }
+
+        /* --- Subject Card --- */
+        .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .subject-card { background: var(--bg-color); border: 1px solid var(--card-border); border-radius: 12px; padding: 1rem; position: relative; transition: var(--transition); }
+        .remove-btn { position: absolute; top: 5px; left: 5px; background: transparent; border: none; color: var(--error-color); font-size: 1.2rem; cursor: pointer; padding: 5px; }
+        .info-btn { background: transparent; border: none; color: var(--primary-btn); font-size: 1rem; cursor: pointer; padding: 5px; }
+        .subject-header-row { display: flex; align-items: center; gap: 5px; margin-bottom: 0.8rem; }
+        .subject-header-row select { flex: 1; font-size: 0.9rem; padding: 0.5rem; }
+        .form-group { margin-bottom: 0.8rem; }
+        .form-label { display: block; margin-bottom: 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+        .form-input, .form-select { width: 100%; padding: 0.6rem 0.8rem; background: var(--card-bg); border: 1px solid var(--input-border); border-radius: 6px; font-size: 0.9rem; outline: none; }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .entry-mode-switch { display: flex; background: var(--card-bg); border: 1px solid var(--input-border); border-radius: 6px; padding: 3px; margin-bottom: 0.8rem; }
+        .entry-mode-option { flex: 1; text-align: center; padding: 6px; font-size: 0.8rem; cursor: pointer; border-radius: 4px; color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+        .entry-mode-option.active { background: var(--primary-btn); color: white; }
+        .practical-toggle { display: flex; align-items: center; gap: 8px; margin: 0.5rem 0; cursor: pointer; font-size: 0.9rem; }
+        .practical-input-wrapper { display: none; margin-top: 0.3rem; }
+
+        /* --- Action Buttons --- */
+        .actions-area { display: flex; justify-content: center; gap: 0.5rem; margin: 1.5rem 0; flex-wrap: wrap; }
+        .btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .btn-calc { background: var(--success-color); color: white; width: 100%; justify-content: center; }
+        .btn-add { background: var(--card-bg); color: var(--primary-btn); border: 2px solid var(--primary-btn); flex: 1; justify-content: center; }
+        .btn-reset { background: #fff1f0; color: var(--error-color); border: 1px solid #ffccc7; flex: 1; justify-content: center; }
+
+        /* --- Results Section --- */
+        .results-wrapper { display: none; margin-top: 1.5rem; }
+        .subject-results-list { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-bottom: 1.5rem; }
+        .subject-result-card { background: var(--card-bg); padding: 1rem; border-radius: 10px; border: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; }
+        .sr-info h4 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+        .sr-grade .gpa-badge { font-size: 1rem; font-weight: 800; color: var(--primary-btn); }
+        .sr-grade .mark-badge { font-size: 0.85rem; font-weight: 600; color: var(--success-color); }
+        .gpa-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.5rem; }
+        .gpa-card { background: var(--card-bg); padding: 1rem; border-radius: 10px; text-align: center; border: 1px solid var(--card-border); }
+        .gpa-card.highlight { border-top: 4px solid var(--primary-btn); }
+        .gpa-label { color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 0.3rem; }
+        .gpa-value { font-size: 1.8rem; font-weight: 800; color: var(--primary-btn); }
+        .status-banner { text-align: center; padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem; font-weight: 700; font-size: 1rem; background: var(--bg-color); border: 1px solid var(--card-border); }
+        .subjects-list-container { background: var(--card-bg); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--card-border); }
+        .list-title { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; padding-right: 0.8rem; border-right: 4px solid var(--success-color); }
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .subject-tag { padding: 0.4rem 0.8rem; background: rgba(26, 35, 126, 0.08); color: var(--primary-btn); border-radius: 6px; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(26, 35, 126, 0.15); }
+        .subject-tag.blocked { background: rgba(198, 40, 40, 0.08); color: var(--error-color); border-color: rgba(198, 40, 40, 0.15); text-decoration: line-through; opacity: 0.8; }
+
+        /* --- Modal Styles --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); z-index: 3000; display: none; justify-content: center; align-items: flex-end; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.open { display: flex; opacity: 1; }
+        .modal-content { background: var(--card-bg); width: 100%; max-width: 500px; border-radius: 20px 20px 0 0; padding: 2rem 1.5rem 2rem 1.5rem; box-shadow: 0 -10px 40px rgba(0,0,0,0.2); transform: translateY(100%); transition: transform 0.3s ease; max-height: 85vh; overflow-y: auto; position: relative; }
+        @media (min-width: 768px) {
+            .modal-overlay { align-items: center; }
+            .modal-content { border-radius: var(--radius); transform: scale(0.9); }
+            .modal-overlay.open .modal-content { transform: scale(1); }
+        }
+        .modal-overlay.open .modal-content { transform: translateY(0); }
+        .modal-close { position: absolute; top: 15px; left: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-secondary); }
+        .modal-title { font-size: 1.3rem; font-weight: 800; color: var(--primary-btn); margin-bottom: 0.8rem; }
+        .modal-meta { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .meta-badge { padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+        .badge-cat { background: rgba(26, 35, 126, 0.1); color: var(--primary-btn); }
+        .badge-diff { background: rgba(249, 168, 37, 0.1); color: var(--warning-color); }
+        .modal-desc { color: var(--text-primary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem; }
+        .modal-rec { background: rgba(46, 125, 50, 0.1); border-right: 3px solid var(--success-color); padding: 0.8rem; border-radius: 4px; color: var(--text-primary); font-size: 0.85rem; }
+        .modal-rec h4 { color: var(--success-color); font-size: 0.9rem; margin-bottom: 0.3rem; }
+
+        /* --- Footer --- */
+        footer { text-align: center; padding: 1.5rem; background: var(--card-bg); color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--card-border); margin-top: auto; }
+        #toast-box { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 2000; display: flex; flex-direction: column; gap: 10px; width: 90%; }
+        .toast { background: #333; color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-size: 0.9rem; display: flex; align-items: center; gap: 10px; text-align: center; justify-content: center; }
+        .toast.success { background: var(--success-color); }
+        .toast.error { background: var(--error-color); }
+
+        /* --- Animations --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Responsive Queries --- */
+        @media (min-width: 768px) {
+            main { padding: 2rem 1.5rem; }
+            .landing-container { padding: 4rem 1rem; }
+            .landing-container h2 { font-size: 2.5rem; }
+            .mode-tabs { width: fit-content; margin: 0 auto 2.5rem auto; padding: 0.5rem; }
+            .tab-btn { padding: 0.8rem 2rem; font-size: 0.95rem; }
+            .subjects-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+            .subject-card { padding: 1.5rem; }
+            .subject-results-list { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+            .gpa-cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+            .modal-content { padding: 2rem; }
+            .btn-start { width: auto; }
+            .mode-tabs { overflow: visible; white-space: normal; }
+        }
+    </style>
+
+
+
+    <header>
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div class="brand-text">
+                <h1>جامعة قرطبة الخاصة</h1>
+                <p>كلية الهندسة المعلوماتية</p>
+            </div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">
+            <span id="theme-icon">🌙</span>
+        </button>
+    </header>
+
+    <main>
+        <!-- Landing Section (Updated Text) -->
+        <section id="landing" class="landing-container">
+            <div class="landing-header">
+                <h2>أهلآ بك في نظام حساب المعدل والمسار الأكاديمي</h2>
+                <h3>جامعة قرطبة الخاصة</h3>
+                <p>أداة ذكية مصممة خصيصاً لطلاب كلية الهندسة المعلوماتية. احسب معدلاتك الفصلية، الصيفية، والسنوية بدقة متناهية، واستكشف المسارات الدراسية المتاحة لك بناءً على خطة الكلية.</p>
+                <div class="landing-subtitle">الكلية أولوية | التوصيات الذكية | سهولة الاستخدام</div>
+            </div>
+
+            <!-- Steps Guide (Kept as requested) -->
+            <div class="steps-container">
+                <div class="step-card">
+                    <span class="step-icon">📚</span>
+                    <div class="step-title">1. اختر الفصل</div>
+                    <div class="step-desc">حدد الفصل الدراسي (الأول، الثاني، أو الصيفي) لبدء التسجيل.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-icon">✍️</span>
+                    <div class="step-title">2. أدخل العلامات</div>
+                    <div class="step-desc">أدخل تفاصيل العلامات (مذاكرة، نهائي، عملي) أو العلامة الكلية مباشرة.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-icon">📊</span>
+                    <div class="step-title">3. احصل على التقرير</div>
+                    <div class="step-desc">شاهد معدلك، النقاط، وتوصيات المواد المتاحة بناءً على أدائك.</div>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="initApp()">ابدأ الحساب الآن</button>
+        </section>
+
+        <!-- Application Interface -->
+        <section id="app" class="app-container">
+            
+            <div class="mode-tabs">
+                <button class="tab-btn active" onclick="switchMode(&#39;sem1&#39;)" id="btn-sem1">الفصل الأول</button>
+                <button class="tab-btn" onclick="switchMode(&#39;sem2&#39;)" id="btn-sem2">الفصل الثاني</button>
+                <button class="tab-btn" onclick="switchMode(&#39;summer&#39;)" id="btn-summer">الفصل الصيفي (فصل مستقل)</button>
+                <button class="tab-btn" onclick="switchMode(&#39;yearly&#39;)" id="btn-yearly">الفصلين سويةً (الفصل 1 والفصل 2)</button>
+            </div>
+
+            <!-- Semester 1 -->
+            <div id="container-sem1" class="semester-wrapper">
+                <div class="semester-header">
+                    <span class="semester-title">الفصل الدراسي الأول</span>
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">(0-7 مواد)</span>
+                </div>
+                <div id="grid-sem1" class="subjects-grid"></div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button class="btn btn-add" onclick="addSubjectCard(1)">+ إضافة مادة</button>
+                </div>
+            </div>
+
+            <!-- Semester 2 -->
+            <div id="container-sem2" class="semester-wrapper" style="display: none;">
+                <div class="semester-header">
+                    <span class="semester-title">الفصل الدراسي الثاني</span>
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">(0-7 مواد)</span>
+                </div>
+                <div id="grid-sem2" class="subjects-grid"></div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button class="btn btn-add" onclick="addSubjectCard(2)">+ إضافة مادة</button>
+                </div>
+            </div>
+
+            <!-- Summer Session -->
+            <div id="container-summer" class="semester-wrapper" style="display: none;">
+                <div class="semester-header">
+                    <span class="semester-title">الفصل الصيفي</span>
+                    <span style="color:var(--text-secondary); font-size:0.8rem;">(مستقل - 0-4 مواد)</span>
+                </div>
+                <div id="grid-summer" class="subjects-grid"></div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button class="btn btn-add" onclick="addSubjectCard(3)">+ إضافة مادة</button>
+                </div>
+            </div>
+
+            <div class="actions-area">
+                <button class="btn btn-calc" onclick="calculate()">احسب النتائج</button>
+                <button class="btn btn-reset" onclick="resetData()">تصفير</button>
+            </div>
+
+            <!-- Results -->
+            <div id="results" class="results-wrapper">
+                <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-size: 1.1rem;">📋 تفاصيل العلامات</h3>
+                <div id="subject-breakdown" class="subject-results-list"></div>
+
+                <div id="status-msg" class="status-banner"></div>
+                
+                <div class="gpa-cards">
+                    <div class="gpa-card highlight">
+                        <div class="gpa-label">المعدل النقطي (GPA)</div>
+                        <div class="gpa-value" id="res-gpa">0.00</div>
+                    </div>
+                    <div class="gpa-card">
+                        <div class="gpa-label">المعدل المئوي</div>
+                        <div class="gpa-value" id="res-perc">0%</div>
+                    </div>
+                    <div class="gpa-card" id="card-sem1" style="display:none; grid-column: span 2;">
+                        <div class="gpa-label">معدل الفصل الأول</div>
+                        <div class="gpa-sub" id="res-sem1">0.00</div>
+                    </div>
+                    <div class="gpa-card" id="card-sem2" style="display:none; grid-column: span 2;">
+                        <div class="gpa-label">معدل الفصل الثاني</div>
+                        <div class="gpa-sub" id="res-sem2">0.00</div>
+                    </div>
+                </div>
+
+                <div class="subjects-list-container">
+                    <div class="list-title">🚀 المواد المتاحة للتسجيل لاحقاً</div>
+                    <div id="unlocked-container" class="tag-cloud"></div>
+                    
+                    <div class="list-title" style="margin-top: 2rem; border-color: var(--error-color);">🔒 المواد المغلقة</div>
+                    <div id="locked-container" class="tag-cloud"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© جميع الحقوق محفوظة 2026 - جامعة قرطبة الخاصة</p>
+        <p style="font-size: 0.75rem; margin-top: 5px; opacity: 0.7;">تصميم وتطوير: يوسف سلخو</p>
+    </footer>
+
+    <!-- Modal Structure -->
+    <div id="info-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 class="modal-title" id="modal-subject-name">اسم المادة</h3>
+            <div class="modal-meta">
+                <span class="meta-badge badge-cat" id="modal-category">تصنيف</span>
+                <span class="meta-badge badge-diff" id="modal-difficulty">صعوبة</span>
+            </div>
+            <p class="modal-desc" id="modal-description">وصف المادة...</p>
+            <div class="modal-rec">
+                <h4>💡 توصية:</h4>
+                <span id="modal-recommendation">نص التوصية...</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box"></div>
+
+    <script>
+        // --- Data Configuration ---
+        const SUBJECTS_DB = [
+            "لغة إنجليزية 1", "لغة إنجليزية 2", "فيزياء", 
+            "رياضيات 1", "رياضيات 2", "تحليل عددي", "بحوث عمليات", "تحكم حديث", "احتمالات", "معالجة الإشارة 1",
+            "مهارات الحاسوب 1", "برمجة 1", "برمجة 2", "خوارزميات 1", "تحليل وتصميم النظم", "برمجة غرضية 1", "معالجات 1",
+            "برمجة غرضية 2", "برمجة ويب", "معالجة موزعة",
+            "هندسة برمجيات", "قواعد بيانات", "برمجة قواعد بيانات",
+            "رياضيات متقطعة", "دارات منطقية 1", "دارات منطقية 2", "بنية الحاسوب 1", "دارات كهربائية 1", "إلكترونية 1", "إلكترونية 2",
+            "بنية الحاسوب 2", "معالجات 2", "أجهزة محيطية", "شبكات 1", "شبكات 2", "شبكات لاسلكية",
+            "نمذجة ومحاكاة", "معالجة صورة",
+            "خوارزميات 2", "أمن معلومات", "مترجمات", "نظم تشغيل 1", "ذكاء 1", "ذكاء 2", "أنظمة التعرف والتمييز",
+            "نظم تشغيل 2", "نظم الزمن الحقيقي"
+        ];
+
+        const ELECTIVES = {
+            uni: ["لغة إنكليزية 3", "دراسات الأعمال", "ورش المهارات", "لغة إنكليزية 4", "عربي 1", "اقتصاديات الوطن العربي", "الإنسان والبيئة"],
+            dep: ["القياسات", "بروتوكولات", "متحكمات قابلة للبرمجة", "لغة تخصصية", "موضوعات خاصة", "دارات متكاملة", "أمن وإدارة الشبكات", "هندسة الروبوت", "التصميم بالحاسب", "تكنولوجيا الحساسات", "ذكاء 3", "هندسة الإتصالات", "دارات كهربائية 2"]
+        };
+
+        const SUBJECT_METADATA = {
+            "برمجة 1": { desc: "مدخل إلى عالم البرمجة الكائنية والتوجه، يركز على أساسيات لغة C++ أو Java.", difficulty: "متوسط", category: "برمجة", recommendation: "مادة أساسية لا غنى عنها. الفشل هنا يعيق تقدمك في جميع مسارات البرمجة." },
+            "برمجة 2": { desc: "تعمق في هياكل البيانات المعقدة والخوارزميات الأساسية.", difficulty: "صعب", category: "برمجة", recommendation: "تتطلب وقتاً طويلاً للتطبيق العملي. النجاح فيها يفتح لك باب الخوارزميات." },
+            "خوارزميات 1": { desc: "دراسة كفاءة الخوارزميات وتحليل التعقيد الزمني والمكاني.", difficulty: "صعب جداً", category: "خوارزميات", recommendation: "الرياضيات قوية مطلوبة. إذا كانت ضعيفة، تجنب المواد المتقدمة حتى تحسنها." },
+            "ذكاء 1": { desc: "مقدمة في الذكاء الاصطناعي، البحث الاستكشافي، والمنطق الضبابي.", difficulty: "صعب", category: "ذكاء اصطناعي", recommendation: "مادة جذابة لكن تتطلب رياضيات واحتمالات قوية." },
+            "شبكات 1": { desc: "مفاهيم أساسية في شبكات الحاسوب، نماذج OSI/TCP-IP.", difficulty: "متوسط", category: "شبكات", recommendation: "مهمة لفهم كيفية اتصال الأنظمة." },
+            "قواعد بيانات": { desc: "تصميم قواعد البيانات العلائقية ولغة SQL.", difficulty: "متوسط", category: "بيانات", recommendation: "أساسية لأي تطبيق برمجي." },
+        };
+
+        function getSubjectInfo(name) {
+            if (SUBJECT_METADATA[name]) return SUBJECT_METADATA[name];
+            let cat = "عام", diff = "متوسط", rec = "مادة أكاديمية هامة ضمن الخطة الدراسية.";
+            if (name.includes("رياضيات")) { cat = "رياضيات"; diff = "صعب"; rec = "تأثيرها مباشر على المواد الهندسية."; }
+            else if (name.includes("فيزياء") || name.includes("دارات") || name.includes("إلكترونيات")) { cat = "هاردوير"; diff = "صعب"; rec = "مطلوبة لفهم البنية التحتية للأجهزة."; }
+            else if (name.includes("شبكات")) { cat = "شبكات"; diff = "متوسط"; rec = "ضرورية لمسارات الاتصالات والشبكات."; }
+            else if (name.includes("ذكاء")) { cat = "ذكاء اصطناعي"; diff = "صعب جداً"; rec = "متقدمة، تتطلب تأسيس قوي في البرمجة والرياضيات."; }
+            else if (name.includes("لغة")) { cat = "لغات"; diff = "سهل"; rec = "مهارة أساسية للتواصل التقني."; }
+            return { desc: `مادة تابعة للخطة الدراسية لقسم الهندسة المعلوماتية.`, difficulty: diff, category: cat, recommendation: rec };
+        }
+
+        const PREREQUISITES = {
+            "لغة إنجليزية 1": ["لغة إنجليزية 2"],
+            "رياضيات 1": ["رياضيات 2", "تحليل عددي"],
+            "تحليل عددي": ["بحوث عمليات"],
+            "رياضيات 2": ["تحكم حديث", "احتمالات"],
+            "احتمالات": ["معالجة الإشارة 1"],
+            "مهارات الحاسوب 1": ["برمجة 1"],
+            "برمجة 1": ["برمجة 2"],
+            "برمجة 2": ["خوارزميات 1", "تحليل وتصميم النظم", "برمجة غرضية 1", "معالجات 1"],
+            "خوارزميات 1": ["خوارزميات 2", "أمن معلومات"],
+            "تحليل وتصميم النظم": ["هندسة برمجيات", "قواعد بيانات"],
+            "برمجة غرضية 1": ["برمجة غرضية 2", "برمجة ويب"],
+            "معالجات 1": ["معالجات 2"],
+            "برمجة غرضية 2": ["معالجة موزعة"],
+            "قواعد بيانات": ["برمجة قواعد بيانات"],
+            "رياضيات متقطعة": ["دارات منطقية 1"],
+            "دارات منطقية 1": ["دارات منطقية 2"],
+            "دارات منطقية 2": ["بنية الحاسوب 1"],
+            "بنية الحاسوب 1": ["بنية الحاسوب 2", "معالجات 1", "شبكات 1"],
+            "معالجات 2": ["أجهزة محيطية"],
+            "دارات كهربائية 1": ["إلكترونية 1"],
+            "إلكترونية 1": ["إلكترونية 2"],
+            "شبكات 1": ["شبكات 2"],
+            "شبكات 2": ["شبكات لاسلكية", "معالجة موزعة"],
+            "معالجة الإشارة 1": ["نمذجة ومحاكاة", "معالجة صورة"],
+            "خوارزميات 2": ["مترجمات", "نظم تشغيل 1", "ذكاء 1"],
+            "نظم تشغيل 1": ["نظم تشغيل 2"],
+            "نظم تشغيل 2": ["نظم الزمن الحقيقي"],
+            "ذكاء 1": ["ذكاء 2"],
+            "ذكاء 2": ["أنظمة التعرف والتمييز", "ذكاء 3"] 
+        };
+
+        const GRADE_TABLE = [
+            { min: 98, point: 4.00 }, { min: 95, point: 3.75 }, { min: 90, point: 3.50 },
+            { min: 85, point: 3.25 }, { min: 80, point: 3.00 }, { min: 75, point: 2.75 },
+            { min: 70, point: 2.50 }, { min: 65, point: 2.25 }, { min: 60, point: 2.00 },
+            { min: 55, point: 1.75 }, { min: 50, point: 1.50 }, { min: 0, point: 0.00 }
+        ];
+
+        let currentMode = 'sem1';
+        const MAX_REGULAR_SEM = 7;
+        const MAX_SUMMER_SEM = 4;
+        let counts = { 1: 0, 2: 0, 3: 0 }; 
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.getAttribute('data-theme') === 'light') {
+                html.setAttribute('data-theme', 'dark');
+                icon.textContent = '☀️';
+            } else {
+                html.setAttribute('data-theme', 'light');
+                icon.textContent = '🌙';
+            }
+        }
+
+        function initApp() {
+            document.getElementById('landing').style.display = 'none';
+            const app = document.getElementById('app');
+            app.style.display = 'block';
+            setTimeout(() => app.classList.add('active'), 50);
+            addSubjectCard(1); 
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-${mode}`).classList.add('active');
+            
+            document.getElementById(`btn-${mode}`).scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+            const show1 = (mode === 'sem1' || mode === 'yearly');
+            const show2 = (mode === 'sem2' || mode === 'yearly');
+            const show3 = (mode === 'summer');
+            document.getElementById('container-sem1').style.display = show1 ? 'block' : 'none';
+            document.getElementById('container-sem2').style.display = show2 ? 'block' : 'none';
+            document.getElementById('container-summer').style.display = show3 ? 'block' : 'none';
+            if (show1 && counts[1] === 0) addSubjectCard(1);
+            if (show2 && counts[2] === 0) addSubjectCard(2);
+            if (show3 && counts[3] === 0) addSubjectCard(3);
+            document.getElementById('results').style.display = 'none';
+        }
+
+        function openModal(subjectName) {
+            const info = getSubjectInfo(subjectName);
+            document.getElementById('modal-subject-name').innerText = subjectName;
+            document.getElementById('modal-category').innerText = info.category;
+            document.getElementById('modal-difficulty').innerText = info.difficulty;
+            document.getElementById('modal-description').innerText = info.desc;
+            
+            let recText = info.recommendation;
+            const children = PREREQUISITES[subjectName];
+            if (children && children.length > 0) {
+                recText += ` هذا المادة تفتح المواد التالية: ${children.join(", ")}.`;
+            }
+            document.getElementById('modal-recommendation').innerText = recText;
+
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('info-modal').classList.remove('open');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('info-modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function toggleEntryMode(cardId, isDirect) {
+            const detailedDiv = document.getElementById(`detailed-${cardId}`);
+            const directDiv = document.getElementById(`direct-${cardId}`);
+            const opt1 = document.getElementById(`opt-detailed-${cardId}`);
+            const opt2 = document.getElementById(`opt-direct-${cardId}`);
+            if (isDirect) {
+                detailedDiv.style.display = 'none';
+                directDiv.style.display = 'block';
+                opt1.classList.remove('active');
+                opt2.classList.add('active');
+            } else {
+                detailedDiv.style.display = 'block';
+                directDiv.style.display = 'none';
+                opt1.classList.add('active');
+                opt2.classList.remove('active');
+            }
+        }
+
+        function createSubjectHTML() {
+            const id = Date.now() + Math.random().toString(16).slice(2);
+            let options = `<option value="">اختر المادة...</option>`;
+            SUBJECTS_DB.forEach(s => options += `<option value="${s}">${s}</option>`);
+            
+            const optGroups = `
+                <optgroup label="اختياري جامعة">
+                    ${ELECTIVES.uni.map(s => `<option value="${s}">${s}</option>`).join('')}
+                </optgroup>
+                <optgroup label="اختياري قسم">
+                    ${ELECTIVES.dep.map(s => `<option value="${s}">${s}</option>`).join('')}
+                </optgroup>
+            `;
+
+            return `
+                <div class="subject-card" id="card-${id}">
+                    <button class="remove-btn" onclick="removeCard('card-${id}', ${currentMode === 'yearly' ? 0 : (currentMode === 'summer' ? 3 : (currentMode === 'sem2' ? 2 : 1))})">×</button>
+                    
+                    <div class="form-group subject-header-row">
+                        <label class="form-label">المادة</label>
+                        <select class="form-select sub-name" onchange="checkInfoButton(this)">${options}${optGroups}</select>
+                        <button class="info-btn" onclick="showDetails(this)" title="التفاصيل" disabled>ℹ️</button>
+                    </div>
+
+                    <div class="entry-mode-switch">
+                        <div id="opt-detailed-${id}" class="entry-mode-option active" onclick="toggleEntryMode('${id}', false)">التفاصيل</div>
+                        <div id="opt-direct-${id}" class="entry-mode-option" onclick="toggleEntryMode('${id}', true)">مباشر</div>
+                    </div>
+
+                    <div id="detailed-${id}">
+                        <div class="input-row">
+                            <div class="form-group">
+                                <label class="form-label">مذاكرة 1</label>
+                                <input type="number" class="form-input m1" min="0" max="15" step="0.5">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">مذاكرة 2</label>
+                                <input type="number" class="form-input m2" min="0" max="15" step="0.5">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="form-group">
+                                <label class="form-label">نهائي</label>
+                                <input type="number" class="form-input final" min="0" max="50" step="0.5">
+                            </div>
+                        </div>
+                        <label class="practical-toggle">
+                            <input type="checkbox" class="has-prac" onchange="togglePrac(this)">
+                            <span>عملي (20)</span>
+                        </label>
+                        <div class="practical-input-wrapper">
+                            <input type="number" class="form-input prac" min="0" max="20" step="0.5" placeholder="علامة العملي">
+                        </div>
+                    </div>
+
+                    <div id="direct-${id}" style="display:none;">
+                        <div class="form-group">
+                            <label class="form-label">النهائي (100)</label>
+                            <input type="number" class="form-input direct-total" min="0" max="100" step="0.5" placeholder="العلامة الكلية">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showDetails(btn) {
+            const select = btn.previousElementSibling;
+            const subjectName = select.value;
+            if(subjectName) {
+                openModal(subjectName);
+            }
+        }
+
+        function checkInfoButton(select) {
+            const btn = select.nextElementSibling;
+            btn.disabled = !select.value;
+        }
+
+        function addSubjectCard(semId) {
+            let targetGridId;
+            if (currentMode === 'yearly') {
+                targetGridId = semId === 1 ? 'grid-sem1' : (semId === 2 ? 'grid-sem2' : 'grid-summer');
+            } else {
+                targetGridId = 'grid-' + (currentMode === 'summer' ? 'summer' : (currentMode === 'sem2' ? 'sem2' : 'sem1'));
+                semId = currentMode === 'summer' ? 3 : (currentMode === 'sem2' ? 2 : 1);
+            }
+            const grid = document.getElementById(targetGridId);
+            const isSummer = (targetGridId === 'grid-summer' || semId === 3);
+            const limit = isSummer ? MAX_SUMMER_SEM : MAX_REGULAR_SEM;
+            if (grid.children.length >= limit) {
+                const msg = isSummer ? 'لا يمكن إضافة أكثر من 4 مواد' : 'لا يمكن إضافة أكثر من 7 مواد';
+                showToast(msg, 'error');
+                return;
+            }
+            grid.insertAdjacentHTML('beforeend', createSubjectHTML());
+            counts[semId]++;
+        }
+
+        function removeCard(cardId, semId) {
+            const card = document.getElementById(cardId);
+            const grid = card.parentElement;
+            grid.removeChild(card);
+            if (grid.id === 'grid-sem1') counts[1]--;
+            else if (grid.id === 'grid-sem2') counts[2]--;
+            else if (grid.id === 'grid-summer') counts[3]--;
+        }
+
+        function togglePrac(checkbox) {
+            const wrapper = checkbox.parentElement.nextElementSibling;
+            wrapper.style.display = checkbox.checked ? 'block' : 'none';
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = type === 'error' ? `⚠️ ${msg}` : (type === 'success' ? `✅ ${msg}` : `ℹ️ ${msg}`);
+            box.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function getPoint(mark) {
+            return GRADE_TABLE.find(g => mark >= g.min).point;
+        }
+
+        function calculate() {
+            let totalPoints = 0;
+            let totalMarks = 0;
+            let totalSubjects = 0;
+            let passed = [];
+            let failed = [];
+            let allCurrentSubjects = new Set();
+            let detailedSubjectResults = []; 
+
+            const semIds = currentMode === 'yearly' ? [1, 2] : (currentMode === 'summer' ? [3] : (currentMode === 'sem2' ? [2] : [1]));
+            
+            let semResults = { 1: null, 2: null, 3: null };
+
+            semIds.forEach(sid => {
+                const gridId = sid === 3 ? 'grid-summer' : `grid-sem${sid}`;
+                const cards = document.querySelectorAll(`#${gridId} .subject-card`);
+                
+                let sPoints = 0;
+                let sMarks = 0;
+                let sCount = 0;
+
+                cards.forEach(card => {
+                    const name = card.querySelector('.sub-name').value;
+                    if (!name) { showToast('يرجى اختيار اسم المادة', 'error'); throw 'Error'; }
+
+                    const isDirectMode = card.querySelector('.direct-total').offsetParent !== null;
+                    let total = 0;
+
+                    if (isDirectMode) {
+                        const directVal = parseFloat(card.querySelector('.direct-total').value) || 0;
+                        if (directVal < 0 || directVal > 100) {
+                            showToast(`العلامة في ${name} (0-100)`, 'error');
+                            throw 'Error';
+                        }
+                        total = directVal;
+                    } else {
+                        const m1 = parseFloat(card.querySelector('.m1').value) || 0;
+                        const m2 = parseFloat(card.querySelector('.m2').value) || 0;
+                        const fin = parseFloat(card.querySelector('.final').value) || 0;
+                        const hasPrac = card.querySelector('.has-prac').checked;
+                        const prac = parseFloat(card.querySelector('.prac').value) || 0;
+
+                        if (m1 < 0 || m1 > 15 || m2 < 0 || m2 > 15) {
+                            showToast('المذاكرات (0-15)', 'error');
+                            throw 'Error';
+                        }
+                        if (fin < 0 || fin > 50) {
+                            showToast('النهائي (0-50)', 'error');
+                            throw 'Error';
+                        }
+                        if (hasPrac && (prac < 0 || prac > 20)) {
+                            showToast('العملي (0-20)', 'error');
+                            throw 'Error';
+                        }
+
+                        total = m1 + m2 + fin;
+                        if (hasPrac) total += prac;
+                        if (total > 100) total = 100;
+                    }
+
+                    const pt = getPoint(total);
+                    const isPassed = total >= 50;
+
+                    sPoints += pt;
+                    sMarks += total;
+                    sCount++;
+
+                    if (isPassed) passed.push(name);
+                    else failed.push(name);
+
+                    allCurrentSubjects.add(name);
+
+                    detailedSubjectResults.push({
+                        name: name,
+                        total: total,
+                        point: pt,
+                        passed: isPassed
+                    });
+                });
+
+                if (sCount > 0) {
+                    semResults[sid] = { gpa: (sPoints / sCount).toFixed(2) };
+                    totalPoints += sPoints;
+                    totalMarks += sMarks;
+                    totalSubjects += sCount;
+                }
+            });
+
+            if (totalSubjects === 0) {
+                showToast('لم يتم إدخال مواد', 'error');
+                return;
+            }
+
+            const finalGPA = (totalPoints / totalSubjects).toFixed(2);
+            const finalPerc = ((totalMarks / totalSubjects).toFixed(2));
+
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('res-gpa').innerText = finalGPA;
+            document.getElementById('res-perc').innerText = finalPerc + '%';
+
+            const breakdownDiv = document.getElementById('subject-breakdown');
+            breakdownDiv.innerHTML = '';
+            detailedSubjectResults.forEach(sub => {
+                const div = document.createElement('div');
+                div.className = 'subject-result-card';
+                div.innerHTML = `
+                    <div class="sr-info">
+                        <h4>${sub.name}</h4>
+                        <span>من 100</span>
+                    </div>
+                    <div class="sr-grade">
+                        <span class="gpa-badge">${sub.point.toFixed(2)} نقطه</span>
+                        <span class="mark-badge ${sub.passed ? '' : 'fail'}">${sub.total} / 100</span>
+                    </div>
+                `;
+                breakdownDiv.appendChild(div);
+            });
+
+            const c1 = document.getElementById('card-sem1');
+            const c2 = document.getElementById('card-sem2');
+            
+            if (currentMode === 'yearly') {
+                c1.style.display = 'block';
+                c2.style.display = 'block';
+                document.getElementById('res-sem1').innerText = semResults[1] ? semResults[1].gpa : '-';
+                document.getElementById('res-sem2').innerText = semResults[2] ? semResults[2].gpa : '-';
+            } else {
+                c1.style.display = 'none';
+                c2.style.display = 'none';
+            }
+
+            const status = document.getElementById('status-msg');
+            const g = parseFloat(finalGPA);
+            if (g >= 3.5) { status.innerText = "أداء متميز! 🌟"; status.style.color = "var(--success-color)"; }
+            else if (g >= 2.0) { status.innerText = "أداء جيد 💪"; status.style.color = "var(--warning-color)"; }
+            else { status.innerText = "تحتاج لجهد أكبر 📚"; status.style.color = "var(--error-color)"; }
+
+            updateFutureSubjects(passed, failed, allCurrentSubjects);
+            showToast('تم الحساب', 'success');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateFutureSubjects(passed, failed, currentSubjects) {
+            const unlockedDiv = document.getElementById('unlocked-container');
+            const lockedDiv = document.getElementById('locked-container');
+            unlockedDiv.innerHTML = '';
+            lockedDiv.innerHTML = '';
+
+            let unlockedSet = new Set();
+            let lockedList = [];
+
+            passed.forEach(sub => {
+                if (PREREQUISITES[sub]) {
+                    PREREQUISITES[sub].forEach(nxt => {
+                        if (!currentSubjects.has(nxt)) {
+                            unlockedSet.add(nxt);
+                        }
+                    });
+                }
+            });
+
+            const canTake = (sub) => {
+                if (sub === "لغة إنكليزية 4") return passed.includes("لغة إنكليزية 3");
+                if (sub === "ذكاء 3") return passed.includes("ذكاء 2");
+                return true;
+            };
+
+            [...ELECTIVES.uni, ...ELECTIVES.dep].forEach(sub => {
+                if (!currentSubjects.has(sub) && canTake(sub)) {
+                    unlockedSet.add(sub + " (اختياري)");
+                }
+            });
+
+            unlockedSet.forEach(sub => {
+                const span = document.createElement('span');
+                span.className = 'subject-tag';
+                span.innerText = sub;
+                unlockedDiv.appendChild(span);
+            });
+
+            failed.forEach(fSub => {
+                const children = PREREQUISITES[fSub] || [];
+                children.forEach(c => {
+                    if (!currentSubjects.has(c)) {
+                        lockedList.push({ sub: c, reason: fSub });
+                    }
+                });
+                lockedList.push({ sub: `إعادة: ${fSub}`, reason: 'رسوب' });
+            });
+
+            if (lockedList.length === 0) {
+                lockedDiv.innerHTML = '<span style="color:var(--text-secondary); font-style:italic;">لا توجد مواد مسدودة</span>';
+            } else {
+                lockedList.forEach(item => {
+                    const span = document.createElement('span');
+                    span.className = 'subject-tag blocked';
+                    span.innerText = item.sub;
+                    span.title = `السبب: ${item.reason}`;
+                    lockedDiv.appendChild(span);
+                });
+            }
+
+            if (unlockedSet.size === 0) {
+                unlockedDiv.innerHTML = '<span style="color:var(--text-secondary); font-style:italic;">أدخل مواداً إجبارية</span>';
+            }
+        }
+
+        function resetData() {
+            if(!confirm('مسح البيانات؟')) return;
+            document.querySelectorAll('.subjects-grid').forEach(g => g.innerHTML = '');
+            document.getElementById('results').style.display = 'none';
+            counts = { 1: 0, 2: 0, 3: 0 };
+            if(currentMode !== 'yearly') addSubjectCard(currentMode === 'summer' ? 3 : (currentMode === 'sem2' ? 2 : 1));
+            showToast('تم التصفير', 'info');
+        }
+
+    </script>
+
+
+			
+		
+</body></html>

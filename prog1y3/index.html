@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>المحاضرة الثالثة - النسخة الشاملة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght=400;500;700&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        header {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        
+        header h2 {
+            color: #16a085;
+            font-size: 1.5rem;
+            margin: 10px 0 0 0;
+            font-weight: 500;
+        }
+        
+        .question-card {
+            background: #fafbfc;
+            border: 1px solid #e1e8ed;
+            border-right: 6px solid #2980b9;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .question-title {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 8px;
+        }
+        
+        pre {
+            background: #2d3748;
+            color: #f7fafc;
+            padding: 15px;
+            border-radius: 6px;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .explanation {
+            background: #f0fdf4;
+            border-right: 4px solid #16a085;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        
+        .explanation h4 {
+            margin-top: 0;
+            color: #115e59;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        
+        .memory-box {
+            display: inline-block;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 15px;
+            margin: 5px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .memory-box .var-name {
+            font-weight: bold;
+            color: #4a5568;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+        
+        .memory-box .var-val {
+            font-family: monospace;
+            font-size: 16px;
+            color: #e53e3e;
+            font-weight: bold;
+        }
+        
+        .output-box {
+            background: #1a202c;
+            color: #48bb78;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 15px;
+            direction: ltr;
+            text-align: left;
+            margin-top: 10px;
+            border-left: 4px solid #48bb78;
+        }
+        
+        .step-list {
+            padding-right: 20px;
+            margin: 10px 0;
+        }
+        
+        .step-list li {
+            margin-bottom: 8px;
+        }
+        
+        .badge {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .badge-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #e1e8ed;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        
+        footer .designer {
+            color: #2c3e50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>المحاضرة الثالثة</h1>
+        <h2>تصميم وتطوير "يوسف سلخو"</h2>
+    </header>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 1: الحلقات المتداخلة وجمل الشرط (الصورة 1)</div>
+        <pre>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    for (int i = 0; i &lt;= 3; i++)
+    {
+        for (int j = 0; j &lt;= 3; j++)
+        {
+            if (j &gt; i)
+                cout &lt;&lt; j - i;
+            else
+                cout &lt;&lt; i - j;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+        
+        <div class="explanation">
+            <h4>الشرح بالتفصيل الممل وتتبع حركية الذاكرة:</h4>
+            <p>البرنامج يحتوي على حلقتين متداخلتين (Nested Loops)، الحلقة الخارجية تتحكم بالمتغير <code>i</code> والحلقة الداخلية تتحكم بالمتغير <code>j</code>. كلاهما يبدأ من 0 وينتهي عند 3 (أي يتكرر 4 مرات).</p>
+            
+            <h5>تتبع خطوات التنفيذ والحجرات الذاكرية:</h5>
+            <table>
+                <thead>
+                    <tr>
+                        <th>قيمة i (الخارجية)</th>
+                        <th>قيمة j (الداخلية)</th>
+                        <th>الشرط (j &gt; i)</th>
+                        <th>العملية المنفذة ومخرجاتها</th>
+                        <th>شكل السطر الحالي في الشاشة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4" style="background:#edf2f7; font-weight:bold;">i = 0</td>
+                        <td>j = 0</td>
+                        <td>0 &gt; 0 (خطأ)</td>
+                        <td>نفذ else: i - j = 0 - 0 = <b>0</b></td>
+                        <td rowspan="4" dir="ltr" style="text-align:left; font-family:monospace; color:#2b6cb0;">0123</td>
+                    </tr>
+                    <tr>
+                        <td>j = 1</td>
+                        <td>1 &gt; 0 (صح)</td>
+                        <td>نفذ if: j - i = 1 - 0 = <b>1</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>2 &gt; 0 (صح)</td>
+                        <td>نفذ if: j - i = 2 - 0 = <b>2</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>3 &gt; 0 (صح)</td>
+                        <td>نفذ if: j - i = 3 - 0 = <b>3</b></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4" style="background:#edf2f7; font-weight:bold;">i = 1</td>
+                        <td>j = 0</td>
+                        <td>0 &gt; 1 (خطأ)</td>
+                        <td>نفذ else: i - j = 1 - 0 = <b>1</b></td>
+                        <td rowspan="4" dir="ltr" style="text-align:left; font-family:monospace; color:#2b6cb0;">1012</td>
+                    </tr>
+                    <tr>
+                        <td>j = 1</td>
+                        <td>1 &gt; 1 (خطأ)</td>
+                        <td>نفذ else: i - j = 1 - 1 = <b>0</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>2 &gt; 1 (صح)</td>
+                        <td>نفذ if: j - i = 2 - 1 = <b>1</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>3 &gt; 1 (صح)</td>
+                        <td>نفذ if: j - i = 3 - 1 = <b>2</b></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4" style="background:#edf2f7; font-weight:bold;">i = 2</td>
+                        <td>j = 0</td>
+                        <td>0 &gt; 2 (خطأ)</td>
+                        <td>نفذ else: i - j = 2 - 0 = <b>2</b></td>
+                        <td rowspan="4" dir="ltr" style="text-align:left; font-family:monospace; color:#2b6cb0;">2101</td>
+                    </tr>
+                    <tr>
+                        <td>j = 1</td>
+                        <td>1 &gt; 2 (خطأ)</td>
+                        <td>نفذ else: i - j = 2 - 1 = <b>1</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>2 &gt; 2 (خطأ)</td>
+                        <td>نفذ else: i - j = 2 - 2 = <b>0</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>3 &gt; 2 (صح)</td>
+                        <td>نفذ if: j - i = 3 - 2 = <b>1</b></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4" style="background:#edf2f7; font-weight:bold;">i = 3</td>
+                        <td>j = 0</td>
+                        <td>0 &gt; 3 (خطأ)</td>
+                        <td>نفذ else: i - j = 3 - 0 = <b>3</b></td>
+                        <td rowspan="4" dir="ltr" style="text-align:left; font-family:monospace; color:#2b6cb0;">3210</td>
+                    </tr>
+                    <tr>
+                        <td>j = 1</td>
+                        <td>1 &gt; 3 (خطأ)</td>
+                        <td>نفذ else: i - j = 3 - 1 = <b>2</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>2 &gt; 3 (خطأ)</td>
+                        <td>نفذ else: i - j = 3 - 2 = <b>1</b></td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>3 &gt; 3 (خطأ)</td>
+                        <td>نفذ else: i - j = 3 - 3 = <b>0</b></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">0123<br>1012<br>2101<br>3210</div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 2: تحويل الأنماط والـ Type Casting (الصورة 2)</div>
+        <pre>double X = 4.2;
+int I = (int) X;</pre>
+        <p><b>الخيارات المتاحة في الصورة:</b><br>
+        A. قيمة I = 4<br>
+        B. قيمة X = 4<br>
+        C. الجوابين B و A صحيحين<br>
+        D. ولا واحدة من الخيارات السابقة صحيح</p>
+        
+        <div class="explanation">
+            <h4>الشرح والتتبع الذاكري:</h4>
+            <ul class="step-list">
+                <li>السطر الأول يحجز حجرة في الذاكرة باسم <code>X</code> نوعها <code>double</code> ويخزن فيها القيمة <code>4.2</code>.</li>
+                <li>السطر الثاني يقوم بعملية <b>Cast (تحويل قسري)</b>. يأخذ قيمة <code>X</code> ويقتطع الجزء الصحيح منها فقط (إهمال الفاصلة)، فتصبح القيمة <code>4</code>، ثم يتم تخزينها في الحجرة الذاكرية الجديدة <code>I</code>.</li>
+                <li><b>ملاحظة هامة:</b> عملية الـ Casting لا تغير من قيمة المتغير الأصلي <code>X</code> في الذاكرة، بل تأخذ نسخة منه فقط. وبالتالي تبقى <code>X</code> مساوية لـ <code>4.2</code>.</li>
+            </ul>
+
+            <h5>حجرات الذاكرة بعد التنفيذ:</h5>
+            <div class="memory-box"><div class="var-name">X (double)</div><div class="var-val">4.2</div></div>
+            <div class="memory-box"><div class="var-name">I (int)</div><div class="var-val">4</div></div>
+
+            <p><b>الجواب الصحيح هو:</b> <span class="badge badge-success">A. قيمة I = 4</span></p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 3: حساب باقي القسمة والـ break (الصورة 3)</div>
+        <pre>#include &lt;iostream&gt;
+using namespace std;
+int main(){
+    int x = 2, y = 7;
+    for (int j = x; j &lt;= x*y; j++)
+    {
+        if ((j % x == 0) &amp;&amp; (j % y == 0))
+        { cout &lt;&lt; endl &lt;&lt; j &lt;&lt; endl; break; }
+        else if (j % x &gt; j % y)
+            cout &lt;&lt; j % x &lt;&lt; " ";
+        else
+            cout &lt;&lt; j % y &lt;&lt; " ";
+    }
+    return 0;
+}</pre>
+        
+        <div class="explanation">
+            <h4>الشرح والتتبع الذاكري بالتفصيل:</h4>
+            <p>المتغيرات في الذاكرة: <code>x = 2</code>, <code>y = 7</code>. حلقة الـ for تبدأ من 2 وتنتهي عند 14.</p>
+            
+            <h5>تتبع الدورات خطوة بخطوة:</h5>
+            <ul class="step-list">
+                <li><b>j = 2:</b> الشرط الأول خطأ لأن 2%7=2. ننتقل للشرط الثاني: <code>(2%2 &gt; 2%7) -&gt; (0 &gt; 2)</code> خطأ. نذهب لـ else ونطبع <code>2 % 7 = 2</code>.</li>
+                <li><b>j = 3:</b> نفذ else واطبع <code>3 % 7 = 3</code>.</li>
+                <li><b>j = 4:</b> نفذ else واطبع <code>4 % 7 = 4</code>.</li>
+                <li><b>j = 5:</b> نفذ else واطبع <code>5 % 7 = 5</code>.</li>
+                <li><b>j = 6:</b> نفذ else واطبع <code>6 % 7 = 6</code>.</li>
+                <li><b>j = 7:</b> الشرط الثاني: <code>(7%2 &gt; 7%7) -&gt; (1 &gt; 0)</code> <b>صحيح!</b> نطبع <code>7 % 2 = 1</code>.</li>
+                <li><b>j = 8:</b> نفذ else واطبع <code>8 % 7 = 1</code>.</li>
+                <li><b>j = 9:</b> نفذ else واطبع <code>9 % 7 = 2</code>.</li>
+                <li><b>j = 10:</b> نفذ else واطبع <code>10 % 7 = 3</code>.</li>
+                <li><b>j = 11:</b> نفذ else واطبع <code>11 % 7 = 4</code>.</li>
+                <li><b>j = 12:</b> نفذ else واطبع <code>12 % 7 = 5</code>.</li>
+                <li><b>j = 13:</b> نفذ else واطبع <code>13 % 7 = 6</code>.</li>
+                <li><b>j = 14:</b> <code>14%2==0</code> و <code>14%7==0</code> <b>كلاهما صحيح!</b> يدخل هنا للشرط الأول ويطبع سطر جديد ثم القيمة <code>14</code> ثم سطر جديد، ويصادف تعليمة <code>break;</code> التي تنهي الحلقة فوراً.</li>
+            </ul>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">2 3 4 5 6 1 1 2 3 4 5 6 <br>14</div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 4: بنية switch الحركية وتداخل الحالات بدون break</div>
+        <pre>#include&lt;iostream&gt;
+#include&lt;math.h&gt;
+using namespace std;
+int main()
+{
+    int n=7 , i ;
+    for(i=3 ; i&lt;=12 ; i+=2)
+    {
+        switch(i)
+        {
+            case 5: n+=3;
+            case 9: n/=3; break;
+            case 7: --n;
+            case 11: n*=2; break;
+            default : n++;
+        }
+        cout&lt;&lt;"i="&lt;&lt;i&lt;&lt;endl;
+        cout&lt;&lt;"n="&lt;&lt;n&lt;&lt;"\n";
+    }
+}</pre>
+        
+        <div class="explanation">
+            <h4>تتبع الذاكرة والمراحل سطر بسطر:</h4>
+            <p>الحلقة تبدأ بـ <code>i = 3</code> وتزداد بمقدار 2 في كل دورة (<code>i += 2</code>)، القيم هي: 3، 5، 7، 9، 11.</p>
+            
+            <ul class="step-list">
+                <li><b>الدورة الأولى (i = 3):</b> يذهب إلى <code>default</code>. يتم تنفيذ <code>n++</code> تصبح قيمة <b>n = 8</b>.</li>
+                <li><b>الدورة الثانية (i = 5):</b> يطابق <code>case 5</code>. ينفذ <code>n += 3</code> (8+3=11). وبسبب <b>عدم وجود break</b>، يتدفق التنفيد لـ <code>case 9</code> وينفذ <code>n /= 3</code> (11/3 = 3). يصادف break فيخرج. <b>n = 3</b>.</li>
+                <li><b>الدورة الثالثة (i = 7):</b> يطابق <code>case 7</code>. ينفذ <code>--n</code> (تصبح 3-1=2). وبسبب <b>عدم وجود break</b>، يتدفق لـ <code>case 11</code> وينفذ <code>n *= 2</code> (2*2 = 4). يصادف break فيخرج. <b>n = 4</b>.</li>
+                <li><b>الدورة الرابعة (i = 9):</b> يطابق <code>case 9</code> مباشرة. ينفذ <code>n /= 3</code> (4/3 = 1). يصادف break فيخرج. <b>n = 1</b>.</li>
+                <li><b>الدورة الخامسة (i = 11):</b> يطابق <code>case 11</code> مباشرة. ينفذ <code>n *= 2</code> (1*2 = 2). يصادف break فيخرج. <b>n = 2</b>.</li>
+            </ul>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">i=3<br>n=8<br>i=5<br>n=3<br>i=7<br>n=4<br>i=9<br>n=1<br>i=11<br>n=2</div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 5: أولويات العمليات الحسابية المتداخل</div>
+        <pre>#include&lt;iostream&gt;
+#include&lt;math.h&gt;
+using namespace std;
+int main()
+{
+    int a=4 , b=3 , c=2;
+    cout&lt;&lt;a+b+(c%a+9*4/c+9)+c/a;
+}</pre>
+        
+        <div class="explanation">
+            <h4>تفصيل الحساب الرياضي سطر بسطر:</h4>
+            <p>المتغيرات بالذاكرة: <code>a = 4</code>, <code>b = 3</code>, <code>c = 2</code>.</p>
+            <p>العملية: <code>a + b + ( c % a + 9 * 4 / c + 9 ) + c / a</code></p>
+            
+            <p>الأقواس أولاً:</p>
+            <ol class="step-list">
+                <li><code>c % a</code> تعني <code>2 % 4 = 2</code></li>
+                <li><code>9 * 4 / c</code> تعني <code>36 / 2 = 18</code></li>
+                <li>داخل القوس الكلي: <code>2 + 18 + 9 = 29</code></li>
+            </ol>
+            
+            <p>التعويض الحسابي النهائي:</p>
+            <p><code>a + b + 29 + c / a</code></p>
+            <p>بما أن المتغيرات صحيحة فإن قيمة <code>c / a</code> أي <code>2 / 4 = 0</code> (قسمة صحيحة بدون فواصل).</p>
+            <p>المعاملة: <code>4 + 3 + 29 + 0 = 36</code></p>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">36</div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 6: حيلة العمليات المنطقية داخل الـ switch</div>
+        <pre>int n = 5, num = 1;
+while(num &lt; 4)
+{
+    switch(num){
+        case(1||2): cout &lt;&lt; 2*n &lt;&lt; endl;
+        case(3):    cout &lt;&lt; num-4 &lt;&lt; endl;
+                    break;
+        case(4):    cout &lt;&lt; "large";
+        default:    cout &lt;&lt; "error";
+    }
+    num++;
+}</pre>
+        
+        <div class="explanation">
+            <h4>فخ برمجي هام جداً (Logical OR inside Case):</h4>
+            <p>في لغة C++، التعبير <code>(1||2)</code> هو عملية منطقية يتم تقييمها أولاً. بما أن 1 هو true، فإن <code>1 || 2</code> تعطي <code>1</code> دائماً. وبالتالي، السطر يتحول تلقائياً إلى <code>case 1:</code> وليس حالتين منفصلتين!</p>
+            
+            <h5>تتبع الدورات:</h5>
+            <ul class="step-list">
+                <li><b>الدورة 1 (num = 1):</b> تطابق <code>case 1</code>. يطبع <code>2 * 5 = 10</code>. وبسبب عدم وجود break، يتدفق لـ <code>case 3</code> ويطبع <code>1 - 4 = -3</code>. ثم يخرج بالـ break.</li>
+                <li><b>الدورة 2 (num = 2):</b> لا توجد حالة 2 بالـ switch، فيذهب مباشرة إلى <code>default</code> ويطبع <code>error</code>.</li>
+                <li><b>الدورة 3 (num = 3):</b> يطابق <code>case 3</code>. يطبع <code>3 - 4 = -1</code> ثم يقابل break ويخرج.</li>
+            </ul>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">10<br>-3<br>error<br>-1</div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 7: المعامل الشرطي الثلاثي والزيادة اللاحقة والقبلية</div>
+        <pre>// المعطيات: x = 4, y = 3
+(x &lt; y) ? z = x-- : z = --y - x++</pre>
+        
+        <div class="explanation">
+            <h4>تتبع مفصل لحجرات الذاكرة:</h4>
+            <p>الشرط هو <code>(4 &lt; 3)</code> وهو <b>خطأ (False)</b>. لذلك يتم تنفيذ الجزء الثاني بعد النقطتين الرأسيتين: <code>z = --y - x++</code></p>
+            
+            <h5>العمليات بالتفصيل:</h5>
+            <ol class="step-list">
+                <li><code>--y</code> نقصان قبلي: تطرح 1 من y مباشرة في الذاكرة لتصبح <b>2</b>.</li>
+                <li><code>x++</code> زيادة لاحقة: نستخدم قيمة x الحالية وهي <b>4</b> في الحساب، ثم نزيدها بالذاكرة بعد انتهاء السطر لتصبح 5.</li>
+                <li>التعويض في المعادلة: <code>z = 2 - 4 = -2</code>.</li>
+            </ol>
+
+            <h5>حجرات الذاكرة النهائية:</h5>
+            <div class="memory-box"><div class="var-name">x</div><div class="var-val">5</div></div>
+            <div class="memory-box"><div class="var-name">y</div><div class="var-val">2</div></div>
+            <div class="memory-box"><div class="var-name">z</div><div class="var-val">-2</div></div>
+            
+            <p><b>القيمة النهائية للمتغير z هي:</b> <span class="badge badge-success">-2</span></p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 8: حلقة تفادي الأعداد بـ (continue)</div>
+        <pre>#include&lt;iostream&gt;
+using namespace std;
+int main(){
+    int num;
+    for (num=24; num&lt;=40; num++)
+        if(num%2) continue;
+        else if(num%4) continue;
+        else if(num%6) continue;
+        else cout&lt;&lt;num&lt;&lt;" ";
+    cout&lt;&lt;"\n";
+    return 0;
+}</pre>
+        
+        <div class="explanation">
+            <h4>تحليل منطق الشروط:</h4>
+            <p>الكلمة المفتاحية <code>continue</code> تتخطى الدورة الحالية وتنتقل للعدد التالي.</p>
+            <p>العدد لكي يصل إلى عبارة الطباعة الأخيرة <code>else</code>، يجب ألا يقبل القسمة على 2 كباقي (أي يكون زوجياً)، ويقبل القسمة على 4 وعلى 6 في نفس الوقت (بمعنى أن يكون من مضاعفات العدد 12).</p>
+            <p>الأعداد الوحيدة بين 24 و 40 التي تحقق هذا الشرط هي: <b>24</b> و <b>36</b>.</p>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">24 36 </div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 9: الزيادات والرسومات بالنجوم والمربعات (تفصيل ممل سطر بسطر)</div>
+        <pre>#include&lt;iostream&gt;
+using namespace std;
+int main(){
+    int i=3, j=1, n=8, m=5;
+    cout &lt;&lt; n*m/(i+j) &lt;&lt; "\n";
+    n = n + m++;
+    cout &lt;&lt; "n=" &lt;&lt; n &lt;&lt; "\n";
+    cout &lt;&lt; "m=" &lt;&lt; m &lt;&lt; "\n";
+    for(i=1; i&lt;=4; i++)
+    { 
+        for(j=1; j&lt;=4; j++)
+            cout &lt;&lt; (i&gt;=j ? "*" : "#");
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</pre>
+        
+        <div class="explanation">
+            <h4>الشرح المفصل الممل سطر بسطر وتتبع حجرات الذاكرة:</h4>
+            
+            <h5>الخطوة 1: حجز المتغيرات الابتدائية في الذاكرة</h5>
+            <p>السطر: <code>int i=3, j=1, n=8, m=5;</code> يحجز 4 حجرات ذاكرية كالتالي:</p>
+            <div class="memory-box"><div class="var-name">i</div><div class="var-val">3</div></div>
+            <div class="memory-box"><div class="var-name">j</div><div class="var-val">1</div></div>
+            <div class="memory-box"><div class="var-name">n</div><div class="var-val">8</div></div>
+            <div class="memory-box"><div class="var-name">m</div><div class="var-val">5</div></div>
+
+            <h5>الخطوة 2: طباعة العملية الحسابية الأولى</h5>
+            <p>السطر: <code>cout &lt;&lt; n*m/(i+j) &lt;&lt; "\n";</code></p>
+            <p>التعويض وحساب الأولويات سطر بسطر:</p>
+            <ul class="step-list">
+                <li>نحسب ما داخل الأقواس أولاً: <code>(i + j)</code> أي <code>(3 + 1) = 4</code>.</li>
+                <li>تصبح العملية: <code>n * m / 4</code>. وبما أن الضرب والقسمة لهما نفس الأولوية، نسير من اليسار إلى اليمين.</li>
+                <li>نحسب الضرب أولاً: <code>n * m</code> أي <code>8 * 5 = 40</code>.</li>
+                <li>نحسب القسمة الآن: <code>40 / 4 = 10</code>.</li>
+                <li><b>النتيجة المطبوعة على الشاشة:</b> <code style="color: green; font-weight: bold;">10</code></li>
+            </ul>
+
+            <h5>الخطوة 3: عملية الجمع مع الزيادة اللاحقة (Post-Increment)</h5>
+            <p>السطر: <code>n = n + m++;</code></p>
+            <p>هنا تكمن الخدعة! المعامل <code>++</code> جاء <b>بعد</b> المتغير <code>m</code> (زيادة لاحقة). هذا يعني:</p>
+            <ol class="step-list">
+                <li>المعالج يأخذ قيمة <code>m</code> <b>الحالية والقديمة</b> الموجودة في الذاكرة وهي (5) ويستخدمها في عملية الجمع.</li>
+                <li>تصبح المعادلة: <code>n = 8 + 5</code>، وبالتالي يتم تخزين القيمة <b>13</b> في حجرة المتغير <code>n</code>.</li>
+                <li><b>مباشرة بعد انتهاء هذا السطر</b>، تزداد قيمة <code>m</code> بمقدار 1 في الذاكرة لتصبح <b>6</b>.</li>
+            </ol>
+            <p>شكل حجرات الذاكرة الآن تغير ليصبح:</p>
+            <div class="memory-box"><div class="var-name">n</div><div class="var-val">13</div></div>
+            <div class="memory-box"><div class="var-name">m</div><div class="var-val">6</div></div>
+
+            <h5>الخطوة 4: طباعة قيم n و m الجديدة</h5>
+            <ul class="step-list">
+                <li>السطر <code>cout &lt;&lt; "n=" &lt;&lt; n &lt;&lt; "\n";</code> يطبع على الشاشة: <code style="color: green; font-weight: bold;">n=13</code></li>
+                <li>السطر <code>cout &lt;&lt; "m=" &lt;&lt; m &lt;&lt; "\n";</code> يطبع على الشاشة: <code style="color: green; font-weight: bold;">m=6</code></li>
+            </ul>
+
+            <h5>الخطوة 5: تتبع الحلقات المتداخلة (دورة بدورة، سطر بسطر)</h5>
+            <p>لدينا حلقة خارجية تتحكم بالأسطر <code>i</code> من 1 إلى 4، وحلقة داخلية تتحكم بالأعمدة <code>j</code> من 1 إلى 4. العبارة الشرطية الثلاثية هي: <code>(i &gt;= j ? "*" : "#")</code> وتعني: إذا كان رقم السطر أكبر أو يساوي رقم العمود اطبع نجمة <code>*</code>، وإلا اطبع مربع <code>#</code>.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم السطر (i)</th>
+                        <th>رقم العمود (j)</th>
+                        <th>الشرط (i &gt;= j)</th>
+                        <th>الرمز المطبوع</th>
+                        <th>الناتج الكلي للسطر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4" style="background:#f8fafc; font-weight:bold;">i = 1</td>
+                        <td>j = 1</td>
+                        <td>1 &gt;= 1 (صح True)</td>
+                        <td>*</td>
+                        <td rowspan="4" dir="ltr" style="font-family:monospace; font-weight:bold; color:#b91c1c; text-align:left;">*###</td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>1 &gt;= 2 (خطأ False)</td>
+                        <td>#</td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>1 &gt;= 3 (خطأ False)</td>
+                        <td>#</td>
+                    </tr>
+                    <tr>
+                        <td>j = 4</td>
+                        <td>1 &gt;= 4 (خطأ False)</td>
+                        <td>#</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4" style="background:#f8fafc; font-weight:bold;">i = 2</td>
+                        <td>j = 1</td>
+                        <td>2 &gt;= 1 (صح True)</td>
+                        <td>*</td>
+                        <td rowspan="4" dir="ltr" style="font-family:monospace; font-weight:bold; color:#b91c1c; text-align:left;">**##</td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>2 &gt;= 2 (صح True)</td>
+                        <td>*</td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>2 &gt;= 3 (خطأ False)</td>
+                        <td>#</td>
+                    </tr>
+                    <tr>
+                        <td>j = 4</td>
+                        <td>2 &gt;= 4 (خطأ False)</td>
+                        <td>#</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4" style="background:#f8fafc; font-weight:bold;">i = 3</td>
+                        <td>j = 1</td>
+                        <td>3 &gt;= 1 (صح True)</td>
+                        <td>*</td>
+                        <td rowspan="4" dir="ltr" style="font-family:monospace; font-weight:bold; color:#b91c1c; text-align:left;">***#</td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>3 &gt;= 2 (صح True)</td>
+                        <td>*</td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>3 &gt;= 3 (صح True)</td>
+                        <td>*</td>
+                    </tr>
+                    <tr>
+                        <td>j = 4</td>
+                        <td>3 &gt;= 4 (خطأ False)</td>
+                        <td>#</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4" style="background:#f8fafc; font-weight:bold;">i = 4</td>
+                        <td>j = 1</td>
+                        <td>4 &gt;= 1 (صح True)</td>
+                        <td>*</td>
+                        <td rowspan="4" dir="ltr" style="font-family:monospace; font-weight:bold; color:#b91c1c; text-align:left;">****</td>
+                    </tr>
+                    <tr>
+                        <td>j = 2</td>
+                        <td>4 &gt;= 2 (صح True)</td>
+                        <td>*</td>
+                    </tr>
+                    <tr>
+                        <td>j = 3</td>
+                        <td>4 &gt;= 3 (صح True)</td>
+                        <td>*</td>
+                    </tr>
+                    <tr>
+                        <td>j = 4</td>
+                        <td>4 &gt;= 4 (صح True)</td>
+                        <td>*</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5>الشكل النهائي للمخرجات على شاشة الكونسول لهذا السؤال:</h5>
+            <div class="output-box">10<br>n=13<br>m=6<br>*###<br>**##<br>***#<br>****</div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 10: حلقة while والتحقق البعدي مع الزيادة اللاحقة</div>
+        <pre>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int i = 3;
+    while(i++ &lt; 6)
+        cout &lt;&lt; i &lt;&lt; " ";
+    return 0;
+}</pre>
+        
+        <div class="explanation">
+            <h4>الشرح والتتبع الذاكري بالتفصيل:</h4>
+            <p>يحتوي هذا السؤال على فخ برمجي دقيق يتعلق بمعامل الزيادة اللاحقة <code>i++</code> داخل شرط حلقة <code>while</code>. الزيادة اللاحقة تعني أن المقارنة تتم أولاً بالقيمة الحالية، وتحدث الزيادة فوراً بعد تقييم الشرط وقبل الدخول لجسم الحلقة.</p>
+            
+            <h5>تتبع الدورات خطوة بخطوة:</h5>
+            <ul class="step-list">
+                <li><b>الدورة الأولى:</b> القيمة الحالية لـ <code>i</code> هي 3. يتم فحص الشرط: <code>3 &lt; 6</code> (صحيح True). مباشرةً بعد الفحص، تزداد <code>i</code> في الذاكرة لتصبح <b>4</b>. يدخل الحلقة ويطبع قيمة <code>i</code> الحالية وهي <b>4</b> متبوعة بمسافة.</li>
+                <li><b>الدورة الثانية:</b> القيمة الحالية لـ <code>i</code> هي 4. يتم فحص الشرط: <code>4 &lt; 6</code> (صحيح True). مباشرةً بعد الفحص، تزداد <code>i</code> في הذاكرة لتصبح <b>5</b>. يدخل الحلقة ويطبع قيمة <code>i</code> الحالية وهي <b>5</b> متبوعة بمسافة.</li>
+                <li><b>الدورة الثالثة:</b> القيمة الحالية لـ <code>i</code> هي 5. يتم فحص الشرط: <code>5 &lt; 6</code> (صحيح True). مباشرةً بعد الفحص، تزداد <code>i</code> في الذاكرة لتصبح <b>6</b>. يدخل الحلقة ويطبع قيمة <code>i</code> الحالية وهي <b>6</b> متبوعة بمسافة.</li>
+                <li><b>الدورة الرابعة:</b> القيمة الحالية لـ <code>i</code> هي 6. يتم فحص الشرط: <code>6 &lt; 6</code> (خاطئ False). تنتهي الحلقة مباشرة. <i>(ملحوظة: حتى لو كان الشرط خاطئاً، فإن الزيادة اللاحقة تتم لتصبح قيمة i النهائية في الذاكرة هي 7)</i>.</li>
+            </ul>
+
+            <h5>حجرات الذاكرة النهائية:</h5>
+            <div class="memory-box"><div class="var-name">i</div><div class="var-val">7</div></div>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">4 5 6 </div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 11: تدفق مخرجات cout والزيادة المسبقة وباقي القسمة</div>
+        <pre>// إذا كانت قيمة c = 5 فإن التعليمة التالية هو:
+cout &lt;&lt; --c &lt;&lt; c &lt;&lt; c % 5;</pre>
+        <p><b>الخيارات المتاحة في الصورة:</b><br>
+        A. 444<br>
+        B. 545<br>
+        C. 455<br>
+        D. 445<br>
+        E. ولا واحدة من الخيارات السابق صحيح</p>
+        
+        <div class="explanation">
+            <h4>الشرح والتتبع الذاكري وعمليات التحويل:</h4>
+            <p>في معيار لغة C++ الحديث (C++17 فما فوق)، يتم تقييم تعبيرات المخرجات المرسلة إلى <code>cout</code> من اليسار إلى اليمين بالتتابع بشكل صارم ومحدد.</p>
+            
+            <h5>مراحل التقييم والطباعة خطوة بخطوة:</h5>
+            <ol class="step-list">
+                <li><b>القسم الأول <code>--c</code>:</b> عملية نقصان مسبق (Pre-decrement). يتم طرح 1 من قيمة <code>c</code> مباشرة في الذاكرة، لتتحول قيمتها من 5 إلى <b>4</b>، ثم يتم طباعة القيمة الجديدة وهي <b>4</b>.</li>
+                <li><b>القسم الثاني <code>c</code>:</b> يتم قراءة قيمة <code>c</code> الحالية من الذاكرة والتي أصبحت <b>4</b>، ثم يتم طباعتها مباشرة <b>4</b>.</li>
+                <li><b>القسم الثالث <code>c % 5</code>:</b> يتم حساب باقي قسمة قيمة <code>c</code> الحالية (4) على 5. رياضياً: <code>4 % 5 = 4</code>، ويتم طباعة الناتج وهو <b>4</b>.</li>
+            </ol>
+
+            <h5>حجرات الذاكرة بعد التنفيذ:</h5>
+            <div class="memory-box"><div class="var-name">c</div><div class="var-val">4</div></div>
+
+            <p>بدمج المخرجات الثلاثة معاً بالتتابع على الشاشة ينتج: <code>4</code> ثم <code>4</code> ثم <code>4</code> لتظهر كـ <b>444</b>.</p>
+            <p><b>الجواب الصحيح هو:</b> <span class="badge badge-success">A. 444</span></p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-title">السؤال 12: قيم الرموز بترميز ASCII والتحويل القسري للأنماط</div>
+        <pre>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int i = '0' + '1';
+    cout &lt;&lt; "i is " &lt;&lt; (char)i &lt;&lt; endl;
+    int j = 2 + 'A';
+    cout &lt;&lt; "j is " &lt;&lt; j &lt;&lt; endl;
+    cout &lt;&lt; j &lt;&lt; " is the ASCII code for character " &lt;&lt; (char)(j) &lt;&lt; endl;
+    return 0;
+}</pre>
+        
+        <div class="explanation">
+            <h4>الشرح والتتبع التفصيلي لقيم الـ ASCII:</h4>
+            <p>تتعامل لغة C++ مع الحروف (Characters) كقيم عددية صحيحة بناءً على جدول ترميز ASCII الدولي.</p>
+            <p><b>القيم الأساسية الهامة من جدول ASCII المستخدمة هنا:</b><br>
+            * الرمز <code>'0'</code> قيمته العددية تساوي <b>48</b>.<br>
+            * الرمز <code>'1'</code> قيمته العددية تساوي <b>49</b>.<br>
+            * الرمز <code>'A'</code> قيمته العددية تساوي <b>65</b>.</p>
+            
+            <h5>تتبع الأسطر البرمجية بدقة:</h5>
+            <ul class="step-list">
+                <li><b>السطر: <code>int i = '0' + '1';</code></b> يتم جمع القيم العددية للرمزين: <code>48 + 49 = 97</code>. إذن يتم تخزين القيمة <b>97</b> في المتغير الصحيح <code>i</code>.</li>
+                <li><b>السطر: <code>cout &lt;&lt; "i is " &lt;&lt; (char)i &lt;&lt; endl;</code></b> نقوم بعمل تحويل قسري (Type Casting) للمتغير <code>i</code> من int إلى char. القيمة 97 في جدول ASCII تقابل الحرف الصغير <code>'a'</code>. وبالتالي يطبع: <code style="color:blue;">i is a</code>.</li>
+                <li><b>السطر: <code>int j = 2 + 'A';</code></b> يتم جمع القيمة 2 مع القيمة العددية للحرف 'A' وهي 65: <code>2 + 65 = 67</code>. إذن يتم تخزين القيمة <b>67</b> في المتغير الصحيح <code>j</code>.</li>
+                <li><b>السطر: <code>cout &lt;&lt; "j is " &lt;&lt; j &lt;&lt; endl;</code></b> يطبع قيمة المتغير j كعدد صحيح مباشرة، فينتج: <code style="color:blue;">j is 67</code>.</li>
+                <li><b>السطر الأخير للطباعة:</b> يطبع العدد الصحيح <code>j</code> (67)، ثم النص، ثم يحول 67 إلى حرف <code>(char)(j)</code> وحسب جدول ASCII القيمة 67 تقابل الحرف الكبير <code>'C'</code>. فينتج: <code style="color:blue;">67 is the ASCII code for character C</code>.</li>
+            </ul>
+
+            <h5>حجرات الذاكرة المتكونة:</h5>
+            <div class="memory-box"><div class="var-name">i (int)</div><div class="var-val">97</div></div>
+            <div class="memory-box"><div class="var-name">j (int)</div><div class="var-val">67</div></div>
+
+            <h5>الخرجات النهائية على الشاشة (Output):</h5>
+            <div class="output-box">i is a<br>j is 67<br>67 is the ASCII code for character C</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 جميع الحقوق محفوظة | تم الإعداد والتطوير بواسطة <span class="designer">يوسف سلخو</span></p>
+    </footer>
+
+</div>
+
+</body>
+</html>

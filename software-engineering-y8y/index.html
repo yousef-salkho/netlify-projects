@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمن الذكاء الاصطناعي وأمن الأكواد المولدة | AI Security & Code Safety</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & THEMING SYSTEM
+           ========================================================================== */
+        :root {
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC05;
+            --google-green: #34A853;
+            
+            --bg-main: #0B1020;
+            --bg-secondary: #0F172A;
+            --bg-card: rgba(15, 23, 42, 0.65);
+            --bg-card-hover: rgba(30, 41, 59, 0.8);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-color-hover: rgba(66, 133, 244, 0.4);
+            
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            
+            --glass-bg: rgba(11, 16, 32, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 50px rgba(66, 133, 244, 0.15);
+            --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            
+            --accent-glow: radial-gradient(circle, rgba(66, 133, 244, 0.15) 0%, rgba(0,0,0,0) 70%);
+            --grid-line: rgba(255, 255, 255, 0.03);
+            
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-card-hover: rgba(241, 245, 249, 0.9);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-color-hover: rgba(66, 133, 244, 0.5);
+            
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --shadow-glow: 0 0 50px rgba(66, 133, 244, 0.1);
+            --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+            
+            --accent-glow: radial-gradient(circle, rgba(66, 133, 244, 0.08) 0%, rgba(255,255,255,0) 70%);
+            --grid-line: rgba(0, 0, 0, 0.03);
+        }
+
+        /* ==========================================================================
+           2. BASE RESET & GLOBAL STYLES
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            position: relative;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .en-sub {
+            font-family: 'Plus Jakarta Sans', monospace;
+            direction: ltr;
+            text-align: left;
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.78em;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color-hover); border-radius: var(--radius-full); }
+        ::selection { background: var(--google-blue); color: #ffffff; }
+
+        #cursor-glow {
+            position: fixed; top: 0; left: 0;
+            width: 600px; height: 600px;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .bg-grid {
+            position: fixed; inset: 0;
+            background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0; pointer-events: none;
+        }
+
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        section { padding: 6rem 0; position: relative; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4285F4 0%, #34A853 33%, #FBBC05 66%, #EA4335 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 4rem auto; }
+        .section-badge {
+            display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
+            background: rgba(66, 133, 244, 0.08); border: 1px solid rgba(66, 133, 244, 0.2);
+            border-radius: var(--radius-full); color: var(--google-blue); font-size: 0.85rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.25rem;
+        }
+
+        .section-title { font-size: 2.5rem; font-weight: 800; line-height: 1.3; margin-bottom: 1rem; }
+        .section-subtitle { font-size: 1.1rem; color: var(--text-secondary); }
+
+        .glass-card {
+            background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem;
+            box-shadow: var(--shadow-card); transition: all var(--transition-smooth); position: relative;
+        }
+        .glass-card:hover { border-color: var(--border-color-hover); transform: translateY(-5px); box-shadow: var(--shadow-glow); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 0.9rem 2rem; border-radius: var(--radius-full); font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all var(--transition-fast); text-decoration: none; border: none;
+        }
+        .btn-primary { background: var(--google-blue); color: #ffffff; box-shadow: 0 4px 20px rgba(66, 133, 244, 0.35); }
+        .btn-primary:hover { background: #3367D6; transform: translateY(-2px); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { border-color: var(--google-blue); }
+
+        #reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--google-blue), var(--google-green), var(--google-yellow), var(--google-red)); width: 0%; z-index: 1000; }
+
+        .navbar {
+            position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 4rem); max-width: 1280px; padding: 0.85rem 1.5rem;
+            background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
+            border-radius: var(--radius-full); display: flex; align-items: center; justify-content: space-between; z-index: 999;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 800; color: var(--text-primary); text-decoration: none; }
+        .nav-logo-dots { display: flex; gap: 4px; }
+        .nav-logo-dots span { width: 8px; height: 8px; border-radius: 50%; }
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+        .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color var(--transition-fast); }
+        .nav-link:hover { color: var(--text-primary); }
+
+        .nav-actions { display: flex; gap: 8px; align-items: center; }
+        .theme-toggle-btn, .print-btn-nav {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color);
+            color: var(--text-primary); height: 40px; border-radius: var(--radius-full);
+            display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition-fast);
+            padding: 0 14px; font-size: 13px; font-weight: 600; font-family: 'Cairo', sans-serif;
+        }
+        .theme-toggle-btn { width: 40px; padding: 0; border-radius: 50%; }
+        .theme-toggle-btn:hover, .print-btn-nav:hover { border-color: var(--google-blue); }
+
+        .hero-section { min-height: 100vh; padding-top: 11rem; padding-bottom: 5rem; display: flex; align-items: center; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+        .hero-h1 { font-size: 3.2rem; font-weight: 900; line-height: 1.25; margin-bottom: 1.25rem; }
+        .hero-subtitle { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 2rem; }
+
+        .scan-widget-card { width: 100%; padding: 1.5rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+        .scan-bar-mock { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-full); padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+        .typing-text { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-primary); direction: ltr; }
+        .scan-item { padding: 0.85rem; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 0.75rem; }
+        .scan-tag { font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; direction: ltr; text-align: left; }
+        .scan-title { font-size: 0.95rem; font-weight: 700; color: var(--google-blue); margin-top: 2px; }
+        .scan-snippet { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+        
+        .card-icon-box {
+            width: 52px; height: 52px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
+            font-size: 1.35rem; margin-bottom: 1.25rem; background: rgba(66, 133, 244, 0.1); color: var(--google-blue); border: 1px solid rgba(66, 133, 244, 0.2);
+        }
+        .card-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .card-text { color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* Use Case Diagram Container Styled Cleanly */
+        .usecase-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(16px);
+        }
+
+        /* Code Window */
+        .code-window { background: #090D16; border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+        .code-window-header { background: rgba(255, 255, 255, 0.03); padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+        .window-dots { display: flex; gap: 6px; }
+        .window-dots span { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background: #FF5F56; } .dot-yellow { background: #FFBD2E; } .dot-green { background: #27C93F; }
+        .code-body { padding: 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.7; color: #E2E8F0; direction: ltr; text-align: left; overflow-x: auto; }
+        .token-tag { color: #818CF8; } .token-attr { color: #F472B6; } .token-string { color: #34D399; } .token-keyword { color: #F43F5E; font-weight: 600; } .token-comment { color: #64748B; font-style: italic; }
+
+        .copy-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; padding: 4px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: var(--transition-fast); }
+        .copy-btn:hover { background: var(--google-blue); border-color: var(--google-blue); }
+
+        .ssdlc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+        .ssdlc-card {
+            background: var(--bg-card); border: 1px solid var(--border-color); border-top: 4px solid var(--google-blue);
+            border-radius: var(--radius-md); padding: 1.5rem 1rem; text-align: center; backdrop-filter: blur(16px); transition: var(--transition-smooth);
+        }
+        .ssdlc-card:nth-child(2) { border-top-color: var(--google-yellow); }
+        .ssdlc-card:nth-child(3) { border-top-color: var(--google-green); }
+        .ssdlc-card:nth-child(4) { border-top-color: var(--google-red); }
+        .ssdlc-card:nth-child(5) { border-top-color: #A855F7; }
+        .ssdlc-card:hover { transform: translateY(-4px); border-color: var(--google-blue); }
+
+        .comparison-wrapper { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-color); background: var(--bg-card); }
+        .comparison-table { width: 100%; border-collapse: collapse; text-align: right; }
+        .comparison-table th, .comparison-table td { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); }
+        .comparison-table th { background: rgba(255, 255, 255, 0.03); font-weight: 700; }
+        .badge-fail { color: var(--google-red); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .badge-pass { color: var(--google-green); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+
+        footer { padding: 4rem 0 2rem 0; border-top: 1px solid var(--border-color); background: var(--bg-secondary); }
+        .footer-bottom { padding-top: 2rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.88rem; }
+
+        #back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; border-radius: 50%;
+            background: var(--google-blue); color: #ffffff; border: none; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; opacity: 0; transition: all var(--transition-fast); z-index: 999;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+        }
+        #back-to-top.visible { opacity: 1; }
+
+        /* Print Specific Elements (Hidden on screen) */
+        .po { display: none; }
+
+        @media (max-width: 1024px) {
+            .hero-grid, .grid-3, .grid-2, .ssdlc-grid { grid-template-columns: 1fr; }
+            .navbar { width: 92%; }
+            .nav-links { display: none; }
+        }
+
+        /* ==========================================================================
+           3. PRINT & PDF STYLING (@media print)
+           ========================================================================== */
+        @media print {
+            @page { size: A4; margin: 18mm 16mm; }
+            html:root {
+                --bg-main: #FFFFFF; --bg-secondary: #FFFFFF; --bg-card: #FFFFFF;
+                --border-color: #CBD5E1; --text-primary: #0F172A; --text-secondary: #334155;
+                --text-muted: #64748B; color-scheme: light;
+            }
+            .navbar, #cursor-glow, .bg-grid, #reading-progress, .hero-section, .scan-widget-card, footer, .btn, #back-to-top, .copy-btn {
+                display: none !important;
+            }
+            body { background: #FFFFFF; font-size: 11.5pt; line-height: 1.85; padding: 0; color: #0F172A; }
+            section { padding: 0; margin: 0 0 20px 0; break-inside: avoid; }
+            .po { display: block !important; }
+
+            /* Academic Cover Page for Print */
+            .cover {
+                min-height: 245mm; display: flex !important; flex-direction: column;
+                justify-content: center; align-items: center; text-align: center;
+                border: 3px double #3B82F6; padding: 30px; page-break-after: always;
+            }
+            .cover h1 { font-size: 26pt; font-weight: 900; color: #1E3A8A; margin-bottom: 15px; }
+            .cover table { width: 85%; margin: 35px auto 0; border-collapse: collapse; }
+            .cover td { border: 1px solid #94A3B8; font-size: 12pt; padding: 10px; color: #0F172A; }
+
+            /* Table of Contents */
+            .toc { page-break-after: always; padding-top: 25px; }
+            .toc h2 { font-size: 20pt; color: #1E3A8A; border-bottom: 2px solid #3B82F6; padding-bottom: 8px; margin-bottom: 20px; }
+            .toc ol { padding-right: 20px; }
+            .toc li { margin: 12px 0; font-size: 13pt; color: #1E3A8A; font-weight: 600; }
+
+            .glass-card, .code-window, .usecase-container {
+                box-shadow: none !important; backdrop-filter: none !important;
+                background: #FFFFFF !important; border: 1px solid #CBD5E1 !important; break-inside: avoid;
+            }
+            h2 { font-size: 18pt; color: #1E3A8A; border-bottom: 2px solid #3B82F6; padding-bottom: 6px; break-after: avoid; }
+            .gradient-text { background: none; -webkit-text-fill-color: #1E3A8A; color: #1E3A8A; }
+            .code-window { background: #F8FAFC !important; }
+            .code-body { color: #0F172A !important; }
+            *{-webkit-print-color-adjust: exact; print-color-adjust: exact;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress"></div>
+
+    <!-- Mouse Ambient Glow Engine -->
+    <div id="cursor-glow"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Glass Sticky Navigation -->
+    <nav class="navbar">
+        <a href="#hero" class="nav-logo">
+            <div class="nav-logo-dots">
+                <span style="background: var(--google-blue);"></span>
+                <span style="background: var(--google-red);"></span>
+                <span style="background: var(--google-yellow);"></span>
+                <span style="background: var(--google-green);"></span>
+            </div>
+            <span>AI Security Masterclass</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#intro" class="nav-link">المقدمة</a></li>
+            <li><a href="#threats" class="nav-link">المخاطر الأمنية</a></li>
+            <li><a href="#architecture" class="nav-link">مخطط الاستخدام</a></li>
+            <li><a href="#code" class="nav-link">الأمثلة البرمجية</a></li>
+            <li><a href="#solutions" class="nav-link">الحلول</a></li>
+            <li><a href="#ssdlc" class="nav-link">دورة SSDLC</a></li>
+            <li><a href="#credits" class="nav-link">المراجع</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="print-btn-nav" id="print-btn" title="طباعة البحث PDF"><i class="fa-solid fa-print"></i> طباعة PDF</button>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main>
+
+        <!-- PRINT / PDF COVER PAGE (Visible only when printing) -->
+        <div class="cover po">
+            <span class="section-badge">حلقة بحث أكاديمية متقدمة  هندسة البرمجيات </span>
+            <h1>أمن الذكاء الاصطناعي وأمن الأكواد المولدة</h1>
+            <span class="en-sub" style="text-align: center; font-size: 14pt; margin-bottom: 20px;">AI Security & Code Safety Architecture</span>
+            <p style="font-size: 13pt; color: #475569; margin-bottom: 30px;">تحليل المخاطر الأمنية، هندسة الحماية، ونماذج حالات الاستخدام المتقدمة</p>
+            <table>
+              <tr><td>إعداد الطالب الباحث</td><td><strong>يوسف سلخو</strong></td></tr>
+              <tr><td>المادة الأكاديمية</td><td>هندسة البرمجيات </td></tr>
+              <tr><td>إشراف الأستاذ الدكتور</td><td><strong>الدكتور علي حمزة</strong></td></tr>
+              <tr><td>العام الدراسي</td><td>2026 – 2027</td></tr>
+            </table>
+        </div>
+
+        <!-- PRINT / PDF TABLE OF CONTENTS (Visible only when printing) -->
+        <div class="toc po">
+          <h2>فهرس المحتويات الأكاديمي</h2>
+          <ol>
+            <li>المقدمة وأهمية الموضوع</li>
+            <li>المخاطر الأمنية وثغرات الأكواد المولدة</li>
+            <li>مخطط حالات الاستخدام المعماري (Use Case Diagram)</li>
+            <li>أمثلة برمجية مقارنة (كود ضعيف وآمن)</li>
+            <li>الحلول وأفضل الممارسات الأمنية</li>
+            <li>التكامل ضمن دورة التطوير الآمن SSDLC</li>
+            <li>الخلاصة والمراجع العلمية المعتمدة</li>
+          </ol>
+        </div>
+
+        <!-- ================= HERO SECTION ================= -->
+        <section class="hero-section" id="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="section-badge">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>بحث أكاديمي متقدم </span>
+                        </div>
+                        <h1 class="hero-h1">
+                            <span class="gradient-text">أمن الذكاء الاصطناعي</span><br>
+                            وأمن الأكواد المولدة
+                            <span class="en-sub">AI Security & AI-Generated Code Safety Architecture</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            تحليل شامل لمخاطر أنظمة النماذج اللغوية الكبيرة (LLMs) والتوليد الآلي للأكواد البرمجية، مع هندسة الضوابط الأمنية ومسارات الفحص الآلي المتقدمة.
+                        </p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="#intro" class="btn btn-primary">
+                                استعراض البحث <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                            <button class="btn btn-secondary" id="hero-print-btn">
+                                <i class="fa-solid fa-print"></i> طباعة البحث PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Scan / Code Simulation Visual -->
+                    <div class="hero-visual">
+                        <div class="scan-widget-card">
+                            <div class="scan-bar-mock">
+                                <i class="fa-solid fa-magnifying-glass-shield" style="color: var(--google-blue);"></i>
+                                <span class="typing-text" id="typing-element">ai_security_pipeline.scan_vulnerabilities()</span>
+                            </div>
+                            <div class="scan-results-mock">
+                                <div class="scan-item" style="border-color: rgba(234, 67, 53, 0.4); background: rgba(234, 67, 53, 0.05);">
+                                    <div class="scan-tag">⚠ OWASP LLM01 / CWE-89</div>
+                                    <div class="scan-title" style="color: var(--google-red);">Prompt Injection & SQL Vulnerability Detected</div>
+                                    <div class="scan-snippet">Unsanitized AI-generated code allows direct database manipulation.</div>
+                                </div>
+                                <div class="scan-item" style="border-color: rgba(52, 168, 83, 0.4); background: rgba(52, 168, 83, 0.05);">
+                                    <div class="scan-tag">✔ Secure Pipeline Applied</div>
+                                    <div class="scan-title" style="color: var(--google-green);">Parameterized Query & Strict Sanitization</div>
+                                    <div class="scan-snippet">Input verified successfully. Code is safe for production deployment.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 1: INTRODUCTION ================= -->
+        <section id="intro">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fa-solid fa-compass"></i> المقدمة والأهمية</div>
+                    <h2 class="section-title">لماذا يُعد <span class="gradient-text">أمن الذكاء الاصطناعي</span> أولوية قصوى؟</h2>
+                    <p class="section-subtitle">
+                        مع الطفرة الهائلة في استخدام مساعدي البرمجة الذكية مثل GitHub Copilot و ChatGPT، أصبح توليد الأكواد البرمجية بالذكاء الاصطناعي جزءاً لا يتجزأ من هندسة البرمجيات المعاصرة. غير أن هذا التسارع يفرز تحديات أمنية حرجة تستوجب وعياً هندسياً صارماً.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <div class="card-icon-box"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="card-title">تسريع الإنتاجية</h3>
+                        <span class="en-sub">Productivity Boost</span>
+                        <p class="card-text">توليد هياكل برمجية معقدة وأنماط خوارزمية في أجزاء من الثانية لرفع الكفاءة التشغيلية لفرق التطوير.</p>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-icon-box" style="color: var(--google-yellow); background: rgba(251, 188, 5, 0.1); border-color: rgba(251, 188, 5, 0.2);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h3 class="card-title">ثغرات موروثة خفية</h3>
+                        <span class="en-sub">Inherited Flaws</span>
+                        <p class="card-text">انتقال الأنماط البرمجية الضعيفة وغير الآمنة من بيانات التدريب العامة إلى بيئات الإنتاج الفعلية للمؤسسات[cite: 1].</p>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-icon-box" style="color: var(--google-green); background: rgba(52, 168, 83, 0.1); border-color: rgba(52, 168, 83, 0.2);"><i class="fa-solid fa-user-shield"></i></div>
+                        <h3 class="card-title">المسؤولية الهندسية</h3>
+                        <span class="en-sub">Accountability</span>
+                        <p class="card-text">الذكاء الاصطناعي يقترح الحلول، بينما يتحمل المهندس البشري وحده مسؤولية التأمين والتدقيق النهائي.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: THREATS & VULNERABILITIES ================= -->
+        <section id="threats" style="background: rgba(255, 255, 255, 0.01);">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fa-solid fa-shield-virus"></i> المخاطر الأمنية</div>
+                    <h2 class="section-title">التحديات والتهديدات <span class="gradient-text">الرئيسية للأكواد المولدة</span></h2>
+                    <p class="section-subtitle">تؤكد الأبحاث الأمنية الحديثة أن نسبة معتبرة من الأكواد المقترحة آلياً تحتوي على ثغرات حرجة[cite: 1].</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <div class="card-icon-box" style="color: var(--google-red); background: rgba(234, 67, 53, 0.1); border-color: rgba(234, 67, 53, 0.2);"><i class="fa-solid fa-syringe"></i></div>
+                        <h3 class="card-title">حقن الأوامر والبيانات</h3>
+                        <span class="en-sub">Prompt & SQL Injection</span>
+                        <p class="card-text">استغلال المدخلات الخبيثة لتوجيه النموذج نحو سلوكيات تخريبية أو تنفيذ استعلامات غير مصرح بها.</p>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-icon-box" style="color: var(--google-yellow); background: rgba(251, 188, 5, 0.1); border-color: rgba(251, 188, 5, 0.2);"><i class="fa-solid fa-ghost"></i></div>
+                        <h3 class="card-title">الهلوسة والحزم الوهمية</h3>
+                        <span class="en-sub">Package Hallucination</span>
+                        <p class="card-text">اقتراح مكتبات برمجية وهمية غير موجودة يستغلها المهاجمون عبر زرع حزم ضارة تحمل نفس الأسماء.</p>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-icon-box" style="color: #A855F7; background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.2);"><i class="fa-solid fa-key"></i></div>
+                        <h3 class="card-title">تسريب الأسرار والاعتماديات</h3>
+                        <span class="en-sub">Secrets & API Leakage</span>
+                        <p class="card-text">تضمين مفاتيح ربط حساسة (API Keys) أو بيانات مصادقة سرية بطريق الخطأ ضمن المقترحات البرمجية[cite: 1].</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: ARCHITECTURE & USE CASE DIAGRAM ================= -->
+        <section id="architecture">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fa-solid id-card"></i> الهندسة المعمارية</div>
+                    <h2 class="section-title">مخطط حالات الاستخدام <span class="gradient-text">(Use Case Diagram)</span></h2>
+                    <p class="section-subtitle">
+                        مخطط معماري هندسي منظم ومصمم بعناية فائقة لتوضيح تفاعل الأطراف المختلفة (المطور ومسؤول الأمان) مع أنظمة توليد وفحص الكود الآلي دون أي تعقيد أو تداخل بصري[cite: 1].
+                    </p>
+                </div>
+
+                <!-- Clean, Spacious, and Luxurious Use Case SVG Diagram -->
+                <div class="usecase-container">
+                    <div style="overflow-x: auto;">
+                        <svg viewBox="0 0 950 480" width="100%" height="auto" style="min-width: 800px; font-family: 'Cairo', sans-serif;" role="img" aria-label="Use Case Diagram">
+                            <defs>
+                                <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#4285F4"/>
+                                </marker>
+                                <marker id="dasharrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="#FBBC05"/>
+                                </marker>
+                            </defs>
+
+                            <!-- System Boundary Box -->
+                            <rect x="230" y="30" width="490" height="420" rx="20" fill="rgba(66, 133, 244, 0.02)" stroke="#4285F4" stroke-width="2" stroke-dasharray="6 6"/>
+                            <text x="475" y="60" text-anchor="middle" fill="#4285F4" font-weight="900" font-size="15">نظام أمن الأكواد والذكاء الاصطناعي (AI Security System Boundary)</text>
+
+                            <!-- Actor 1: Developer (Left) -->
+                            <g transform="translate(110, 200)">
+                                <circle cx="0" cy="-20" r="18" fill="var(--bg-card)" stroke="#34A853" stroke-width="2.5"/>
+                                <path d="M0,-2 L0,18 M-14,6 L14,6 M-12,38 L0,18 L12,38" fill="none" stroke="#34A853" stroke-width="2.5"/>
+                                <text x="0" y="58" text-anchor="middle" fill="var(--text-primary)" font-weight="800" font-size="14">المطور</text>
+                                <text x="0" y="74" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="monospace">Developer</text>
+                            </g>
+
+                            <!-- Actor 2: Security Officer (Right) -->
+                            <g transform="translate(840, 200)">
+                                <circle cx="0" cy="-20" r="18" fill="var(--bg-card)" stroke="#EA4335" stroke-width="2.5"/>
+                                <path d="M0,-2 L0,18 M-14,6 L14,6 M-12,38 L0,18 L12,38" fill="none" stroke="#EA4335" stroke-width="2.5"/>
+                                <text x="0" y="58" text-anchor="middle" fill="var(--text-primary)" font-weight="800" font-size="14">مسؤول الأمان</text>
+                                <text x="0" y="74" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="monospace">Security Officer</text>
+                            </g>
+
+                            <!-- Use Cases Ovals -->
+                            <!-- UC1 -->
+                            <g transform="translate(475, 110)">
+                                <ellipse cx="0" cy="0" rx="155" ry="28" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="2"/>
+                                <text x="0" y="5" text-anchor="middle" fill="var(--text-primary)" font-weight="700" font-size="13">توليد الكود والحلول (AI Generation)</text>
+                            </g>
+
+                            <!-- UC2 -->
+                            <g transform="translate(475, 190)">
+                                <ellipse cx="0" cy="0" rx="155" ry="28" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="2"/>
+                                <text x="0" y="5" text-anchor="middle" fill="var(--text-primary)" font-weight="700" font-size="13">الفحص الآلي للثغرات (SAST / SCA)</text>
+                            </g>
+
+                            <!-- UC3 -->
+                            <g transform="translate(475, 270)">
+                                <ellipse cx="0" cy="0" rx="155" ry="28" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="2"/>
+                                <text x="0" y="5" text-anchor="middle" fill="var(--text-primary)" font-weight="700" font-size="13">المراجعة والتدقيق البشري (Review)</text>
+                            </g>
+
+                            <!-- UC4 -->
+                            <g transform="translate(475, 350)">
+                                <ellipse cx="0" cy="0" rx="155" ry="28" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="2"/>
+                                <text x="0" y="5" text-anchor="middle" fill="var(--text-primary)" font-weight="700" font-size="13">إدارة السياسات والحوكمة (Governance)</text>
+                            </g>
+
+                            <!-- Connections & Associations -->
+                            <path d="M132,185 L320,115" fill="none" stroke="#4285F4" stroke-width="2" marker-end="url(#arrow)"/>
+                            <path d="M132,210 L320,265" fill="none" stroke="#4285F4" stroke-width="2" marker-end="url(#arrow)"/>
+
+                            <path d="M818,185 L630,200" fill="none" stroke="#EA4335" stroke-width="2" marker-end="url(#arrow)"/>
+                            <path d="M818,210 L630,335" fill="none" stroke="#EA4335" stroke-width="2" marker-end="url(#arrow)"/>
+
+                            <!-- Include Relationships -->
+                            <path d="M475,138 L475,160" fill="none" stroke="#FBBC05" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#dasharrow)"/>
+                            <text x="460" y="153" fill="#FBBC05" font-size="11" font-weight="800">&laquo;include&raquo;</text>
+
+                            <path d="M475,218 L475,240" fill="none" stroke="#FBBC05" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#dasharrow)"/>
+                            <text x="460" y="233" fill="#FBBC05" font-size="11" font-weight="800">&laquo;include&raquo;</text>
+                        </svg>
+                    </div>
+                    <p style="text-align: center; font-size: 0.9rem; color: var(--text-secondary); margin-top: 20px;">
+                        <strong>شرح المخطط المعماري:</strong> يوضح هذا المخطط دور المطور في طلب التوليد وبدء الفحص، ودور مسؤول الأمان في التدقيق واعتماد سياسات الحوكمة، مع ارتباط العمليات عبر علاقات التضمين (Include) لضمان بيئة تطوير آمنة بالكامل[cite: 1].
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: CODE COMPARISON ================= -->
+        <section id="code" style="background: rgba(255, 255, 255, 0.01);">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fa-solid fa-code"></i> التطبيق العملي</div>
+                    <h2 class="section-title">كود ضعيف غير آمن <span class="gradient-text">مقابل الكود المعالج</span></h2>
+                    <p class="section-subtitle">مقارنة معمارية توضح نموذجاً مقترحاً من الذكاء الاصطناعي يحتوي على ثغرة حقن، وكيفية إعادة صياغته ليصبح آمناً.</p>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Vulnerable Code -->
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="window-dots">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                            </div>
+                            <span style="font-size: 0.8rem; color: var(--google-red); font-weight: 700;">✖ كود ضعيف · Vulnerable Code</span>
+                            <button class="copy-btn" onclick="copyCode(this, 'vulnerable-code-block')">نسخ الكود</button>
+                        </div>
+                        <div class="code-body" id="vulnerable-code-block"><span class="token-comment"># Vulnerable to SQL Injection (CWE-89)</span>
+name = request.args.get(<span class="token-string">"name"</span>)
+query = <span class="token-string">"SELECT * FROM users WHERE name='"</span> + name + <span class="token-string">"'"</span>
+cursor.execute(query)  <span class="token-comment"># Unsafe execution!</span></div>
+                    </div>
+
+                    <!-- Secure Code -->
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="window-dots">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                            </div>
+                            <span style="font-size: 0.8rem; color: var(--google-green); font-weight: 700;">✔ كود آمن ومحمي · Secure Code</span>
+                            <button class="copy-btn" onclick="copyCode(this, 'secure-code-block')">نسخ الكود</button>
+                        </div>
+                        <div class="code-body" id="secure-code-block"><span class="token-comment"># Parameterized query with strict validation</span>
+name = request.args.get(<span class="token-string">"name"</span>)
+<span class="token-keyword">if not</span> name <span class="token-keyword">or not</span> name.isalnum():
+    abort(<span class="token-string">400</span>)
+cursor.execute(
+    <span class="token-string">"SELECT * FROM users WHERE name=%s"</span>, (name,)
+)  <span class="token-comment"># Safe parameterized execution</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: SOLUTIONS & BEST PRACTICES ================= -->
+        <section id="solutions">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fa-solid fa-list-check"></i> الحلول والضوابط</div>
+                    <h2 class="section-title">أفضل الممارسات <span class="gradient-text">لأمن الذكاء الاصطناعي</span></h2>
+                    <p class="section-subtitle">منهجيات هندسية معتمدة لضمان الاستفادة القصوى من أدوات الذكاء الاصطناعي دون تعريض الأنظمة لأي مخاطر أمنية.</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <div class="card-icon-box"><i class="fa-solid fa-ban"></i></div>
+                        <h3 class="card-title">مبدأ عدم الثقة المطلقة</h3>
+                        <span class="en-sub">Zero Trust Approach</span>
+                        <p class="card-text">التعامل مع مخرجات الذكاء الاصطناعي باعتبارها مصادر غير موثوقة تخضع بالكامل للتدقيق الآلي والبشري.</p>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-icon-box" style="color: var(--google-green); background: rgba(52,168,83,0.1); border-color: rgba(52,168,83,0.2);"><i class="fa-solid fa-robot"></i></div>
+                        <h3 class="card-title">أتمتة الفحص الشامل</h3>
+                        <span class="en-sub">SAST & SCA Automation</span>
+                        <p class="card-text">دمج أدوات فحص الثغرات والاعتماديات تلقائياً داخل خطوط التكامل والتطوير المستمر (CI/CD Pipelines).</p>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-icon-box" style="color: var(--google-yellow); background: rgba(251,188,5,0.1); border-color: rgba(251,188,5,0.2);"><i class="fa-solid fa-terminal"></i></div>
+                        <h3 class="card-title">هندسة الأوامر الآمنة</h3>
+                        <span class="en-sub">Secure Prompting</span>
+                        <p class="card-text">توجيه النماذج صراحةً نحو الالتزام بمعايير التشفير الصارمة وتطبيق سياسة أقل صلاحيات ممكنة (Least Privilege).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: SSDLC INTEGRATION ================= -->
+        <section id="ssdlc" style="background: rgba(255, 255, 255, 0.01);">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fa-solid fa-arrows-split-up-and-left"></i> دورة التطوير الآمن</div>
+                    <h2 class="section-title">التكامل ضمن <span class="gradient-text">دورة SSDLC</span></h2>
+                    <p class="section-subtitle">كيف يتم ترسيخ معايير أمن الذكاء الاصطناعي عبر كافة المراحل التشغيلية لتطوير البرمجيات الآمنة.</p>
+                </div>
+
+                <div class="ssdlc-grid">
+                    <div class="ssdlc-card">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">المتطلبات</h3>
+                        <span class="en-sub" style="text-align: center;">Requirements</span>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">تحديد السياسات للاستخدام المقبول لأدوات الـ AI.</p>
+                    </div>
+
+                    <div class="ssdlc-card">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">التصميم</h3>
+                        <span class="en-sub" style="text-align: center;">Design</span>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">نمذجة التهديدات للمكونات المعتمدة على النماذج.</p>
+                    </div>
+
+                    <div class="ssdlc-card">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">التنفيذ</h3>
+                        <span class="en-sub" style="text-align: center;">Implementation</span>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">المراجعة البشرية والفحص الفوري للأكواد المولدة.</p>
+                    </div>
+
+                    <div class="ssdlc-card">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">الاختبار</h3>
+                        <span class="en-sub" style="text-align: center;">Testing</span>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">تنفيذ اختبارات الاختراق والاختبارات الأمنية (DAST).</p>
+                    </div>
+
+                    <div class="ssdlc-card">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">الصيانة</h3>
+                        <span class="en-sub" style="text-align: center;">Maintenance</span>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">المراقبة المستمرة وتحديث المكتبات والاعتماديات.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 7: COMPARISON TABLE ================= -->
+        <section id="comparison">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge"><i class="fa-solid fa-code-compare"></i> المقارنة المعمارية</div>
+                    <h2 class="section-title">مقارنة أداء الأنظمة <span class="gradient-text">مع وبدون حماية الـ AI</span></h2>
+                </div>
+
+                <div class="comparison-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>معيار الأمان / Security Metric</th>
+                                <th>بدون إشراف أمني (Raw AI)</th>
+                                <th>مع حراسة الأمن وضوابط SSDLC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>معدل الثغرات المكتشفة / Vulnerabilities</strong></td>
+                                <td><span class="badge-fail"><i class="fa-solid fa-xmark"></i> مرتفع جداً (High Risk)</span></td>
+                                <td><span class="badge-pass"><i class="fa-solid fa-check"></i> منعدم أو تحت السيطرة (Mitigated)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>الاعتماديات والمكتبات / Dependencies</strong></td>
+                                <td><span class="badge-fail"><i class="fa-solid fa-xmark"></i> عرضة للحزم الوهمية</span></td>
+                                <td><span class="badge-pass"><i class="fa-solid fa-check"></i> مفحوصة وموثوقة (SCA Verified)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>موثوقية النظام للإنتاج / Production Ready</strong></td>
+                                <td><span class="badge-fail"><i class="fa-solid fa-xmark"></i> غير آمن للاستخدام التجاري</span></td>
+                                <td><span class="badge-pass"><i class="fa-solid fa-check"></i> مستدام وآمن بالكامل</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 8: ACADEMIC CREDITS & REFERENCES ================= -->
+        <section id="credits" style="background: rgba(255, 255, 255, 0.015); border-top: 1px solid var(--border-color);">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 2.5rem;">
+                    <div class="section-badge"><i class="fa-solid fa-graduation-cap"></i> التوثيق الأكاديمي</div>
+                    <h2 class="section-title">إعداد البحث <span class="gradient-text">والمراجع العلمية المعتمدة</span></h2>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Academic Info Card -->
+                    <div class="glass-card" style="border-top: 4px solid var(--google-blue);">
+                        <h3 class="card-title" style="color: var(--google-blue); font-size: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-id-card"></i> بيانات البحث والإشراف الأكاديمي
+                        </h3>
+                        <div style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="background: rgba(255, 255, 255, 0.02); padding: 0.85rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                                <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); display: block;">إعداد الطالب الباحث / Prepared By</span>
+                                <strong style="font-size: 1.1rem; color: var(--text-primary); display: block; margin-top: 2px;">يوسف سلخو</strong>
+                                <span class="en-sub" style="margin: 0; font-size: 0.82rem;">Yousef Salkho</span>
+                            </div>
+
+                            <div style="background: rgba(255, 255, 255, 0.02); padding: 0.85rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                                <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); display: block;">تحت إشراف الدكتور الفاضل / Supervised By</span>
+                                <strong style="font-size: 1.1rem; color: var(--google-blue); display: block; margin-top: 2px;">الدكتور علي حمزة</strong>
+                                <span class="en-sub" style="margin: 0; font-size: 0.82rem;">Dr. Ali Hamza</span>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <div style="flex: 1; background: rgba(255, 255, 255, 0.02); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">المادة / COURSE</span>
+                                    <strong style="font-size: 0.9rem;">هندسة البرمجيات   </strong>
+                                </div>
+                                <div style="flex: 1; background: rgba(255, 255, 255, 0.02); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">العام الدراسي / YEAR</span>
+                                    <strong style="font-size: 0.9rem;">2026 – 2027</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- References Card -->
+                    <div class="glass-card" style="border-top: 4px solid var(--google-green);">
+                        <h3 class="card-title" style="color: var(--google-green); font-size: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-book-bookmark"></i> المراجع العلمية المعتمدة
+                        </h3>
+                        <p class="card-text" style="margin-bottom: 1rem;">
+                            تم إعداد هذا البحث بالاعتماد على الأوراق البحثية والمعايير العالمية في أمن النماذج والأكواد:
+                        </p>
+                        <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; direction: ltr; text-align: left;">
+                            <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem;">
+                                <span style="color: var(--google-green); font-weight: bold;">[1]</span>
+                                <span>Pearce, H. et al. (2022). Asleep at the Keyboard? Assessing the Security of GitHub Copilot’s Code Contributions. IEEE S&P[cite: 1].</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem;">
+                                <span style="color: var(--google-green); font-weight: bold;">[2]</span>
+                                <span>Perry, N. et al. (2023). Do Users Write More Insecure Code with AI Assistants? ACM CCS.</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem;">
+                                <span style="color: var(--google-green); font-weight: bold;">[3]</span>
+                                <span>OWASP Top 10 for Large Language Model Applications.</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem;">
+                                <span style="color: var(--google-green); font-weight: bold;">[4]</span>
+                                <span>NIST SP 800-218. Secure Software Development Framework (SSDF).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; 2026 هندسةالبرمجيات  إعداد الطالب: <strong>يوسف سلخو</strong></div>
+                <div style="margin: 0;">إشراف الأستاذ الدكتور: <strong>علي حمزة</strong></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back To Top Button -->
+    <button id="back-to-top" aria-label="Scroll Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* 1. Mouse Glow Ambient Engine */
+            const cursorGlow = document.getElementById('cursor-glow');
+            document.addEventListener('mousemove', (e) => {
+                cursorGlow.style.left = `${e.clientX}px`;
+                cursorGlow.style.top = `${e.clientY}px`;
+            });
+
+            /* 2. Reading Progress Indicator & Scroll behavior */
+            const progressBar = document.getElementById('reading-progress');
+            const backToTopBtn = document.getElementById('back-to-top');
+
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+
+                if (winScroll > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* 3. Dark/Light Mode Engine */
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                htmlElement.setAttribute('data-theme', newTheme);
+                themeToggleBtn.innerHTML = newTheme === 'dark' ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+            });
+
+            /* 4. Print / PDF Trigger */
+            function triggerPrint() {
+                try { window.print(); } catch(e) { console.error(e); }
+            }
+            document.getElementById('print-btn').onclick = triggerPrint;
+            document.getElementById('hero-print-btn').onclick = triggerPrint;
+
+            /* 5. Typing Effect */
+            const typingElement = document.getElementById('typing-element');
+            const phrases = [
+                'ai_security_pipeline.scan_vulnerabilities()',
+                'detecting_prompt_injection_threats()',
+                'enforcing_secure_sast_checks()',
+                'verifying_generated_code_safety()'
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeEffect() {
+                const currentPhrase = phrases[phraseIndex];
+                
+                if (isDeleting) {
+                    typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, 1800);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    setTimeout(typeEffect, 400);
+                } else {
+                    setTimeout(typeEffect, isDeleting ? 30 : 70);
+                }
+            }
+
+            typeEffect();
+        });
+
+        /* 6. Copy Code Function with Visual Feedback */
+        function copyCode(btn, elementId) {
+            const codeText = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(codeText).then(() => {
+                const originalText = btn.textContent;
+                btn.textContent = 'تم النسخ ✔';
+                btn.style.background = 'var(--google-green)';
+                btn.style.borderColor = 'var(--google-green)';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.style.borderColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
