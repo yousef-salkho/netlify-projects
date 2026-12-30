@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي البرمجة - المستوى المتقدم</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1a252f; padding: 20px; text-align: center; color: white; }
+        .container { max-width: 750px; margin: 0 auto; background: #ecf0f1; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); color: #333; }
+        h1 { color: #2c3e50; margin-bottom: 5px; }
+        p.subtitle { color: #e67e22; font-weight: bold; margin-bottom: 30px; }
+        .question { margin-bottom: 25px; text-align: right; border: 1px solid #bdc3c7; padding: 15px; border-radius: 8px; background: white; }
+        .question h3 { margin: 0 0 10px 0; color: #c0392b; font-size: 1.1em; }
+        .code-block { background: #2c3e50; color: #f1c40f; padding: 12px; border-radius: 6px; font-family: 'Courier New', Courier, monospace; direction: ltr; text-align: left; margin-bottom: 10px; font-size: 0.9em; border-left: 4px solid #f1c40f; white-space: pre-wrap; }
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; padding: 8px; border-radius: 5px; border: 1px solid #eee; transition: 0.2s; }
+        .options label:hover { background-color: #eaf2f8; border-color: #3498db; }
+        input[type="radio"] { margin-left: 10px; transform: scale(1.2); accent-color: #e67e22; }
+        button { background: linear-gradient(to right, #e67e22, #d35400); color: white; border: none; padding: 15px 40px; font-size: 20px; border-radius: 50px; cursor: pointer; margin-top: 20px; font-weight: bold; box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4); }
+        button:active { transform: translateY(2px); }
+        #result { margin-top: 25px; padding: 20px; border-radius: 10px; font-weight: bold; display: none; font-size: 1.1em; line-height: 1.6; }
+        .correct { background-color: #27ae60; color: white; border: 1px solid #2ecc71; }
+        .wrong { background-color: #c0392b; color: white; border: 1px solid #e74c3c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔥 تحدي البرمجة - المستوى المتقدم</h1>
+    <p class="subtitle">Conditions, Libraries, Switch & Logic Tricks</p>
+    <form id="quizForm"></form>
+    <button onclick="checkAnswers()">تحليل النتائج وعرض الأخطاء 🔍</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    const questions = [
+        { 
+            q: "1. ما ناتج الكود التالي؟ (Switch Fall-through)", 
+            code: "int x = 1;\nswitch(x) {\n  case 1: cout << \"A\";\n  case 2: cout << \"B\";\n  break;\n}", 
+            options: ["A", "B", "AB", "Error"], 
+            ans: 2 
+        },
+        { 
+            q: "2. ماذا يطبع الكود؟", 
+            code: "char grade = 'B';\nswitch(grade) {\n  case 'A': cout << \"Excellent\"; break;\n  default: cout << \"Try Again\";\n}", 
+            options: ["Excellent", "Try Again", "Nothing", "Error"], 
+            ans: 1 
+        },
+        { 
+            q: "3. ماذا يفعل الأمر break داخل switch يحتوي على حلقة؟", 
+            code: "switch(x) {\n  case 1: for(int i=0;i<5;i++) { break; }\n}", 
+            options: ["يخرج من Switch فقط", "يخرج من الحلقة For فقط", "يخرج من البرنامج", "يخرج من الاثنين معاً"], 
+            ans: 1 
+        },
+        { 
+            q: "4. كم مرة ستطبع كلمة Hi؟", 
+            code: "for(int i=0; i<5; i++) {\n  if(i==3) break;\n  cout << \"Hi\";\n}", 
+            options: ["5", "4", "3", "2"], 
+            ans: 2 
+        },
+        { 
+            q: "5. ما ناتج هذا التكرار المعقد؟", 
+            code: "int s = 0;\nfor(int i=1; i<=5; i+=2) s += i;\ncout << s;", 
+            options: ["9", "6", "15", "5"], 
+            ans: 0 
+        },
+        { 
+            q: "6. ماذا يطبع؟", 
+            code: "int i;\nfor(i=0; i<3; i++);\ncout << i;", 
+            options: ["2", "3", "4", "Error"], 
+            ans: 1 
+        },
+        { 
+            q: "7. ناتج الحلقة المتداخلة؟", 
+            code: "for(int i=0; i<2; i++)\n  for(int j=0; j<2; j++)\n    cout << i << j << \" \";", 
+            options: ["00 01 10 11", "00 10 01 11", "01 10", "00 11"], 
+            ans: 0 
+        },
+        { 
+            q: "8. قيمة i بعد الحلقة؟", 
+            code: "for(int i=0; i<5; i++);\n// End of loop", 
+            options: ["4", "5", "6", "غير معرفة"], 
+            ans: 1 
+        },
+        { 
+            q: "9. ما ناتج المعادلة؟", 
+            code: "int a = 5;\nint b = a++ + ++a;\ncout << b;", 
+            options: ["11", "12", "10", "13"], 
+            ans: 1 
+        },
+        { 
+            q: "10. ماذا يطبع؟", 
+            code: "int a = 5;\ncout << a-- - --a;", 
+            options: ["2", "1", "0", "3"], 
+            ans: 0 
+        },
+        { 
+            q: "11. ماذا يطبع؟ (العملية البتية)", 
+            code: "int x = 4, y = 2;\nif(x & y) cout << \"Yes\";\nelse cout << \"No\";", 
+            options: ["Yes", "No", "Error", "6"], 
+            ans: 1 
+        },
+        { 
+            q: "12. ماذا يطبع؟ (ارتباط الـ Else)", 
+            code: "int x = 10;\nif(x < 5)\n  if(x < 15) cout << 1;\n  else cout << 2;", 
+            options: ["1", "2", "12", "Nothing"], 
+            ans: 3 
+        },
+        { 
+            q: "13. ماذا يحدث إذا نسيت using namespace std؟", 
+            code: "int main() {\n  cout << \"Hello\";\n  return 0;\n}", 
+            options: ["يطبع Hello", "خطأ في الترجمة", "يحدث تحذير فقط", "يطبع رقم"], 
+            ans: 1 
+        },
+        { 
+            q: "14. ما هو ناتج التعبير الشرطي المتداخل؟", 
+            code: "int a = 5, b = 10;\ncout << (a > b ? a : b > 5 ? 1 : 0);", 
+            options: ["5", "10", "1", "0"], 
+            ans: 2 
+        },
+        { 
+            q: "15. أي مكتبة تحتوي على دوال الرياضيات مثل sqrt؟", 
+            code: "#include &lt;cmath&gt;", 
+            options: ["&lt;iostream&gt;", "&lt;cmath&gt;", "&lt;string&gt;", "&lt;vector&gt;"], 
+            ans: 1 
+        },
+        { 
+            q: "16. ماذا يطبع؟ (النفي المنطقي)", 
+            code: "int a = 0;\nif(!a) cout << \"Zero\";\nelse cout << \"Not Zero\";", 
+            options: ["Zero", "Not Zero", "Error", "0"], 
+            ans: 0 
+        },
+        { 
+            q: "17. ماذا يطبع؟", 
+            code: "int x = 5, y = 0;\nif(x && y) cout << \"Yes\";\nelse cout << \"No\";", 
+            options: ["Yes", "No", "50", "Error"], 
+            ans: 1 
+        },
+        { 
+            q: "18. ما هو ناتج الكود؟", 
+            code: "cout << (10 > 3 ? 1 : 0 ? 5 : 10);", 
+            options: ["1", "5", "10", "0"], 
+            ans: 0 
+        },
+        { 
+            q: "19. أي من التالي يعتبر توجيه للمترجم؟", 
+            code: "#define PI 3.14", 
+            options: ["متغير", "دالة", "توجيه للمترجم", "كلاس"], 
+            ans: 2 
+        },
+        { 
+            q: "20. ما ناتج العملية المنطقية؟", 
+            code: "int x = 5, y = 10;\nif( x > y || x++ ) cout << x;", 
+            options: ["5", "6", "10", "خطأ"], 
+            ans: 1 
+        }
+    ];
+
+    const form = document.getElementById("quizForm");
+
+    questions.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        
+        // استخدام textContent للكود عشان يظهر الأسطر كما هي
+        let codeHtml = item.code ? `<div class="code-block">${item.code.replace(/\n/g, '<br>')}</div>` : "";
+        
+        let optionsHtml = "";
+        item.options.forEach((opt, optIndex) => {
+            optionsHtml += `<label><input type="radio" name="q${index}" value="${optIndex}"> ${opt}</label>`;
+        });
+        
+        div.innerHTML = `<h3>${item.q}</h3>${codeHtml}<div class="options">${optionsHtml}</div>`;
+        form.appendChild(div);
+    });
+
+    function checkAnswers() {
+        let score = 0;
+        let allAnswered = true;
+        let wrongQuestionsList = [];
+
+        for (let i = 0; i < questions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+                break;
+            }
+            if (parseInt(selected.value) === questions[i].ans) {
+                score++;
+            } else {
+                wrongQuestionsList.push(i + 1);
+            }
+        }
+
+        const resultDiv = document.getElementById("result");
+        if (!allAnswered) {
+            resultDiv.style.display = "block";
+            resultDiv.className = "wrong";
+            resultDiv.innerHTML = "⚠️ يرجى الإجابة على جميع الأسئلة قبل التحليل!";
+            return;
+        }
+
+        resultDiv.style.display = "block";
+        let msg = `درجتك هي: ${score} من 20 <br><br>`;
+        let cssClass = "";
+        
+        if (score === 20) {
+            cssClass = "correct";
+            msg += "🏆 مستحيل! إجابة كاملة. أنت أسطورة الـ C++!";
+        } else if (score >= 15) {
+            cssClass = "correct";
+            msg += `👏 ممتاز! حصلت على ${score} من 20. مستوى متقدم جداً!`;
+        } else if (score >= 10) {
+            cssClass = "wrong";
+            resultDiv.style.backgroundColor = "#f39c12"; 
+            resultDiv.style.borderColor = "#d35400";
+            msg += `🤔 حصلت على ${score} من 20. الأسئلة تحتاج تركيز في الشروط والمكتبات!`;
+        } else {
+            cssClass = "wrong";
+            msg += `💥 حصلت على ${score} من 20. راجع الشروط المنطقية والمكتبات جيداً.`;
+        }
+        
+        msg += `<br><br> ❌ الأخطاء في الأسئلة: <strong style="font-size:1.2em">${wrongQuestionsList.join("، ")}</strong>`;
+        
+        resultDiv.className = cssClass;
+        resultDiv.innerHTML = msg;
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+</body>
+</html>

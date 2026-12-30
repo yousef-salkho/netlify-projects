@@ -32,3 +32,7 @@
 | [testprog1y8](./testprog1y8) | حل اختبار البرمجة 1 - جامعة قرطبة الخاصة (نموذج B) | [فتح](https://testprog1y8.netlify.app) |
 | [testprog2y8](./testprog2y8) | حل اختبار البرمجة 1 - جامعة قرطبة الخاصة | [فتح](https://testprog2y8.netlify.app) |
 | [ys7](./ys7) | نظام حساب المعدل - جامعة قرطبة الخاصة | [فتح](https://ys7.netlify.app) |
+| [quiz2811](./quiz2811) | تحدي البرمجة - المستوى المتقدم | [فتح](https://quiz2811.netlify.app) |
+| [melodic-melomakarona-eb5a17](./melodic-melomakarona-eb5a17) | ملحق البرمجة 2 – الملحق الأول | [فتح](https://melodic-melomakarona-eb5a17.netlify.app) |
+| [bucolic-sunflower-5cf5f6](./bucolic-sunflower-5cf5f6) | شرح حلول الجزء الثاني - C++ | [فتح](https://bucolic-sunflower-5cf5f6.netlify.app) |
+| [profound-dodol-f280fd](./profound-dodol-f280fd) | الكود المصدري لنظام حساب المعدل (Next.js) | [فتح](https://profound-dodol-f280fd.netlify.app) |
